@@ -21,6 +21,12 @@ param keyVaultSku string = 'standard'
 ])
 param logAnalyticsSku string = 'PerGB2018'
 
+@allowed([
+  'free'
+  'basic'
+])
+param searchSku string = 'free'
+
 var suffix = uniqueString(resourceGroup().id, environmentName)
 var tags = {
   project: 'agentops'
@@ -58,8 +64,20 @@ module monitoring 'modules/monitoring.bicep' = {
   }
 }
 
+module search 'modules/search.bicep' = {
+  name: 'search'
+  params: {
+    name: 'srch-agentops-${environmentName}-${searchSku}-${suffix}'
+    location: location
+    sku: searchSku
+    tags: tags
+  }
+}
+
 output storageAccountName string = storage.outputs.name
 output corpusContainerName string = storage.outputs.containerName
 output keyVaultName string = keyVault.outputs.name
 output logAnalyticsWorkspaceName string = monitoring.outputs.workspaceName
 output applicationInsightsName string = monitoring.outputs.applicationInsightsName
+output searchServiceName string = search.outputs.name
+output searchEndpoint string = search.outputs.endpoint

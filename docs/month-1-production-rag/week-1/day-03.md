@@ -2,6 +2,16 @@
 
 **Week 1 · Apply · 60 min (light)** · Month 1 — Production RAG
 
+## Current checkpoint — 2026-11-06
+
+Search Free is deployed and verified; Day 3 remains **in progress**.
+Azure preflight rejects new `gpt-4o-mini` version `2024-07-18` deployments
+with `ServiceModelDeprecating`, even though the model catalog lists it.
+Do not copy the historical model/pricing assumptions below into a deployment
+without checking availability. A supported replacement requires an explicit
+decision, current quota/pricing checks, and recorded versions before proceeding.
+See the [implementation checkpoint](../../../README.md#day-3-checkpoint--in-progress).
+
 ## Objective
 Add an Azure OpenAI resource with gpt-4o-mini + text-embedding-3-small deployments (low TPM quotas) and AI Search on Free tier, from Bicep — verified by `az cognitiveservices account deployment list` showing both deployments.
 
@@ -28,7 +38,15 @@ One account, two deployments: chat = `gpt-4o-mini`, embeddings = `text-embedding
 **Expected output:** Both deployments listed with state succeeded; versions recorded, not assumed.
 
 ### Step 2 — Add AI Search — Free tier
-SKU `free`, 1 replica / 1 partition (Free fixes these anyway). Add the SKU as a parameter whose allowed list is `free`, `basic` — the Week 2 upgrade is then a parameter change, not a rewrite.
+SKU `free`, 1 replica / 1 partition (Free fixes these anyway). Add the SKU as a
+parameter whose allowed list is `free`, `basic`. Include the SKU in the service
+name: **Free cannot be upgraded to Basic in place**. A later approved change to
+`basic` creates a new paid service; rebuild/migrate indexes, switch clients,
+verify, then explicitly retire the old Free service. Incremental deployment
+does not delete it. See [tier changes](https://learn.microsoft.com/en-us/azure/search/search-sku-tier#tier-changes).
+Enable Entra-only data-plane authentication; scoped role assignments arrive on
+Day 4. Free supports inbound RBAC but not outbound indexer managed identities.
+Keep semantic ranker disabled until its lesson.
 
 **Expected output:** Search service provisioning state succeeded; pricing tier shows Free.
 
@@ -40,14 +58,18 @@ Full `az deployment group create` again — all modules, not just the new ones. 
 ### Step 4 — 15-minute cost review (standing Friday habit)
 Cost Management: actual spend so far, forecast, top resource. Write the number in the README log.
 
-**Expected output:** Spend so far is effectively $0–2. Anything materially above that gets a named cause in the log today, not next week.
+**Expected output:** Record the actual returned spend/currency, forecast, and top
+resource when available. An empty cost response is not a verified zero bill;
+record unavailable forecasts explicitly and recheck after reporting catches up.
+Historical USD estimates are not a current subscription-specific price quote.
 
 ## Common failure modes
 
 | Symptom | Cause | Fix |
 |---|---|---|
 | Model deployment fails: quota/capacity | Regional capacity for that model version | Try the other pinned version or region pair you control — and record which you landed on; fixed when both deployments list as succeeded |
-| Search Free creation refused | One Free search service per subscription is a common limit — UNVERIFIED against your subscription; check the Azure AI Search limits doc if hit | Reuse/delete the stray Free service from any tutorial; fixed when exactly one Free service exists and it's yours |
+| Search Free creation refused | One Free service per subscription; regional availability/capacity can also constrain creation | Inventory existing services; do not delete or reuse unrelated workloads without approval. Use the supported region and resolve ownership before deploying |
+| Chat validation returns `ServiceModelDeprecating` | A catalog-listed model/version no longer permits new deployments | Stop the model step, record the error, and select an approved supported replacement; do not mark the lesson complete from Search alone |
 | TPM quota set but loop still expensive | Quota caps rate, not total spend | That's what Day 1's budget alerts are for — two different controls; note the distinction in your log |
 
 ## Independent verification (checkpoint)

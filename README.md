@@ -53,6 +53,7 @@ balance.
 | Key Vault `kv-n6427cwl3zfzo` | Standard only, RBAC authorization | Empty/unused: approximately INR 0; standard operations approximately INR 2.86/10,000 |
 | Log Analytics `log-agentops-dev-n6427cwl3zfzo` | PerGB2018 only, 31-day retention, 1 GB/day ingestion cap | No ingestion: approximately INR 0; approximately INR 306.64 per billable GB ingested |
 | Application Insights `appi-agentops-dev-n6427cwl3zfzo` | Workspace-based `web` component; no separate SKU | Logs billed through the linked workspace; do not count ingestion twice |
+| AI Search `srch-agentops-dev-free-n6427cwl3zfzo` | Free, one replica / one partition, semantic ranker disabled | INR 0 for the Free service; no paid tier deployed |
 
 These are illustrative Central India public retail consumption rates in INR,
 queried on 2026-11-06 from the [Azure Retail Prices API](https://prices.azure.com/api/retail/prices).
@@ -67,6 +68,98 @@ is an emergency safeguard: it can overshoot, and reaching it stops covered log
 collection until the workspace resets. It is not a hard financial cap. Control
 telemetry volume and add application-side sampling when telemetry is wired.
 
+## Day 3 checkpoint — in progress
+
+Started with agent assistance on 2026-11-06. **Only the Search portion is
+deployed; Azure OpenAI and both model deployments are blocked.** This is not
+a completed Day 3 checkpoint, and no model inference or embedding dimensions
+have been verified.
+
+- Search: `srch-agentops-dev-free-n6427cwl3zfzo`, Central India, Free tier,
+  one replica and one partition. Endpoint:
+  `https://srch-agentops-dev-free-n6427cwl3zfzo.search.windows.net`.
+- Authentication: API-key authentication disabled; use Entra ID and scoped
+  data-plane role assignments in Day 4. Free supports inbound RBAC but not a
+  managed identity for outbound indexer access. No data-plane role assignments
+  or content were created here.
+- Code: [Search module](infra/modules/search.bicep), pinned management API
+  `2025-05-01`, wired into the [full template](infra/main.bicep).
+  `searchSku` defaults to `free` and permits only `free` or `basic`; both the
+  entry point and module enforce the restriction. Semantic ranker remains
+  disabled until its lesson.
+- Deployment: `day03-search` and `day03-search-repeat` both returned
+  `Succeeded` using the entire template. Sixteen live checks passed, including
+  the preserved Day 2 controls and the subscription's single Free service.
+  Build/lint pass without warnings; negative validation rejects `standard`.
+- Preview caveat: Day 2 resource entries report `NoChange`. Search's what-if
+  reports a deletion of its provider-returned `properties.endpoint`, which is
+  omitted from the desired configuration. Successful repeated deployments and
+  read-back confirm the generated endpoint remains; this is not a zero-delta
+  preview or a request to delete the service.
+
+### OpenAI blocker
+
+The lesson requests `gpt-4o-mini` version `2024-07-18` and
+`text-embedding-3-small` version `1`. The East US model catalog lists both,
+but full Azure template preflight rejects the chat deployment with:
+
+```text
+ServiceModelDeprecating: The model 'Format:OpenAI,Name:gpt-4o-mini,Version:2024-07-18'
+is in deprecating state and cannot be used for new deployments.
+```
+
+`OpenAI.GlobalStandard.gpt-4o-mini` quota was also zero in East US, East US 2,
+and Sweden Central. West US 2 listed neither required model. The rejected
+OpenAI configuration was removed before committing so the full template remains
+deployable. No OpenAI account was created and no replacement model was silently
+substituted. To finish Day 3, approve a currently supported model, verify its
+regional quota, pricing and API compatibility, then implement/pin both model
+deployments with 10–30k TPM allocations and verify a full redeployment.
+Model quota controls rate, not total spending.
+
+### Search tier migration
+
+The service name includes the SKU intentionally. **Free cannot be upgraded to
+Basic in place**. An approved `searchSku=basic` deployment creates a different,
+paid service; it does not migrate indexes or switch clients. Rebuild/migrate
+content, update clients, verify, then explicitly retire the old Free service.
+Incremental deployments do not delete the old service. Do not select Basic
+without a current regional price and budget review.
+
+Sources: [Search tiers and tier changes](https://learn.microsoft.com/en-us/azure/search/search-sku-tier),
+[Search RBAC](https://learn.microsoft.com/en-us/azure/search/search-security-enable-roles),
+and [OpenAI quota](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/quota?view=foundry-classic).
+
+### Cost review — 2026-11-06
+
+The project resource-group Month-to-Date `ActualCost` query initially returned
+HTTP 429. A retry succeeded with **no charge rows**, so no top-cost resource
+was available. This is not a verified zero bill: cost reporting can lag.
+The forecast request failed with `FailedDependency` because cost training data
+is empty; the forecast is **unavailable**, not zero. Recheck Cost Management
+after usage data arrives. The subscription credit balance was not refreshed.
+
+### Repeat the implemented checkpoint
+
+These commands deploy only the implemented infrastructure (Day 2 plus Search),
+not the blocked models:
+
+```bash
+az bicep build --file infra/main.bicep --stdout > /dev/null
+az bicep lint --file infra/main.bicep
+az deployment group validate -g rg-agentops-dev -n day03-search \
+  --template-file infra/main.bicep
+az deployment group what-if -g rg-agentops-dev -n day03-search \
+  --template-file infra/main.bicep
+az deployment group create -g rg-agentops-dev -n day03-search \
+  --template-file infra/main.bicep
+az search service show -g rg-agentops-dev \
+  -n srch-agentops-dev-free-n6427cwl3zfzo \
+  --query '{state:provisioningState,sku:sku.name,replicas:replicaCount,partitions:partitionCount,disableLocalAuth:disableLocalAuth,semantic:semanticSearch}'
+```
+
+Expected read-back: `succeeded`, `free`, `1`, `1`, `true`, `disabled`.
+
 ## Day 2 infrastructure checkpoint
 
 Completed with agent assistance on 2026-11-06; unaided mastery was not assessed.
@@ -74,8 +167,9 @@ Deployment `day02-core` succeeded in `rg-agentops-dev`. All four resources are
 in Central India. Repeat deployment preview reports `NoChange` for all six
 resource entries, including the Blob service and container.
 
-The [Bicep entry point](infra/main.bicep) composes storage, Key Vault, and
-monitoring modules. Resource-group/environment-derived names are stable across
+The Day 2 modules cover storage, Key Vault, and monitoring; the
+[Bicep entry point](infra/main.bicep) now also includes Day 3 Search.
+Resource-group/environment-derived names are stable across
 redeployments. SKU allow-lists exist at both entry-point and module boundaries.
 Application Insights has no separate SKU parameter; its workspace controls log
 billing. The 31-day retention and 1 GB/day workspace cap are fixed in code.

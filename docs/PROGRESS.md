@@ -12,7 +12,7 @@ One row per lesson. **Status values:** `not started` · `in progress` · `assist
 |---|---|---|---|
 | ☑ | 1 | Toolchain, repo, and the budget | assisted |
 | ☑ | 2 | Bicep core I — storage, secrets, monitoring with caps | assisted |
-| ☐ | 3 | Bicep core II — Azure OpenAI + AI Search Free | not started |
+| ☐ | 3 | Bicep core II — Azure OpenAI + AI Search Free | in progress |
 | ☐ | 4 | Keyless access — managed identity + RBAC | not started |
 | ☐ | 5 | Walking skeleton — live completion from a container | not started |
 | ☐ | 6 | The corpus — Kubernetes docs, pinned and counted | not started |
@@ -198,6 +198,47 @@ One entry per status change. Format:
 - Confidence calibration: <stated % vs outcome, where notable>
 - Notes: <error class of any failure; repair-probe due date if assisted>
 ```
+
+### Month 1 / Day 3 — in progress — 2026-11-06
+
+- Git preference: learner requested the established identity for every commit.
+  Set global `user.name` and `user.email` to the identity used in the latest
+  repository commits; `git var GIT_AUTHOR_IDENT` confirmed it resolves correctly.
+- Prerequisite: expected subscription enabled/default, Day 2 deployment
+  `Succeeded`, workspace retention 31 days and cap 1 GB/day. No existing Search
+  services were found; existing AI accounts outside the project were untouched.
+- Built: Search module using management API 2025-05-01, wired into the full
+  template. Free/basic allow-lists exist at both boundaries. SKU is part of the
+  service name because Free-to-Basic requires a new service and migration,
+  not an in-place upgrade. Default remains Free; no paid tier was deployed.
+- Live evidence: `day03-search` and `day03-search-repeat` both succeeded using
+  the final full template. Sixteen independent read-back checks passed:
+  both deployment states; five top-level resources with no OpenAI account;
+  Central India location; Search Free, one replica/partition, provisioning
+  state, disabled API keys and semantic ranker, endpoint, single subscription
+  Free service; preserved storage, vault, workspace, App Insights, and budget
+  controls. Build/lint pass without warnings. Azure rejects Search Standard,
+  and compiled entry/module schemas restrict Search to free/basic.
+- Preview: all Day 2 entries report `NoChange`. Search has one provider-returned
+  endpoint deletion delta because that field is omitted from the template;
+  repeated deployments preserve the endpoint. Zero preview drift is not claimed.
+- Blocker: the model catalog lists `gpt-4o-mini` 2024-07-18 and
+  `text-embedding-3-small` 1 in East US. However, Azure template validation
+  rejected new chat deployment with `ServiceModelDeprecating`. Mini global
+  quota is also zero in East US, East US 2, and Sweden Central; West US 2
+  lists neither model. Central India did not list the embedding model.
+- Response: removed the rejected OpenAI configuration, kept the full template
+  deployable, and did not create an unused account or silently substitute a
+  model. No model versions, TPM allocations, inference, or embedding dimensions
+  are claimed as deployed/verified. A supported replacement must be approved
+  and its quota/pricing/API compatibility checked before resuming the model step.
+- Cost review: first project Month-to-Date query returned HTTP 429; retry
+  returned no charge rows, so no top-cost resource is available. This is not
+  proof of zero spend. Forecast failed with `FailedDependency` / empty cost
+  training data; forecast remains unavailable. Credit balance not refreshed.
+- Assessment: not requested. Day 3 remains `in progress` despite the assisted
+  Search implementation; completing Search alone does not satisfy its gate.
+  README contains deployment/read-back commands and known limitations.
 
 ### Month 1 / Day 2 — assisted — 2026-11-06
 
