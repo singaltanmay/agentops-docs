@@ -16,7 +16,7 @@ One row per lesson. **Status values:** `not started` · `in progress` · `assist
 | ☑ | 4 | Keyless access — managed identity + RBAC | assisted |
 | ☑ | 5 | Walking skeleton — live completion from a container | assisted |
 | ☑ | 6 | The corpus — Kubernetes docs, pinned and counted | assisted |
-| ☐ | 7 | Week 1 gate — teardown and clean redeploy | not started |
+| ☑ | 7 | Week 1 gate — teardown and clean redeploy | assisted |
 | ☐ | 8 | Ingestion I — your own heading-aware parser | not started |
 | ☐ | 9 | Chunking — four configurations, one index design | not started |
 | ☐ | 10 | The probe set — 30 questions with known answers | not started |
@@ -198,6 +198,47 @@ One entry per status change. Format:
 - Confidence calibration: <stated % vs outcome, where notable>
 - Notes: <error class of any failure; repair-probe due date if assisted>
 ```
+
+### Month 1 / Day 7 — assisted, clean redeploy gate passed — 2026-12-10
+
+- Agent-written factual summary: the gate was executed in guided mode and
+  technical checks passed. Unaided mastery was not assessed.
+- Preflight before destructive action: latest commit
+  `fe849b4ec65f64135a3f01d1f6f74de61fc792e0` was pushed to `month1_week1`;
+  Day 6 blob evidence still held (`396` files, `3,867,084` bytes, verified
+  receipt hash match). Subscription remained enabled.
+- Step 1 (destroy): `rg-agentops-dev` delete started at
+  `2026-12-10T18:09:39Z` and completed at `2026-12-10T18:30:53Z` (about
+  21m14s). No portal edits were used.
+- First clean bootstrap attempt failed in ARM validation with
+  `FlagMustBeSetForRestore` on `aoai-agentops-dev-n6427cwl3zfzo` because the
+  just-deleted account name was still in provider soft-delete state. Retry of
+  the same code-based deployment flow then succeeded once deletion settled.
+- Step 2 (one-command entry point from code): new group created in Central
+  India, Bicep build/lint ran, and `day07-bootstrap` deployment succeeded with
+  `deployHosting=true`. ACR build `cu1` published immutable image digest
+  `sha256:61ec1cf0e25971091bc3735d19fb54b15a04504c8a62775e8cb5a9a0de287ede`.
+  `day07-redeploy` succeeded with dynamic ingress gated by JWT auth.
+- Step 3 (fresh skeleton verification): new URL
+  `https://ca-agentops-dev-n6427cwl3zfzo.kindsand-4af2cd79.centralindia.azurecontainerapps.io`
+  passed independent smoke with delegated caller token over stdin only:
+  first request 200 (7,550 ms wall, 6,600 ms model); warm repeat 200
+  (1,865 ms wall, 1,160 ms model); both `gpt-4.1-mini-2025-04-14`,
+  57 input / 32 then 31 output tokens, finish `stop`, cached 0. Missing and
+  malformed tokens returned 401/Bearer. Health returned exact 200 payload.
+- Zero-key check: repository grep found no `AZURE_OPENAI_API_KEY` or
+  `OPENAI_API_KEY` references in tracked `.py`/`.md` files. Runtime env names
+  show managed-identity settings and auth gate variables only; no model key env.
+- Fresh environment read-back matches expected project topology: ten resources
+  (Storage, Key Vault, Log Analytics, App Insights, Search Free, OpenAI,
+  user-assigned identity, ACR Basic, Container Apps environment, API app) with
+  app image pinned by digest and scale bounds min 0/max 1.
+- Spend snapshot: budget remains INR `10,000`; currentSpend and Month-to-Date
+  actual both read as about INR `124.43` after retry from one preflight 429.
+  Cost data can lag; this is evidence, not an invoice. Week 1 gate target
+  `<$5` is satisfied by the visible figure at current FX, with lag caveat.
+- Day 7 gate technical objective is complete with assistance. Project remains
+  deployed. No teardown cleanup, unaided probe evidence, or mastery claim.
 
 ### Month 1 / Day 6 — assisted, local and Blob corpus verified — 2026-12-09
 
