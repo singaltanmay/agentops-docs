@@ -30,7 +30,7 @@ Expected output is stated *before* you run each step. If you see something else,
 **Expected output:** Schema committed; a malformed-output unit test fails loudly (that's its job).
 
 ### Step 2 — Wire retrieve → generate
-Retrieve top-k per Decision 002 → assemble context with chunk IDs visible → gpt-4o-mini with the schema → validate. Log per-stage timing + tokens (App Insights custom properties) from the first request.
+Retrieve top-k per Decision 002 → assemble context with chunk IDs visible → gpt-4.1-mini with the schema → validate. Log per-stage timing + tokens (App Insights custom properties) from the first request.
 
 **Expected output:** One local `/ask` call returns a schema-valid answer with citations matching the retrieved set.
 

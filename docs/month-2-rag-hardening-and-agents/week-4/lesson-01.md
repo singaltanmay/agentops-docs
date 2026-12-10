@@ -33,7 +33,7 @@ Write the routing rubric: what makes a request `agent` (≥2 dependent steps, no
 **Expected output:** Rubric committed with 2 example requests per label.
 
 ### Step 2 — Implement the router
-One `gpt-4o-mini` structured-output call ahead of both paths; decision + confidence appended to the trace and to Postgres.
+One `gpt-4.1-mini` structured-output call ahead of both paths; decision + confidence appended to the trace and to Postgres.
 
 **Expected output:** Router live behind a flag; trace shows `route=...` before any tool activity.
 

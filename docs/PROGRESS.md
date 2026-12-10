@@ -12,10 +12,10 @@ One row per lesson. **Status values:** `not started` · `in progress` · `assist
 |---|---|---|---|
 | ☑ | 1 | Toolchain, repo, and the budget | assisted |
 | ☑ | 2 | Bicep core I — storage, secrets, monitoring with caps | assisted |
-| ☐ | 3 | Bicep core II — Azure OpenAI + AI Search Free | in progress |
-| ☐ | 4 | Keyless access — managed identity + RBAC | not started |
-| ☐ | 5 | Walking skeleton — live completion from a container | not started |
-| ☐ | 6 | The corpus — Kubernetes docs, pinned and counted | not started |
+| ☑ | 3 | Bicep core II — Azure OpenAI + AI Search Free | assisted |
+| ☑ | 4 | Keyless access — managed identity + RBAC | assisted |
+| ☑ | 5 | Walking skeleton — live completion from a container | assisted |
+| ☑ | 6 | The corpus — Kubernetes docs, pinned and counted | assisted |
 | ☐ | 7 | Week 1 gate — teardown and clean redeploy | not started |
 | ☐ | 8 | Ingestion I — your own heading-aware parser | not started |
 | ☐ | 9 | Chunking — four configurations, one index design | not started |
@@ -198,6 +198,354 @@ One entry per status change. Format:
 - Confidence calibration: <stated % vs outcome, where notable>
 - Notes: <error class of any failure; repair-probe due date if assisted>
 ```
+
+### Month 1 / Day 6 — assisted, local and Blob corpus verified — 2026-12-09
+
+- Agent-written factual summary: resumed in guided mode; unaided mastery was
+  not assessed. Local preparation and the separately approved cloud checkpoint
+  are technically complete. Earlier approval blockers were resolved below.
+- Azure CLI read-back verified the enabled Visual Studio Enterprise subscription
+  and the ten existing resources in `rg-agentops-dev`. Container Apps reports
+  running status with min 0 / max 1 replicas; this is configuration evidence,
+  not a successful live API checkpoint.
+- All 41 existing tests passed, including compiled Bicep controls; `pip check`
+  reported no broken requirements. A pre-existing FastAPI/Starlette test-client
+  deprecation warning remains.
+- Cost Management returned INR 113.770978751909 month-to-date actual project
+  cost. The monthly budget remains INR 10,000; its separate current-spend
+  snapshot was INR 112.0384357666762. These potentially lagging snapshots do
+  not establish remaining subscription credit or a hard spending cap.
+- Keyless Blob listing with the signed-in CLI identity failed for insufficient
+  data permissions. No account keys, permission changes, or uploads were used.
+- Approval was unavailable, so no billable live smoke, Blob data-role grant,
+  upload, paid upgrade, or new cloud resource was attempted. GitHub CLI was not
+  signed in; public read-only Git and official web sources sufficed for local
+  preparation without requesting a token.
+- Prepared an ignored shallow, sparse `kubernetes/website` checkout on
+  `release-1.36`, pinned to `1de955ebabe7e17da1ebb4f582635491227f4157`.
+  Concepts and Tasks contain 396 Markdown files (176 + 220), 283 files with
+  code fences, 158 with explicit YAML fences, and 3,867,084 Markdown bytes.
+  `_index.md` files are included; four image assets are excluded.
+  Exact local paths match the pinned Git tree. An independent Git tree count
+  confirmed the scope; the lesson's approximate 1,000-page estimate was high.
+- Checked the pinned root LICENSE: CC BY 4.0, not the course's earlier
+  CC BY-SA 4.0 assumption. Corrected the directly related lesson/resource text;
+  the corpus card records source attribution, license link, and unchanged raw
+  source status.
+- Added `ingestion/prepare_corpus.py`, `data/corpus-manifest.json`, and
+  `data/README.md`. The standard-library inventory records per-file SHA-256,
+  sizes, fence flags, source pin, and license hash; wrong pins, dirty checkouts,
+  changed licenses, symlinks, and missing source paths fail explicitly.
+- Four focused corpus tests passed. Repeating the actual inventory took
+  0.203 seconds and reproduced manifest SHA-256
+  `517f713da6a0b33abbb3674ab8060d5e649a8dbfd66056b217b8d4a01532a54b`.
+  This measures local inventory only, not cloning, upload, or indexing.
+- Approved follow-up: the learner explicitly approved the live smoke and the
+  container-scoped Blob role. Rechecked the active subscription and deployed
+  JWT configuration/digest, min 0 / max 1, and Standard_LRS storage with shared
+  key access disabled immediately before acting.
+- The independent public HTTPS smoke passed with the delegated API token
+  transported in memory over stdin, never printed or persisted:
+  - First request: 200, 34,929 ms HTTPS wall, 6,917 ms model call,
+    57 input / 32 output / 89 total tokens.
+  - Repeat: 200, 1,811 ms HTTPS wall, 1,088 ms model call,
+    57 input / 31 output / 88 total tokens.
+  - Both used gpt-4.1-mini-2025-04-14, zero cached tokens, nonempty output,
+    and stop finish reason. No zero-replica observation preceded these
+    requests, so this is not verified cold-start evidence.
+  - Exact public health passed; missing/malformed tokens returned 401/Bearer.
+- Created the approved Storage Blob Data Contributor assignment
+  `d88846e0-6dc3-42d5-be95-9143d03c81ea` for the signed-in CLI identity at the
+  existing `corpus` container scope only. Actual keyless Blob listing now
+  succeeds with zero blobs; container read-back shows no public access.
+  The corpus card records the full assignment ID and targeted revocation
+  command. No storage keys, broader grants, or app-role changes were used.
+- Current public Central India General Block Blob v2 Hot LRS prices were read
+  from the Retail Prices API: INR 1.8582/GB-month first tier, INR 5.11/10,000
+  writes or listings, INR 0.4088/10,000 reads. The planned 396 writes plus
+  396 verification reads are approximately INR 0.219 before extra operations,
+  tax, or transfer; monthly corpus capacity is less than INR 0.01.
+- Upload follow-up: the learner explicitly approved the remaining upload.
+  Immediately rechecked the enabled subscription, existing Central India
+  StorageV2 Standard_LRS account with shared keys disabled, and zero-blob
+  container baseline. The manifest hash remained unchanged.
+- Added `ingestion/upload_corpus.py` and three focused verification tests.
+  The approved initial-load command revalidates the source manifest and private,
+  empty target; uploads only scoped Markdown as block blobs without overwrite,
+  with transport MD5 checks and source commit/license/attribution metadata;
+  and downloads every file into a temporary directory for independent SHA-256
+  verification. Partial receipts are explicit and errors exit nonzero without
+  automatic cleanup or success-shaped results.
+- All seven corpus tests passed together. Verification rejects equal counts
+  with wrong paths, unexpected downloaded files, same-size content corruption,
+  incorrect provenance metadata, and missing ETags.
+- Actual upload and full read-back passed: 396 blobs, 3,867,084 bytes; exact
+  remote/local path sets, sizes, downloaded SHA-256 values, source commit,
+  license and attribution agree. Final remote inventory including ETags
+  was unchanged during verification.
+- `data/corpus-blob-receipt.json` records verified status, per-blob paths,
+  hashes/ETags, and the original manifest SHA-256
+  `517f713da6a0b33abbb3674ab8060d5e649a8dbfd66056b217b8d4a01532a54b`.
+  Verification finished at 2026-12-09T19:59:57.663754+00:00; measured script
+  wall time was 198.567 seconds including preflight, upload, full download,
+  hash checks, and final listing. Temporary downloads were cleaned up.
+- Keep decision: retain this pinned corpus as the reproducible ingestion
+  baseline; no fallback was needed. Transaction/storage costs remain estimates,
+  not a reconciled invoice. No Search indexing, embedding call, connected RAG,
+  unaided mastery, commit, push, teardown, or cloud cleanup is claimed.
+  Next: Day 7 reproducibility checkpoint; do not perform destructive teardown
+  without explicit approval.
+
+### Month 1 / Day 5 — in progress — 2026-11-06
+
+- Agent-written factual evidence; unaided assessment was not requested.
+- Rechecked Day 4 with a real keyless embeddings request: HTTP 200, 1,536
+  dimensions, six prompt tokens.
+- Implemented the FastAPI walking skeleton: exact health response and bounded
+  completion requests, server-controlled prompt/model/limits, explicit errors,
+  shared SDK client/credential lifetime, and per-process concurrency guard.
+  Extracted the existing endpoint validator into a shared app module; the
+  embeddings script retains the same validation behavior.
+- All 22 unit tests passed, including the nine Day 4 tests; `pip check` passed.
+  Initial tests caught request-state versus application-state wiring, corrected
+  before live verification. Starlette emits a non-failing deprecation warning
+  for its currently supported httpx test-client integration.
+- Actual local HTTP verification: health 200/exact JSON; two completions from
+  gpt-4.1-mini-2025-04-14, each 57 input / 32 output tokens, 89 total, cached 0.
+  Curl wall times 2,667 / 741 ms; model-call times 2,601 / 723 ms.
+  This proves developer Entra authentication, not Azure runtime identity or
+  cloud cold-start latency. The temporary local server was stopped.
+- Prepared a non-root Dockerfile and restricted build context. Docker daemon
+  access is denied; no image build or container execution is claimed.
+- Priced ACR Basic and Container Apps Consumption from current public Central
+  India INR meters; scenarios and limitations are in the README checkpoint.
+  Hosting cost/exposure approval is pending. No new Azure resources, runtime
+  role grants, or App Insights instrumentation have been deployed.
+  The approval form could not obtain a user decision; the safe default was
+  local-only, not inferred permission to create paid resources.
+- Final local checks: Python compilation, whitespace validation, related local
+  documentation links/anchors, and the targeted lesson key-pattern scan passed.
+  The scan found no matches (exit 1), not an operational scan failure or a
+  comprehensive secret audit.
+- Continued local implementation while provisioning remained unapproved:
+  gated the cumulative Bicep hosting module behind default-false `deployHosting`;
+  fixed Basic registry/Consumption-only environment, one IPv4 /32 ingress rule,
+  0..1 replicas at 0.25 vCPU / 0.5 GiB, port-8000 health probes, explicit
+  user-assigned identity, immutable image-digest deployment, and scoped image
+  pull/telemetry grants. Console/system logs use diagnostic settings targeting
+  the existing workspace, without workspace-key retrieval.
+- Added keyless request tracing using FastAPI's native provider integration
+  and the pinned Azure Monitor exporter (prerelease 1.0.0b59).
+  In-memory export tests verify SERVER request spans and token attributes,
+  exclude health probes, and check that valid/invalid prompt bodies, answer
+  text, and supplied authorization/private headers do not appear in traces.
+  No live telemetry was exported and no telemetry role was granted.
+- All 31 tests passed, including six compiled-hosting-control checks; dependency
+  consistency and source compilation passed. Azure non-creating validation
+  passed for both default and hosting-bootstrap configurations. The bootstrap
+  preflight used documentation IP 203.0.113.1 only, not an approved ingress IP.
+  Read-back confirmed seven existing project resources and no hosting creation.
+- Rechecked final API source with real local HTTP: health exact/200; completion
+  gpt-4.1-mini-2025-04-14, 57 input / 31 output tokens, 88 total, cached 0,
+  2,082 ms model-call time. The temporary listener was stopped.
+- Saved resource-specific teardown commands and the additional telemetry-grant
+  cleanup requirement. Default-false gates do not remove resources from prior
+  incremental deployments.
+- Remaining: approve scope and ingress policy; build/push the image, deploy
+  with the Day 4 identity and bounded scaling, verify HTTPS completions without
+  caller Azure credentials, trace them in App Insights, and measure cloud
+  cold/warm latency. Day 5 is not complete.
+- No commit or push was requested. Prior instructor and infrastructure edits
+  were preserved.
+
+### Month 1 / Day 5 — cloud follow-up, still in progress — 2026-11-07
+
+- After the priced hosting scope and repeated explicit instructions to finish
+  deployment, proceeded within that specific scope; approval forms themselves
+  did not return approval. Basic ACR, Consumption environment/app and two
+  scoped runtime grants were deployed successfully. No paid SKU upgrades.
+- ACR `cu1` succeeded and its immutable image was deployed. Live read-back
+  verified identity-based image pull, HTTPS, one /32 ingress restriction,
+  0.25 vCPU / 0.5 GiB, min 0/max 1, four app roles and six project descendant
+  role assignments. Model versions/capacities, Search Free and keyless
+  OpenAI/Application Insights controls were preserved.
+- A cleared-environment HTTP client inside the deployed container returned a
+  real completion: gpt-4.1-mini-2025-04-14, 57 input / 33 output tokens, total
+  90, model-call latency 2,818 ms. The controller assertion subsequently
+  failed on a shell-prompt-prefixed response marker; the successful response
+  was not rerun just to hide that harness error.
+- Actual `AppRequests` ingestion independently confirmed success/200 at
+  2026-11-07T00:15:43.748579Z with the same model, tokens and latency.
+  This proves deployed managed-identity inference and authenticated telemetry
+  ingestion over internal HTTP, not external HTTPS.
+- Public HTTPS attempts returned plain 403. Repeated IP discovery returned
+  differing IPv4 addresses here and from ACR; no broad ingress was added.
+  ACR `cu2` failed on multiline command transport; corrected structured `cu3`
+  pulled the image but failed its stable-IP precondition before API access.
+  HTTP diagnostics were enabled; no HTTP rows appeared during bounded checks,
+  so the denying gateway remains unproven. Resource-specific log tables have
+  no `_CL` suffix. Paths/query strings and forwarded IPs require care.
+- Temporarily raised min replicas for the authorized console test, then
+  restored 0. Registry remains billable; no valid public cold/warm result.
+- Implemented optional API JWT authentication: exact tenant/issuer/audience,
+  allowed user, delegated scope, signature and lifetime checks. Partial auth
+  configuration fails startup. Rejections never call the model; the caller
+  token is not forwarded to OpenAI. Health remains application-public.
+- Created a credential-free Entra API registration/service principal and
+  `access_as_user` scope, with Azure CLI preauthorized. No secrets/certificates
+  or additional Azure RBAC grants. Token acquisition failed with AADSTS65001;
+  human interactive sign-in/consent is required. The waiting process was
+  stopped; no token was obtained and consent was not bypassed.
+- All 37 tests and `pip check` passed, including real RSA JWT tests, existing
+  API/trace/embedding behavior and compiled auth/ingress controls. ACR `cu4`
+  built the JWT-capable image:
+  `sha256:1d394716d9999ae9fa2a3625b969394db0129018a25a13109a8eb130e8e1e9c8`.
+  It is not deployed; JWT mode and dynamic ingress remain unactivated.
+  Non-creating Azure validation passed with its auth configuration and /32
+  retained; this does not verify live authorization.
+- Remaining: human consent, safe authenticated image rollout before any
+  network relaxation, external caller rejection/success, observed-zero
+  cold/warm measurements and matching public-flow telemetry. This is an
+  explicitly authenticated alternative, not the original anonymous checkpoint.
+  No assessment/mastery, commit, push or teardown was performed.
+
+### Month 1 / Day 5 — assisted, authenticated checkpoint — 2026-11-07
+
+- Resolved the earlier token blocker through a normal Azure CLI retry:
+  API-scope token acquisition succeeded without interactive prompting or any
+  consent-grant operation. The exact cause of the earlier AADSTS65001 resolving
+  is unproven; consent was not bypassed. The actual Entra token passed all
+  configured signature/issuer/audience/tenant/user/scope/lifetime checks.
+- `day05-caller-auth` deployed the JWT-capable `cu4` image while retaining /32.
+  Live health returned 200, missing/malformed caller credentials returned 401
+  with Bearer challenges, and an authorized internal completion returned
+  57 input / 32 output tokens, cached 0, model latency 2,939 ms.
+  One positive console harness failed before verified output; correcting
+  terminal framing produced the successful result. Console echoes were
+  disabled, token transport used stdin, and failure output was withheld.
+- Only after this live gate verification, `day05-authenticated-ingress` enabled
+  dynamic-network HTTPS behind JWT enforcement. This is an explicit
+  authenticated alternative, not the original anonymous-caller checkpoint.
+- Observed zero replicas for revision `--0000011` at
+  2026-11-07T00:49:12.139845Z. No health request preceded the measured completion.
+  The independent stdlib HTTPS client had a cleared environment, no Azure SDK
+  context, and only the delegated API token on stdin:
+  - Cold: 200, wall 24,388 ms, model-call 2,871 ms.
+  - Warm: 200, wall 1,563 ms, model-call 901 ms.
+  - Both: gpt-4.1-mini-2025-04-14, 57 input / 32 output / 89 total tokens,
+    cached 0, nonempty answer and stop finish reason.
+  - Exact public health: 200/`{"status":"ok"}` after completion measurements.
+  - Missing and malformed tokens: 401/Bearer, not successful model requests.
+- Actual AppRequests rows match public successes at 00:49:33.449002Z and
+  00:49:37.142101Z, including model/token/latency values. The two public 401 rows
+  at 00:49:39.464731Z and 00:49:40.118873Z have no model/token attributes.
+  Rejected paths also have unit coverage asserting no model calls.
+- Final live control checks passed: immutable `cu4` digest, exact caller
+  tenant/user/client settings, managed-identity runtime and registry pull,
+  HTTPS, min 0/max 1, 0.25 vCPU/0.5 GiB, four app-scoped roles, six project
+  descendant assignments, ten resources, Search Free, pinned model versions,
+  capacity 10/NoAutoUpgrade and disabled OpenAI/Insights local auth.
+  Verification harness fixes compared ARM IDs case-insensitively and used the
+  group-scoped REST role collection rather than incompatible CLI filters.
+- All 41 tests and pip consistency passed. The reusable smoke has bearer-stdin
+  mode and tests for token non-disclosure, invalid input, bad responses and
+  unexpected authorization success. README records exact evidence, safe rerun,
+  costs, guarded deployment defaults, and targeted cleanup.
+- Day 5 is technically complete with assistance under the documented
+  authenticated adjustment. No unaided assessment/mastery, commit, push or
+  teardown was requested/performed. Registry charges continue at app scale zero.
+
+### Month 1 / Day 4 — assisted — 2026-11-06
+
+- Prerequisite: both Day 3 model deployments were `Succeeded`, with exact pinned
+  versions. Expected subscription remains enabled/default; project scope was
+  checked before deployment.
+- Scope adjustment: official Search prerequisites require Basic or higher for
+  outbound managed identities. Kept Free, deferred Search-to-Blob and
+  Search-to-OpenAI permissions, and revised the lesson accordingly. No paid
+  resources or unsupported Search identity were created.
+- Built: reusable application user-assigned identity, created before the app so
+  Day 5 can attach it. App roles: OpenAI User on this OpenAI account and
+  Search Index Data Reader on this Search service. Optional developer user
+  roles: OpenAI User on the account and Key Vault Reader on the vault.
+  Role assignment names are deterministic; runtime identity dependencies are
+  symbolic and principal types explicit. No app Owner/Contributor or Blob
+  grants; no changes to the learner's inherited subscription roles.
+- Authorization lesson: vault metadata initially returned `ForbiddenByRbac`
+  despite the learner's subscription Owner role. After scoped metadata Reader
+  assignment, secret and key inventories each returned 0; no values retrieved.
+- Deployment: Bicep build/lint and Azure validation passed. What-if
+  could not resolve app-role names from runtime principal references, both
+  before and after deployment; those two assignments remain `Unsupported`.
+  Developer grants show `NoChange` / `NoEffect` principal-type metadata.
+  Full preview coverage is not claimed.
+  `day04-access` and `day04-access-repeat` both succeeded. Live verification
+  found exactly the four expected principal/role/resource-scope tuples and
+  principal types, no extra grants in the group, no app subscription/RG roles,
+  seven top-level resources, and preserved Search Free/OpenAI keyless settings.
+- Python: created isolated `.venv` and pinned Azure Core 1.41.0, Azure Identity
+  1.27.0, and OpenAI 2.54.0 in requirements.txt. Saved the embeddings smoke
+  script and focused unit tests; no global Python installation was changed.
+  All nine tests passed and `pip check` found no broken dependencies. Tests
+  cover the exact dimension, nonfinite values, response count/index/status,
+  endpoint validation, credential wiring, and explicit error reporting.
+- Keyless evidence: `AZURE_TOKEN_CREDENTIALS=AzureCliCredential` selected the
+  CLI-backed credential within DefaultAzureCredential. One real request
+  returned HTTP 200, `text-embedding-3-small`, exactly 1,536 finite vector
+  values, and 6 prompt tokens. No bearer token/vector contents printed or
+  saved; SDK retries disabled. This proves developer Entra access, not yet
+  application managed-identity inference.
+- Negative verification: the lesson's key-pattern scan across app/, ingestion/,
+  and infra/ returned exit 1 with no matching files. The check explicitly
+  distinguishes no matches from scan errors; it is not a comprehensive secret
+  audit. Vault metadata inventories each returned zero.
+- Assessment: not requested. Day 4 is technically complete with assistance under
+  the documented Free-tier adjustment; no unaided mastery or Search outbound
+  access is claimed. Next: Day 5, attach the identity and verify the walking
+  skeleton from its actual runtime. Source changes remain uncommitted.
+
+### Month 1 / Day 3 — assisted — 2026-11-06
+
+- Decision: learner approved GPT-4.1 mini as the replacement for rejected
+  GPT-4o mini. Verified East US quota before creating resources; account
+  `aoai-agentops-dev-n6427cwl3zfzo` uses S0 with API keys and dynamic throttling
+  disabled. Existing resources remain in Central India; Global Standard
+  inference is not restricted to the account region.
+- Built: OpenAI module with pinned `gpt-4.1-mini` version `2025-04-14`
+  (GlobalStandard) and `text-embedding-3-small` version `1` (Standard).
+  Both capacity defaults are 10 with min/max 10..30 at entry/module boundaries.
+  Model creation is serialized within the account; both use `NoAutoUpgrade`.
+- Verification: warning-free Bicep build/lint, full Azure validation, and
+  two complete deployments (`day03-ai`, `day03-ai-repeat`) succeeded.
+  Independent read-back passed 28 checks covering exact model names/versions,
+  provisioning states, SKUs, capacity 10 and actual token limit 10,000/60 seconds
+  for each; account endpoint/authentication; six top-level project resources;
+  and preserved Search Free, Day 2 controls, INR 10,000 budget and six alerts.
+- Guardrails: compiled entry/module schemas enforce the exact capacity bounds.
+  Azure validation rejected chat and embedding capacity 9 and 31. No negative
+  test resources were deployed.
+- Preview: Day 2 resources and the OpenAI account show `NoChange`; model
+  currentCapacity/default raiPolicyName and Search endpoint produce
+  provider-returned-field deletion deltas. Repeated deployments preserve
+  the verified values; zero preview drift is not claimed.
+- Cost: East US public retail rates verified at USD 0.40 input / 1.60 output
+  per million chat tokens and USD 0.022/million regional embedding tokens.
+  Example 10k questions at 2,500 input + 400 output tokens costs USD 16.40,
+  not the original USD 6.15. No inference workload or judge was started.
+  Earlier empty cost rows/unavailable forecast remain reporting limitations,
+  not evidence of zero bill; credit balance was not refreshed.
+- Lifecycle: Azure's published schedule lists GPT-4.1 mini as deprecated,
+  retiring 2027-04-14. This subscription accepted both actual deployments.
+  Review monthly and migrate before retirement; version pinning does not
+  extend support.
+- Documentation: current generator references and cost assumptions updated;
+  same-model judge independence/strength must not be assumed after this change.
+  Prior `in progress` evidence below is historical, not the current blocker state.
+- Assessment: not requested. Day 3 technical verification is complete with
+  assistance, not mastered. Inference, embedding dimensions, and application
+  authorization have not been tested; Day 4 is managed identity + scoped RBAC.
+  Model-related source/documentation changes are saved locally; no commit
+  or push is claimed for this follow-up.
 
 ### Month 1 / Day 3 — in progress — 2026-11-06
 

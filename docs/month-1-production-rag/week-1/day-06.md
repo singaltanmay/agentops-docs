@@ -24,7 +24,7 @@ Re-run Day 5's independent verification ("Walking skeleton — live completion f
 Expected output is stated *before* you run each step. If you see something else, stop and check the failure table below.
 
 ### Step 1 — Clone pinned
-`git clone --branch <recent release branch> --depth 1 https://github.com/kubernetes/website` (repo address per the research report). Record the branch + commit SHA in the manifest. Verify the repo LICENSE at clone time (docs contributions CC BY-SA 4.0 per contributor guidance — confirm, don't assume).
+`git clone --branch <recent release branch> --depth 1 https://github.com/kubernetes/website` (repo address per the research report). Record the branch + commit SHA in the manifest. Verify the repo LICENSE at clone time; the pinned release-1.36 snapshot uses **CC BY 4.0**, not the earlier course assumption of CC BY-SA 4.0. Preserve attribution and the license reference.
 
 **Expected output:** Manifest contains branch + SHA; LICENSE file checked and noted.
 

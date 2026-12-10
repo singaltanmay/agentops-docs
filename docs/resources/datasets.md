@@ -7,8 +7,10 @@
   count at clone time and record it). Pinned to a single recent release branch.
 - **Issues:** `kubernetes/kubernetes`, filtered to **closed + labelled + answered**.
   Noisy by default (templates, bots, duplicates) — filtering is part of the work.
-- **Licence:** docs contributions CC BY-SA 4.0 per Kubernetes contributor guidance;
-  code Apache-2.0. Verify the repo `LICENSE` at clone time.
+- **Licence:** the Day 6 pinned `kubernetes/website` release-1.36 snapshot has
+  a CC BY 4.0 root `LICENSE`, verified on 2026-12-09. Preserve attribution and
+  verify the pinned source license rather than assuming a license for all
+  documentation or embedded code.
 - **Why this corpus:** hierarchical, versioned, real documentation with headings,
   code, and YAML — ideal for chunking experiments; flags and YAML keys make
   **BM25-vs-vector differences measurable** (hybrid should visibly win); closed

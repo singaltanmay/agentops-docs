@@ -22,7 +22,7 @@ Lesson 3 declarations done.
 Re-run the previous lesson's independent verification (Month 4 Week 2, Lesson 3 (Calibration I — fix the judge from its disagreements)) before starting. If it no longer passes, repair first and compress today's objective — never stack new work on a broken base.
 
 ## Core concept
-Method per bias: construct paired variants from calibration items (not new labels — transform, don't relabel): order-swapped pairs for any comparative judging; length-padded/truncated variants where the *content* verdict is known; family-swap by scoring generator-model outputs vs judge-model outputs on the same items (your generator is `gpt-4o-mini`, judge `gpt-4.1-mini` — same vendor family, so treat self-preference as a live risk, measured by comparing judge verdicts against labels split by output source).
+Method per bias: construct paired variants from calibration items (not new labels — transform, don't relabel): order-swapped pairs for any comparative judging; length-padded/truncated variants where the *content* verdict is known; family-swap by scoring outputs from distinct model sources on the same items. The generator now uses `gpt-4.1-mini`, also the baseline judge candidate: separate deployments of the same model are not a family-swap control. Before this experiment, select an approved distinct comparator or judge, record its version/cost, and compare judge verdicts against labels split by output source. Treat same-model and same-vendor self-preference as live risks, not independence.
 
 ## Build steps
 Expected output is stated *before* you run each step. If you see something else, stop, classify the error (slip / execution-model / API misconception / design misconception), and check the failure notes.

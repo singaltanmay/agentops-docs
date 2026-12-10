@@ -4,12 +4,21 @@ All prices from Microsoft pricing pages/docs as researched 2026-10-28. Token pri
 marked `index` were read via search-index text of Microsoft's pages — re-verify in
 Foundry before relying on them for a new deployment.
 
+Current generator decision (2026-11-06): the learner approved GPT-4.1 mini
+`2025-04-14` after the original GPT-4o mini deployment was rejected. Chat is
+GlobalStandard in East US; embeddings remain Standard `text-embedding-3-small`
+version `1`, each at 10k TPM. Both deployed successfully. Azure's
+[retirement schedule](https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-retirement-schedule)
+lists the chat version as deprecated with retirement on 2027-04-14; review monthly
+and evaluate a replacement before that date. Availability in this subscription
+does not imply availability in a new subscription.
+
 ## System → service map
 
 | System part | Azure service | Role / why |
 |---|---|---|
-| Chat / generation | Azure OpenAI — `gpt-4o-mini` (Global Standard, pay-as-you-go) | Cited-answer generation, query rewriting. Quality experiments drive model choice, not cost |
-| Judge model | `gpt-4.1-mini` (second deployment, same resource) | LLM-as-judge for Ragas/promptfoo. Deliberately stronger than the generator; sampled/eval traffic only |
+| Chat / generation | Azure OpenAI — `gpt-4.1-mini` (Global Standard, pay-as-you-go) | Cited-answer generation, query rewriting; approved replacement, with quality/latency still to measure |
+| Judge model | `gpt-4.1-mini` baseline candidate, separate future deployment | LLM-as-judge for Ragas/promptfoo; sampled/eval traffic only. Now the same model as the generator, not automatically stronger or independent; reassess/calibrate before use |
 | Embeddings | `text-embedding-3-small` (1,536-dim) | Index + query embeddings, integrated vectorization. 3-large is a Month 1 A/B only |
 | Reranking | AI Search semantic ranker (built-in) | L3 rerank of hybrid results; no separate service to pay for |
 | Retrieval / vector store | AI Search — **Free → Basic** | BM25 + vector (HNSW) + hybrid (RRF) + semantic ranker + integrated vectorization in one service |
@@ -29,8 +38,8 @@ Foundry before relying on them for a new deployment.
 
 | Item | Price | Flag |
 |---|---|---|
-| gpt-4o-mini | $0.15 in / $0.075 cached in / $0.60 out per 1M tokens; Batch = half | `index` |
-| gpt-4.1-mini | $0.40 / $1.60 per 1M (in/out) | `index` — **UNVERIFIED** against the rendered page; confirm in Foundry |
+| gpt-4o-mini (historical baseline, not deployed) | $0.15 in / $0.075 cached in / $0.60 out per 1M tokens; Batch = half | `index`; new deployment rejected in this subscription |
+| gpt-4.1-mini (current generator) | $0.40 / $1.60 per 1M (in/out) | East US Global Standard public retail API verified 2026-11-06; not a subscription-specific quote |
 | text-embedding-3-small / -large | $0.022 / $0.143 per 1M tokens | `index` |
 | AI Search Free | $0 — 50 MB, 3 indexes | verified live |
 | AI Search **Basic** | **$73.73/mo** per search unit — 15 GB, 15 indexes | verified live |
@@ -46,9 +55,12 @@ Foundry before relying on them for a new deployment.
 | Container Registry Basic | ≈$5/mo | third-party examples only — **UNVERIFIED** from Microsoft |
 | Azure ML GPU hourly | Not captured from Microsoft's pages | **UNVERIFIED** — price the exact VM in the Pricing Calculator before creating anything; the Month 5 $40 is a cap, not a quote |
 
-**Worked token math:** 10,000 queries/mo × ~2,500 in + ~400 out tokens on
-gpt-4o-mini ≈ **$6/mo**. Embedding a ~5M-token corpus ≈ **$0.11**. Models are
-nearly free at this scale; fixed tiers are the budget game.
+**Current worked token math:** 10,000 queries/mo × ~2,500 in + ~400 out tokens
+on GPT-4.1 mini = **USD 16.40/mo**, compared with USD 6.15 at the original
+GPT-4o mini rates. This excludes judges and other model calls. The selected
+East US regional embedding rate was verified at USD 0.022/million tokens
+on 2026-11-06, so embedding a ~5M-token corpus is approximately **USD 0.11**.
+Quotas limit rate, not monthly cost; retain application token budgets.
 
 ## Monthly budget
 
@@ -58,6 +70,8 @@ These USD estimates are the original course model, not a guarantee that each
 month fits this subscription's approximately INR 12,500 starting credit. Recheck
 regional pricing and the remaining account balance before enabling paid tiers;
 the active project budget is INR 10,000 and covers only its resource group.
+The generator replacement alone adds USD 10.25/month at the worked workload;
+the original monthly totals have not been recalculated for this change.
 
 ## Services that would blow the budget (banned)
 

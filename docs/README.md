@@ -26,7 +26,7 @@ Architecture and dataset decisions: [resources/](resources/).
 
 ## Fixed constraints (do not renegotiate mid-course)
 
-- **Azure only.** AI Search **Basic** ($73.73/mo — Standard S1 at $245.28 blows the budget alone), `gpt-4o-mini` + `text-embedding-3-small`, Postgres Flexible **B1ms** joins in Month 2.
+- **Azure only.** AI Search starts on **Free**, with Basic subject to a price/budget review and migration. The approved models are `gpt-4.1-mini` + `text-embedding-3-small`; see the [current model decision, rates, and lifecycle](resources/azure-architecture-and-budget.md). Postgres Flexible **B1ms** joins in Month 2.
 - **Advanced only.** No basics, no beginner tutorials, no paid courses.
 - **One cumulative build.** Every lesson leaves the system running and better than yesterday.
 - **Dataset:** Kubernetes docs (Concepts + Tasks) + filtered closed GitHub issues. Fallback: SEC EDGAR. See [resources/datasets.md](resources/datasets.md).

@@ -7,7 +7,7 @@ by CI on merge. Issues mining for the Week 4 golden set begins.
 **The shootout:** vector-only vs BM25-only vs hybrid (RRF) vs hybrid + semantic
 ranker, on the probe set + 30 new questions, using Week 2's winning chunking.
 Then the product slice: `POST /ask` → hybrid+semantic retrieval (top-k from the
-experiment, not guessed) → `gpt-4o-mini` with a stable, cacheable system-prompt
+experiment, not guessed) → `gpt-4.1-mini` with a stable, cacheable system-prompt
 prefix and **structured output** (answer + citations[] with chunk IDs +
 `answerable: bool`). The `audience` metadata + OData filter field lands now as the
 access-control seam (real per-user trimming is Month 4).

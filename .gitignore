@@ -10,6 +10,9 @@ venv/
 .coverage
 htmlcov/
 
+# Pinned upstream corpus checkout; provenance is tracked in data/corpus-manifest.json.
+/data/kubernetes-website/
+
 # Node
 node_modules/
 dist/

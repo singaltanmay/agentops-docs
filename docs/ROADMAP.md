@@ -92,8 +92,8 @@ gap list; applications submitted; negotiation anchored to level, not just comp.
 
 | Part | Choice | Note |
 |---|---|---|
-| Chat / generation | Azure OpenAI `gpt-4o-mini` | ~$6/mo at 10k queries; never PTU |
-| Judge | `gpt-4.1-mini` (second deployment) | Stronger than the generator; sampled/eval traffic only |
+| Chat / generation | Azure OpenAI `gpt-4.1-mini` | Approved replacement; USD 16.40/mo at 10k queries × 2,500 input + 400 output tokens; never PTU |
+| Judge | `gpt-4.1-mini` baseline candidate, separate future deployment | Same model as the generator after replacement; reassess/calibrate rather than assuming greater strength or independence |
 | Embeddings | `text-embedding-3-small` | 3-large is an A/B experiment, not the default |
 | Retrieval | Azure AI Search **Basic** | BM25 + vector + hybrid (RRF) + semantic ranker in one service |
 | State | PostgreSQL Flexible **B1ms** + pgvector | Month 2+; state/checkpoints/eval results, not a second vector store by default |
@@ -107,6 +107,10 @@ This learner's current Visual Studio billing period started with about INR 12,50
 in credit, so these estimates are not automatically affordable under the current
 subscription. Recalculate and trim paid-service scope before deploying each
 month's resources.
+These original totals also predate the approved generator replacement:
+GPT-4.1 mini adds USD 10.25/month over the original GPT-4o mini at the worked
+10k-query workload. Recalculate model and judge allowances before relying on
+the totals; see the current [model decision and rates](resources/azure-architecture-and-budget.md).
 
 | Line | M1 | M2 | M3 | M4 | M5 | M6 |
 |---|---:|---:|---:|---:|---:|---:|

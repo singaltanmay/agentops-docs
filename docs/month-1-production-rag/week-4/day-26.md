@@ -30,7 +30,11 @@ Spread: 2 infra, 3 retrieval, 2 generation, 3 golden-set design. Confidence-tagg
 **Expected output:** Score sheet logged; any KC dropping to fragile gets a named repair slot in Days 27–28 warm-ups.
 
 ### Step 2 — Precondition checklist
-golden-v1.0 tag present · /ask assertions green · gpt-4.1-mini judge deployment exists (second deployment, stronger than the generator — deliberate: judge ≠ generator) · Batch API mechanics skimmed (50% saving on judge runs where tooling allows).
+golden-v1.0 tag present · /ask assertions green · separate judge deployment exists
+(`gpt-4.1-mini` is the baseline candidate; reassess current availability and
+calibrate it, because the generator now uses the same model) · Batch API
+mechanics skimmed (50% saving on judge runs where tooling allows).
+Separate deployments isolate traffic and quotas, not model bias or capability.
 
 **Expected output:** Checklist all-green or the gap becomes Monday's first step, named today.
 

@@ -32,6 +32,12 @@ For 20 tuning-split rows: question, /ask answer, retrieved chunk texts, referenc
 ### Step 2 — Configure metrics + judge
 Faithfulness, LLMContextRecall, LLMContextPrecisionWithReference, FactualCorrectness; judge model = your gpt-4.1-mini deployment; embeddings per Ragas's needs. Pin the Ragas version in requirements and the log.
 
+Use a separate judge deployment, for example `judge-gpt-4.1-mini`, rather than
+the generator deployment. The generator now also uses GPT-4.1 mini; this
+baseline judge is not a stronger or independent model. Recheck lifecycle and
+calibrate against human labels before relying on it; record any approved model
+change and its cost.
+
 **Expected output:** One metric runs end-to-end on 2 rows without error. Version + config committed.
 
 ### Step 3 — Run the 20

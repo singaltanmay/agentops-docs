@@ -22,13 +22,13 @@ Lesson 1 harness working; Month 1 retrieval shootout numbers at hand.
 Re-run the previous lesson's independent verification (Month 2 Week 1, Lesson 1 (Ablation harness — freeze the experiment protocol)) before starting. If it no longer passes, repair first and compress today's objective — never stack new work on a broken base.
 
 ## Core concept
-Multi-query: generate N paraphrases/sub-questions with `gpt-4o-mini`, retrieve per variant, fuse (RRF). Decomposition: split multi-hop questions into sequential sub-questions. Both are prompt+plumbing, no new services. Measure retrieval metrics *and* added latency/cost per query — a Recall win that doubles p95 may still lose.
+Multi-query: generate N paraphrases/sub-questions with `gpt-4.1-mini`, retrieve per variant, fuse (RRF). Decomposition: split multi-hop questions into sequential sub-questions. Both are prompt+plumbing, no new services. Measure retrieval metrics *and* added latency/cost per query — a Recall win that doubles p95 may still lose.
 
 ## Build steps
 Expected output is stated *before* you run each step. If you see something else, stop, classify the error (slip / execution-model / API misconception / design misconception), and check the failure notes.
 
 ### Step 1 — Implement multi-query behind a flag
-Add `rewrite: none|multi` to the harness config. Implementation: one `gpt-4o-mini` call producing 3 variants, one retrieval per variant, RRF fusion into the existing ranker stage.
+Add `rewrite: none|multi` to the harness config. Implementation: one `gpt-4.1-mini` call producing 3 variants, one retrieval per variant, RRF fusion into the existing ranker stage.
 
 **Expected output:** Flag off = bit-identical results to Lesson 1's base run; flag on = retrieval logs show 4 query variants.
 

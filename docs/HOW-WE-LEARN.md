@@ -7,6 +7,15 @@ linking the lesson, explaining a small reading chunk, then implementing and veri
 it with available tools. Pause only for manual effort, required approvals, or decisions
 that cannot safely be inferred; do not require approval for every routine local chunk.
 
+Asking the agent to do all the work delegates the commands, edits, and configuration,
+not the education. It must still take the learner through the lecture: introduce each
+new concept/service and its place in the system, explain meaningful settings and
+tradeoffs before implementing a small chunk, then interpret the verified result and
+its limitations. Links, tool narration, and a final completion checklist do not replace
+teaching in the conversation. Keep these explanations alongside the work without
+quizzes or repeated permission gates; do not wait for the learner to ask what each
+service is.
+
 Quizzes, baseline diagnostics, retrieval warm-ups, confidence ratings, teach-backs,
 unaided probes, and learner reflections are opt-in, not required. The assessment rules
 below apply when the learner explicitly requests that mode. Technical verification,

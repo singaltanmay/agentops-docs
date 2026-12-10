@@ -4,16 +4,17 @@
 
 ## Current checkpoint — 2026-11-06
 
-Search Free is deployed and verified; Day 3 remains **in progress**.
-Azure preflight rejects new `gpt-4o-mini` version `2024-07-18` deployments
-with `ServiceModelDeprecating`, even though the model catalog lists it.
-Do not copy the historical model/pricing assumptions below into a deployment
-without checking availability. A supported replacement requires an explicit
-decision, current quota/pricing checks, and recorded versions before proceeding.
-See the [implementation checkpoint](../../../README.md#day-3-checkpoint--in-progress).
+Search Free and both model deployments are verified; Day 3 is **assisted**.
+The learner approved `gpt-4.1-mini` version `2025-04-14` after Azure rejected
+the original `gpt-4o-mini` version `2024-07-18`. Chat uses GlobalStandard and
+`text-embedding-3-small` version `1` uses Standard in East US, each at 10k TPM.
+Both full deployments succeeded. No inference or unaided assessment is claimed.
+See the [implementation checkpoint](../../../README.md#day-3-checkpoint--assisted)
+for exact versions, rates, read-back commands, and the 2027-04-14 chat-model
+retirement warning.
 
 ## Objective
-Add an Azure OpenAI resource with gpt-4o-mini + text-embedding-3-small deployments (low TPM quotas) and AI Search on Free tier, from Bicep — verified by `az cognitiveservices account deployment list` showing both deployments.
+Add an Azure OpenAI resource with gpt-4.1-mini + text-embedding-3-small deployments (low TPM quotas) and AI Search on Free tier, from Bicep — verified by `az cognitiveservices account deployment list` showing both deployments.
 
 ## Why this exists
 These are the two AI resources everything else calls. Free tier for Search is deliberate sequencing: Basic ($73.73/mo) starts only when the Free ceiling (50 MB, 3 indexes) bites in Week 2 — paying for Week 1 would buy nothing.
@@ -27,13 +28,25 @@ These are the two AI resources everything else calls. Free tier for Search is de
 Re-run Day 2's independent verification ("Bicep core I — storage, secrets, monitoring with caps") before starting. If it no longer passes, the environment has rotted — repair it first and compress today's objective; do not stack new work on a broken base.
 
 ## Core concept
-**Completion problem:** yesterday's modules are the worked example; today you complete the same pattern for two new resource types with the SKU/quota lines blanked in your own notes first — fill them from the pricing research (mini: $0.15/$0.60 per 1M; embeddings ~$0.022/1M; quotas low on purpose so a runaway loop hits a quota, not your budget).
+The OpenAI account supplies an endpoint; its deployments select model versions.
+Chat writes answers, while embeddings turn text into vectors for retrieval.
+Use yesterday's module pattern with pinned versions and bounded capacity.
+Verified East US retail rates are USD 0.40 input / 1.60 output per million
+GPT-4.1 mini tokens and USD 0.022/million regional embedding tokens. Quotas
+limit request rate, not total spending; application token budgets are still needed.
 
 ## Build steps
 Expected output is stated *before* you run each step. If you see something else, stop and check the failure table below.
 
 ### Step 1 — Add the Azure OpenAI module
-One account, two deployments: chat = `gpt-4o-mini`, embeddings = `text-embedding-3-small` (1,536-dim). Set deployment TPM quotas low (10–30k TPM range). Note the exact model versions the deployment returns — pin them in the README.
+One account, two deployments: chat = `gpt-4.1-mini` version `2025-04-14`,
+embeddings = `text-embedding-3-small` version `1` (intended default 1,536-dim).
+Use East US independently of the existing resources' Central India location.
+Chat uses GlobalStandard; embeddings use Standard. Set capacity 10 for 10k TPM
+per model, with 10..30 bounds, and verify actual token limits in Azure's response.
+Disable API keys and dynamic throttling; use `NoAutoUpgrade` and record lifecycle
+dates. Pin returned model versions in the README; measure embedding dimensions
+when the client is wired rather than claiming a deployment validates response shape.
 
 **Expected output:** Both deployments listed with state succeeded; versions recorded, not assumed.
 

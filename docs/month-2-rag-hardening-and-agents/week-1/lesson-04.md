@@ -28,7 +28,7 @@ For each chunk, generate a short context prefix situating it in its document (ti
 Expected output is stated *before* you run each step. If you see something else, stop, classify the error (slip / execution-model / API misconception / design misconception), and check the failure notes.
 
 ### Step 1 — Generate prefixes for a subset
-Run prefix generation over one docs section (~100 chunks) with `gpt-4o-mini` via Batch where the tooling allows; store prefix as chunk metadata.
+Run prefix generation over one docs section (~100 chunks) with `gpt-4.1-mini` via Batch where the tooling allows; store prefix as chunk metadata.
 
 **Expected output:** Subset re-indexed; a sampled chunk shows its prefix in the index payload.
 

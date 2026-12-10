@@ -1,7 +1,7 @@
 # Week 1 — IaC + Walking Skeleton
 
 **Week goal:** the whole Azure environment exists as code, costs are capped and
-alerting, and a deployed container returns a live `gpt-4o-mini` completion through
+alerting, and a deployed container returns a live `gpt-4.1-mini` completion through
 a managed identity — no keys anywhere. By the gate, you can tear it all down and
 redeploy from clean state, unaided.
 
@@ -9,7 +9,7 @@ redeploy from clean state, unaided.
 (50/80/100% actual and forecast alerts, set below the verified credit balance),
 Blob (Hot, LRS), Key Vault, Log Analytics + App Insights (daily cap, 31-day
 retention), ACR Basic, Container Apps environment, AI Search **Free**, Azure
-OpenAI with `gpt-4o-mini` + `text-embedding-3-small` (low TPM quotas), managed
+OpenAI with `gpt-4.1-mini` + `text-embedding-3-small` (low TPM quotas), managed
 identities + RBAC. Corpus cloned and counted.
 
 | Day | Type | Title |

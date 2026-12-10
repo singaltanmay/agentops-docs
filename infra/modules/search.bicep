@@ -1,6 +1,7 @@
 param name string
 param location string
 param tags object
+param appPrincipalId string
 
 @allowed([
   'free'
@@ -29,6 +30,18 @@ resource service 'Microsoft.Search/searchServices@2025-05-01' = {
     networkRuleSet: {
       bypass: 'None'
     }
+  }
+}
+
+var indexDataReaderRoleId = subscriptionResourceId('Microsoft.Authorization/roleDefinitions', '1407120a-92aa-4202-b7e9-c0e197c71c8f')
+
+resource appSearchReader 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  name: guid(service.id, appPrincipalId, indexDataReaderRoleId)
+  scope: service
+  properties: {
+    principalId: appPrincipalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: indexDataReaderRoleId
   }
 }
 
