@@ -24,9 +24,9 @@ One row per lesson. **Status values:** `not started` · `in progress` · `assist
 | ☑ | 12 | Rest / review — Week 2 mixed check so far | assisted |
 | ☑ | 13 | Embeddings A/B + the chunking decision | assisted |
 | ◐ | 14 | Week 2 gate — one-command reindex, reconciled | in progress |
-| ◐ | 15 | Retrieval I — vector vs BM25 vs hybrid, honestly compared | in progress |
+| ☑ | 15 | Retrieval I — vector vs BM25 vs hybrid, honestly compared | assisted |
 | ◐ | 16 | Retrieval II — semantic ranker + the winner ships | in progress |
-| ◐ | 17 | Cited-answer API — structured outputs + refusals | in progress |
+| ☑ | 17 | Cited-answer API — structured outputs + refusals | assisted |
 | ◐ | 18 | Minimal UI + per-stage tracing | in progress |
 | ◐ | 19 | Rest / review — retrieval consolidation | in progress |
 | ◐ | 20 | CI/CD — deploy on merge, from GitHub Actions | in progress |
@@ -264,11 +264,22 @@ One entry per status change. Format:
   citation IDs to the retrieved set and attaches complete source metadata on the
   server; the same live question then passed unchanged membership checks.
   Unknown/duplicate references and malformed outputs still fail explicitly.
+- Final live checkpoint **passed** against API revision `--0000003`: **15/15**
+  schema-valid responses, **10/10** supported answers, **32/32** claimed citations
+  independently resolved with matching complete section paths, and **5/5** correct
+  refusals. Nonzero trace and request IDs were required on every response.
+  [Machine-readable report](../evals/day17-live-smoke.json).
+  This verifies the API contract, citation resolution and sampled refusal behavior,
+  **not** answer faithfulness or factual correctness. Day 17 is assisted on the
+  explicitly provisional hybrid/top-k-5 baseline; Day 16's final selection remains open.
 - Live telemetry reached App Insights: 16 correlated stage rows spanning
   `rag.embed`, `rag.retrieve`, `rag.generate`, and `rag.validate`
   ([content-free query result](../evals/day18-live-telemetry.json)).
   Live logs also exposed an exporter using the global proxy tracer provider;
   passing the application's actual provider explicitly fixes that configuration.
+  The saved query result now joins the first four request IDs from the final
+  checkpoint to all four stages each. Final-revision sampled logs showed no
+  recurrence of the exporter or citation-validation failures.
 - The deployed UI proxy rejected anonymous feedback (**401**), accepted an
   authenticated synthetic record (**201**), and an independent Blob GET matched
   every persisted field ([receipt](../evals/day18-live-feedback.json)).
@@ -296,8 +307,15 @@ One entry per status change. Format:
   is not authenticated yet; no PR, merge or GitHub-driven deployment is claimed.
   Main and delivery Bicep templates compile; official actionlint 1.7.7 passed
   after checksum verification; Next.js production build/type-check passed.
-- Remaining live gates: 15-call cited-answer/refusal checkpoint, live authenticated
-  UI/Blob/telemetry flow and honest feedback review; human Day 16 scorecard and
+- Implementation commit `bff572f` was pushed to `month1-week3-rag-delivery` using
+  the existing SSH credentials, without GitHub CLI login. Separate teaching-agent
+  edits and bulk generated corpus snapshots were left untouched and uncommitted.
+  [Compare/open PR](https://github.com/singaltanmay/agentops-docs/compare/main...month1-week3-rag-delivery?expand=1).
+  Neither the CLI nor the embedded GitHub browser has an authenticated API/web
+  session, so no PR was created. **No merge was performed.**
+- Remaining gates: Day 14's failed 30-minute reindex target; the real public
+  Microsoft-authenticated ask/expand/label flow and honest feedback collection;
+  human Day 16 scorecard and
   consistency check; final measured decision/freeze; GitHub configuration, PR checks,
   deliberate red run, and eventual separately authorized merge-based deployment.
   No learner answers, human scores or reflection have been invented.

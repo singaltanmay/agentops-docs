@@ -1,0 +1,116 @@
+{
+  "calls": 15,
+  "supported_answers": 10,
+  "expected_supported": 10,
+  "correct_refusals": 5,
+  "expected_refusals": 5,
+  "passed": true,
+  "checks": [
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 2,
+      "request_id": "ab57ee93-9ec7-4b68-821f-b03222350498",
+      "latency_ms": 9215
+    },
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 5,
+      "request_id": "6537941f-db0b-4b38-8c05-7a1631b3fc62",
+      "latency_ms": 5974
+    },
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 3,
+      "request_id": "dc57f302-997b-483f-905b-f2a9ab98f5d1",
+      "latency_ms": 5133
+    },
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 4,
+      "request_id": "69e146f8-2ffc-47d2-87bc-7eacf445ed4e",
+      "latency_ms": 5117
+    },
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 4,
+      "request_id": "2b79799c-7346-4c7b-a1e8-59d99d6fa008",
+      "latency_ms": 5231
+    },
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 3,
+      "request_id": "f24eddbf-2c3d-4d23-9821-352f74f0f4fc",
+      "latency_ms": 5636
+    },
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 2,
+      "request_id": "75545c44-d3b8-45c5-9988-347c16ca56b2",
+      "latency_ms": 4077
+    },
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 3,
+      "request_id": "90ecf30c-a630-4b44-94f4-77a10052f579",
+      "latency_ms": 5013
+    },
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 3,
+      "request_id": "713a5885-6078-4465-b882-bb0eb296309f",
+      "latency_ms": 4925
+    },
+    {
+      "expected_answerable": true,
+      "answerable": true,
+      "citations_resolved": 3,
+      "request_id": "6493f6e1-5a2a-49f8-a686-dab2d1de89cc",
+      "latency_ms": 5118
+    },
+    {
+      "expected_answerable": false,
+      "answerable": false,
+      "citations_resolved": 0,
+      "request_id": "e2023ce9-fa5e-48ca-9e23-6b20b310efea",
+      "latency_ms": 3371
+    },
+    {
+      "expected_answerable": false,
+      "answerable": false,
+      "citations_resolved": 0,
+      "request_id": "6f3ef3db-47c9-4a79-a489-91c0a0d5f1d9",
+      "latency_ms": 3346
+    },
+    {
+      "expected_answerable": false,
+      "answerable": false,
+      "citations_resolved": 0,
+      "request_id": "342a6875-f513-4502-8096-dc670bfd4c72",
+      "latency_ms": 3027
+    },
+    {
+      "expected_answerable": false,
+      "answerable": false,
+      "citations_resolved": 0,
+      "request_id": "fa98a9d4-c62e-479d-a34e-618057bb3246",
+      "latency_ms": 2615
+    },
+    {
+      "expected_answerable": false,
+      "answerable": false,
+      "citations_resolved": 0,
+      "request_id": "d760ef76-bc5a-40f4-8cfa-0597ac1ebc47",
+      "latency_ms": 2791
+    }
+  ],
+  "limitation": "Checks schema, citation resolution and refusal behavior, not factual correctness."
+}
