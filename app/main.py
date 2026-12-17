@@ -1,16 +1,18 @@
 import logging
 import os
 from collections.abc import AsyncIterator
-from contextlib import ExitStack, asynccontextmanager
+from contextlib import ExitStack, asynccontextmanager, contextmanager
 from dataclasses import dataclass
 from threading import BoundedSemaphore
 from time import perf_counter
 from typing import Annotated
+from uuid import uuid4
 
+import httpx
 from azure.core.exceptions import ClientAuthenticationError
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 from azure.monitor.opentelemetry.exporter import AzureMonitorTraceExporter
-from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from openai import APIConnectionError, APIStatusError, APITimeoutError, AzureOpenAI
 from opentelemetry import trace
 from opentelemetry.sdk.resources import Resource
@@ -20,6 +22,8 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
 from app.azure_openai import validate_endpoint
 from app.auth import ApiAuth, AuthConfig, authorize
+from app.feedback import Feedback, FeedbackSettings, FeedbackStore
+from app.rag import Answer, Chunk, RagService, RagSettings
 
 logger = logging.getLogger("agentops.api")
 SYSTEM_PROMPT = (
@@ -77,9 +81,50 @@ class CompletionResponse(BaseModel):
     latency_ms: int = Field(ge=0)
 
 
+class AskRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    question: Annotated[
+        str, StringConstraints(strict=True, strip_whitespace=True, min_length=1, max_length=2000)
+    ]
+
+
+@contextmanager
+def rag_operation(request: Request):
+    slot: BoundedSemaphore = request.app.state.completion_slot
+    if not slot.acquire(blocking=False):
+        raise HTTPException(429, "A request is already running.", headers={"Retry-After": "1"})
+    try:
+        yield
+    except ClientAuthenticationError:
+        logger.error("RAG Azure credential authentication failed.")
+        raise HTTPException(503, "Azure authentication unavailable.") from None
+    except (APITimeoutError, httpx.TimeoutException):
+        logger.error("RAG upstream request timed out.")
+        raise HTTPException(504, "An upstream service timed out.") from None
+    except (APIConnectionError, httpx.RequestError):
+        logger.error("RAG upstream connection failed.")
+        raise HTTPException(502, "An upstream service connection failed.") from None
+    except (APIStatusError, httpx.HTTPStatusError) as error:
+        status = error.status_code if isinstance(error, APIStatusError) else error.response.status_code
+        logger.error("RAG upstream returned HTTP %d.", status)
+        raise HTTPException(
+            503 if status in (401, 403, 429) else 502, "An upstream service rejected the request."
+        ) from None
+    except ValueError:
+        logger.error("RAG response validation failed.")
+        raise HTTPException(502, "Invalid upstream response or citation evidence.") from None
+    except OSError:
+        logger.error("Feedback persistence failed.")
+        raise HTTPException(503, "Feedback storage unavailable.") from None
+    finally:
+        slot.release()
+
+
 @asynccontextmanager
 async def lifespan(application: FastAPI) -> AsyncIterator[None]:
     settings = Settings.from_env()
+    rag_settings = RagSettings.from_env()
+    feedback_settings = FeedbackSettings.from_env()
     auth_config = AuthConfig.from_env()
     application.state.api_auth = ApiAuth(auth_config) if auth_config else None
     with DefaultAzureCredential(
@@ -91,6 +136,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
             exporter = AzureMonitorTraceExporter(
                 connection_string=application.state.telemetry_connection_string,
                 credential=credential,
+                tracer_provider=tracer_provider,
                 disable_offline_storage=True,
             )
             tracer_provider.add_span_processor(BatchSpanProcessor(exporter))
@@ -99,7 +145,7 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
         )
         with AzureOpenAI(
             azure_endpoint=settings.endpoint,
-            api_version="2024-02-01",
+            api_version="2024-10-21",
             azure_ad_token_provider=token_provider,
             timeout=30.0,
             max_retries=0,
@@ -107,6 +153,18 @@ async def lifespan(application: FastAPI) -> AsyncIterator[None]:
             application.state.openai_client = client
             application.state.settings = settings
             application.state.completion_slot = BoundedSemaphore(1)
+            http = cleanup.enter_context(httpx.Client(timeout=30.0, follow_redirects=False))
+            tracer = (
+                tracer_provider.get_tracer("agentops.rag")
+                if tracer_provider is not None else trace.get_tracer("agentops.rag")
+            )
+            application.state.rag = (
+                RagService(rag_settings, credential, http, client, settings.deployment, tracer)
+                if rag_settings else None
+            )
+            application.state.feedback = (
+                FeedbackStore(feedback_settings, credential, http) if feedback_settings else None
+            )
             yield
 
 
@@ -136,6 +194,45 @@ def create_app() -> FastAPI:
     @application.get("/health")
     async def health() -> dict[str, str]:
         return {"status": "ok"}
+
+    @application.post("/ask", response_model=Answer, dependencies=[Depends(authorize)])
+    def ask(payload: AskRequest, request: Request, response: Response) -> Answer:
+        service: RagService | None = request.app.state.rag
+        if service is None:
+            raise HTTPException(503, "RAG is not configured.")
+        request_id = str(uuid4())
+        span = trace.get_current_span()
+        span.set_attribute("agentops.request_id", request_id)
+        response.headers["X-Request-ID"] = request_id
+        response.headers["X-Trace-ID"] = format(span.get_span_context().trace_id, "032x")
+        with rag_operation(request):
+            result = service.ask(payload.question)
+        span.set_attributes({
+            "rag.answerable": result.answerable, "rag.citation_count": len(result.citations),
+        })
+        return result
+
+    @application.get("/chunks", response_model=Chunk, dependencies=[Depends(authorize)])
+    def get_chunk(
+        request: Request, chunk_id: Annotated[str, Query(min_length=1, max_length=1000)],
+    ) -> Chunk:
+        service: RagService | None = request.app.state.rag
+        if service is None:
+            raise HTTPException(503, "RAG is not configured.")
+        with rag_operation(request):
+            chunk = service.get_chunk(chunk_id)
+        if chunk is None:
+            raise HTTPException(404, "Chunk not found.")
+        return chunk
+
+    @application.post("/feedback", status_code=201, dependencies=[Depends(authorize)])
+    def feedback(payload: Feedback, request: Request) -> dict[str, str]:
+        store: FeedbackStore | None = request.app.state.feedback
+        if store is None:
+            raise HTTPException(503, "Feedback persistence is not configured.")
+        with rag_operation(request):
+            identifier = store.save(payload)
+        return {"feedback_id": identifier}
 
     @application.post(
         "/complete", response_model=CompletionResponse, dependencies=[Depends(authorize)]

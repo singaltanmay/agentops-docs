@@ -1,0 +1,107 @@
+name: Test and deliver
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: delivery-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: app/ui/package-lock.json
+      - run: python -m pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python -m pip check
+      - run: npm ci --prefix app/ui
+      - run: npm run build --prefix app/ui
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+
+  deploy:
+    needs: test
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RESOURCE_GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
+      REGISTRY: ${{ vars.AZURE_CONTAINER_REGISTRY }}
+      API_APP: ${{ vars.AZURE_API_APP }}
+      UI_APP: ${{ vars.AZURE_UI_APP }}
+      API_URL: ${{ vars.AZURE_API_URL }}
+      API_CLIENT_ID: ${{ vars.API_AUTH_CLIENT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: Validate deployment configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$RESOURCE_GROUP" && test -n "$REGISTRY" && test -n "$API_APP"
+          test -n "$UI_APP" && test -n "$API_URL" && test -n "$API_CLIENT_ID"
+      # Infrastructure and identity changes remain manual, reviewed Bicep deployments.
+      - name: Build and push API and UI
+        shell: bash
+        run: |
+          set -euo pipefail
+          az acr build --resource-group "$RESOURCE_GROUP" --registry "$REGISTRY" --image "agentops-api:$GITHUB_SHA" --file Dockerfile .
+          az acr build --resource-group "$RESOURCE_GROUP" --registry "$REGISTRY" --image "agentops-ui:$GITHUB_SHA" --file app/ui/Dockerfile app/ui
+      - name: Update both apps and verify revision traffic
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pair in "$API_APP:agentops-api" "$UI_APP:agentops-ui"; do
+            app="${pair%%:*}"
+            image="$REGISTRY.azurecr.io/${pair#*:}:$GITHUB_SHA"
+            az containerapp update --resource-group "$RESOURCE_GROUP" --name "$app" --image "$image" --output none
+            actual=$(az containerapp show --resource-group "$RESOURCE_GROUP" --name "$app" --query properties.template.containers[0].image --output tsv)
+            test "$actual" = "$image"
+            for attempt in $(seq 1 30); do
+              ready=$(az containerapp show --resource-group "$RESOURCE_GROUP" --name "$app" --query properties.latestReadyRevisionName --output tsv)
+              latest=$(az containerapp show --resource-group "$RESOURCE_GROUP" --name "$app" --query properties.latestRevisionName --output tsv)
+              if test -n "$ready" && test "$ready" = "$latest"; then break; fi
+              sleep 10
+            done
+            test -n "$ready" && test "$ready" = "$latest"
+            mode=$(az containerapp show --resource-group "$RESOURCE_GROUP" --name "$app" --query properties.configuration.activeRevisionsMode --output tsv)
+            test "$mode" = Single
+          done
+      - name: Run authenticated citation and refusal smoke gate
+        run: |
+          python -m pip install -r requirements.txt
+          python -m evals.smoke_rag_api --url "$API_URL" --azure-cli --api-client-id "$API_CLIENT_ID" --count 5 --require-traces --report smoke-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deployment-smoke
+          path: smoke-report.json
+          if-no-files-found: warn

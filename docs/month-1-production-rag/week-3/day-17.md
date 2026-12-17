@@ -27,6 +27,13 @@ Expected output is stated *before* you run each step. If you see something else,
 ### Step 1 — Define the response schema
 `{answer: string, citations: [{chunk_id, section_path}], answerable: boolean}` as a Pydantic model + JSON Schema for the AOAI structured-output request. The prompt rule, verbatim-worthy: 'Answer only from the provided chunks. If they do not contain the answer, set answerable=false and say so.'
 
+Implementation note: keep that public response contract, but let the model's internal
+schema return citation ID strings constrained to an enum of the retrieved IDs.
+The server validates membership and joins each ID to its complete stored section
+path. A live test showed that asking the model to copy breadcrumb arrays could drop
+ancestors even with an explicit prompt. Deterministic metadata lookup fixes that
+failure without accepting invented citations or changing the client contract.
+
 **Expected output:** Schema committed; a malformed-output unit test fails loudly (that's its job).
 
 ### Step 2 — Wire retrieve → generate

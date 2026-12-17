@@ -25,6 +25,14 @@ param apiAuthTenantId string
 param apiAuthAllowedUserId string
 param allowDynamicClientIngress bool = false
 
+param searchEndpoint string = ''
+param ragIndexName string = ''
+param ragMode string = ''
+param ragTopK int = 5
+param storageEndpoint string = ''
+param smokeClientId string = ''
+param smokePrincipalId string = ''
+
 var sourceAllowRules = [
   {
     name: 'approved-network'
@@ -80,6 +88,21 @@ var authenticationEnvironment = !empty(apiAuthClientId) ? [
     name: 'API_AUTH_ALLOWED_USER_ID'
     value: apiAuthAllowedUserId
   }
+] : []
+
+var ragEnvironment = !empty(ragIndexName) ? [
+  { name: 'AZURE_SEARCH_ENDPOINT', value: searchEndpoint }
+  { name: 'AZURE_SEARCH_INDEX', value: ragIndexName }
+  { name: 'RAG_MODE', value: ragMode }
+  { name: 'RAG_TOP_K', value: string(ragTopK) }
+  { name: 'AZURE_OPENAI_EMBEDDING_DEPLOYMENT', value: 'text-embedding-3-small' }
+  { name: 'RAG_VECTOR_DIMENSIONS', value: '1536' }
+  { name: 'FEEDBACK_STORAGE_ENDPOINT', value: storageEndpoint }
+] : []
+
+var smokeEnvironment = !empty(smokeClientId) || !empty(smokePrincipalId) ? [
+  { name: 'API_AUTH_SMOKE_CLIENT_ID', value: smokeClientId }
+  { name: 'API_AUTH_SMOKE_PRINCIPAL_ID', value: smokePrincipalId }
 ] : []
 
 resource registry 'Microsoft.ContainerRegistry/registries@2025-04-01' = {
@@ -201,7 +224,7 @@ resource containerApp 'Microsoft.App/containerApps@2025-01-01' = if (!empty(imag
             cpu: json('0.25')
             memory: '0.5Gi'
           }
-          env: concat(inferenceEnvironment, authenticationEnvironment)
+          env: concat(inferenceEnvironment, authenticationEnvironment, ragEnvironment, smokeEnvironment)
           probes: [
             {
               type: 'Startup'

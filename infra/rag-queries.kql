@@ -1,0 +1,22 @@
+// Stage latencies include semantic reranking inside rag.retrieve, not a separately measured stage.
+AppDependencies
+| where TimeGenerated > ago(1d) and Name startswith "rag."
+| project TimeGenerated, OperationId, Stage = Name, DurationMs, Properties
+| top 20 by DurationMs desc
+
+AppRequests
+| where TimeGenerated > ago(1d) and Url endswith "/ask" and Success == true
+| summarize Requests = count(),
+    RefusalRate = avg(iff(tobool(Properties["rag.answerable"]) == false, 1.0, 0.0))
+
+AppRequests
+| where TimeGenerated > ago(1d) and Url endswith "/ask" and Success == true
+| summarize Count = count() by CitationCount = toint(Properties["rag.citation_count"])
+
+AppRequests
+| where TimeGenerated > ago(1d)
+| where tostring(Properties["agentops.request_id"]) == "<request-id>"
+| join kind=leftouter (
+    AppDependencies
+    | where TimeGenerated > ago(1d)
+) on OperationId

@@ -91,6 +91,155 @@ The inventory rejects the wrong source repository, an incorrect commit, dirty
 or missing source files, a changed license, and a mismatch between the pinned
 Git tree and locally available Markdown paths. It makes no Azure calls.
 
+## Day 8 parser output (assisted)
+
+The heading-aware parser is implemented in
+[parse_corpus.py](../ingestion/parse_corpus.py) with focused checks in
+[test_parse_corpus.py](../tests/test_parse_corpus.py). It emits typed records
+to [parsed.jsonl](parsed.jsonl) with this schema:
+
+`id, title, section_path, source_url, version, body, has_code, has_yaml`
+
+Current run over the pinned corpus:
+
+- `pages_in`: 396 (matches manifest)
+- `documents_out`: 3,682
+- `skipped`: 0
+- `empty_bodies`: 19
+
+The run report is [parsed-report.json](parsed-report.json). Determinism check:
+re-running the parser over unchanged input produced byte-identical JSONL output.
+Independent reconciliation from raw Markdown headings (excluding in-fence lines)
+also produced 3,682 sections, matching `wc -l data/parsed.jsonl`.
+
+Three traceability smoke checks from parsed records to raw sources passed:
+
+- `content/en/docs/concepts/_index.md#s0000`
+- `content/en/docs/concepts/workloads/pods/pod-lifecycle.md#s0028`
+- `content/en/docs/tasks/tools/install-kubectl-windows.md#s0009`
+
+All three resolved their source page and `section_path` headings directly.
+This keeps Week 3 citation debugging viable.
+
+## Day 9 indexing + Day 10 recall comparison (assisted)
+
+Config A (`heading_800`) indexing now completes end-to-end using
+[index_config_a.py](../ingestion/index_config_a.py). The index uses a search-safe
+`doc_key` (URL-safe base64 of `chunk_id`) as the Azure Search key field while
+retaining original `chunk_id` for evaluation/debugging.
+
+Live run report: [index-config-a-report.json](index-config-a-report.json)
+
+- chunks in / uploaded / index count: `3771 / 3771 / 3771`
+- embedding prompt tokens: `836157`
+- embedding cost estimate: `USD 0.018395` (at documented assumption)
+- duration: `6482.045` seconds
+
+Probe scoring was run with
+[score_recall.py](../ingestion/score_recall.py) using
+[probe-v1.jsonl](../evals/probe-v1.jsonl).
+
+- Combined summary:
+  [recall-summary-all.json](../evals/recall-summary-all.json)
+- Per-config summaries/details:
+  - A (`heading_800`):
+    [recall-summary-a.json](../evals/recall-summary-a.json),
+    [recall-details-a.jsonl](../evals/recall-details-a.jsonl)
+  - B (`heading_400`):
+    [recall-summary-b.json](../evals/recall-summary-b.json),
+    [recall-details-b.jsonl](../evals/recall-details-b.jsonl)
+  - C (`fixed_1000_overlap_10pct`):
+    [recall-summary-c.json](../evals/recall-summary-c.json),
+    [recall-details-c.jsonl](../evals/recall-details-c.jsonl)
+  - D (`fixed_500`):
+    [recall-summary-d.json](../evals/recall-summary-d.json),
+    [recall-details-d.jsonl](../evals/recall-details-d.jsonl)
+
+Measured results over 30 probes:
+
+| Config | Chunks | Recall@5 | Recall@10 |
+|---|---:|---:|---:|
+| A (`heading_800`) | 3771 | 0.8333 | 0.8667 |
+| B (`heading_400`) | 4330 | 0.8333 | 0.8667 |
+| C (`fixed_1000_overlap_10pct`) | 5746 | 0.8333 | 0.8667 |
+| D (`fixed_500`) | 9066 | 0.8333 | 0.8667 |
+
+Important execution constraint: Search Free quota could not hold multiple large
+indexes simultaneously. Evaluation therefore reused a single index
+(`agentops-day09-eval`) sequentially per config (index → score → replace).
+
+## Day 11 integrated vectorization (assisted)
+
+Search was upgraded to Basic and integrated vectorization was exercised with
+managed identity on two scopes:
+
+- subset run on 20 pages (`corpus-day11-subset`)
+- full run on the 396-page pinned corpus (`corpus`)
+
+Execution/reconciliation details are recorded in
+[day11-integrated-vectorization-report.json](day11-integrated-vectorization-report.json).
+
+Highlights:
+
+- subset indexer status: success, 0 failed items, 0 warnings/errors
+- full indexer main run status: success, 0 failed items, 0 warnings/errors
+- subset reconciliation: integrated 201 vs parser 184 (delta +17)
+- full reconciliation: integrated 3951 vs parser 3682 (delta +269)
+
+## Day 13 embeddings A/B on winning chunk config (assisted)
+
+Chunk config selected for this comparison: `heading_800` (3771 chunks).
+Only the embedding model changed.
+
+- Small baseline: [evals/recall-summary-a.json](../evals/recall-summary-a.json)
+  and [data/index-config-a-report.json](index-config-a-report.json)
+- Large run: [evals/day13-recall-summary-large.json](../evals/day13-recall-summary-large.json)
+  and [data/index-config-a-large-report.json](index-config-a-large-report.json)
+- Combined delta table:
+  [evals/day13-embedding-ab.json](../evals/day13-embedding-ab.json)
+
+Measured results (30 probes):
+
+| Model | Dimensions | Recall@5 | Recall@10 | Prompt tokens | Estimated embed cost |
+|---|---:|---:|---:|---:|---:|
+| `text-embedding-3-small` | 1536 | 0.8333 | 0.8667 | 836,157 | USD 0.018395 |
+| `text-embedding-3-large` | 3072 | 0.8333 | 0.8333 | 836,157 | USD 0.119570 |
+
+Per-category deltas (large minus small):
+
+- `config_yaml`: `0.0000` @5, `0.0000` @10
+- `factoid`: `-0.0834` @5, `-0.0834` @10
+- `how_to`: `+0.1250` @5, `+0.1250` @10
+- `troubleshooting`: `0.0000` @5, `-0.2500` @10
+
+Observed outcome: on this probe set, `3-large` increased embedding cost by ~6.5x
+with no Recall@5 gain and lower Recall@10. Default remains
+`text-embedding-3-small`.
+
+## Days 14–16 retrieval experiment preparation (in progress)
+
+The expanded 60-question set is in [probe-v2.jsonl](../evals/probe-v2.jsonl);
+its 30 additions and provenance are in
+[probe-v2-additions.jsonl](../evals/probe-v2-additions.jsonl). The build
+validator checks every target against the selected `heading_800` chunks, checks
+the required category mix, and records 15 additions phrased from closed,
+labelled Kubernetes issue titles. Two duplicate generic prerequisite questions
+in probe-v1 are clarified only in probe-v2; the historical probe-v1 file is
+unchanged.
+
+[compare_retrieval.py](../ingestion/compare_retrieval.py) compares vector-only,
+BM25 keyword-only, and native hybrid (BM25 + vector fused by Azure AI Search's
+RRF). Pass `--modes vector bm25 hybrid semantic` for the fourth mode; the
+semantic query reranks the hybrid result set. It reports Recall@10 by category
+and p50 query latency. The index definition includes a semantic configuration,
+and [search.bicep](../infra/modules/search.bicep) selects the non-billable Free
+ranker plan; Standard billing remains off.
+
+[generate_answer_scorecard.py](../ingestion/generate_answer_scorecard.py)
+prepares 30 stratified questions for two retrieval modes, generates up to 60
+bounded answers, and writes a blinded scoring sheet separately from its mode
+key. Neither cloud retrieval nor answer generation has been run yet.
+
 ### Upload and full read-back verification
 
 The [upload script](../ingestion/upload_corpus.py) is specific to the approved

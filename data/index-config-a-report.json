@@ -1,0 +1,11 @@
+{
+  "index_name": "agentops-day09-a",
+  "search_endpoint": "https://srch-agentops-dev-free-n6427cwl3zfzo.search.windows.net",
+  "chunks_in": 3771,
+  "documents_uploaded": 3771,
+  "index_count": 3771,
+  "embedding_prompt_tokens": 836157,
+  "embedding_cost_estimate_usd": 0.018395,
+  "embedding_pricing_note": "Estimate uses USD 0.022 per 1M tokens for text-embedding-3-small.",
+  "duration_seconds": 6482.045
+}

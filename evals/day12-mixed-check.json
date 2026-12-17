@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-11T14:54:40.596811+00:00",
+  "type": "agent-assisted mixed check (no unaided learner probe)",
+  "kc_states": [
+    {
+      "kc": "KC-01",
+      "title": "IaC reproducibility + cost guardrails",
+      "state": "fragile",
+      "evidence": "Day7 redeploy and Day11 searchSku upgrade succeeded via Bicep; no unaided probe evidence."
+    },
+    {
+      "kc": "KC-02",
+      "title": "Keyless identity + RBAC",
+      "state": "fragile",
+      "evidence": "Day5 smoke and Day11 MI role wiring passed; repeated assisted fixes needed for role drift."
+    },
+    {
+      "kc": "KC-03",
+      "title": "Corpus pinning + integrity",
+      "state": "mastered",
+      "evidence": "Manifest/hash + upload read-back verified repeatedly; day11 re-upload validated 396 files/3867084 bytes."
+    },
+    {
+      "kc": "KC-04",
+      "title": "Parser/chunk experiment discipline",
+      "state": "mastered",
+      "evidence": "Deterministic parser/chunker artifacts and tests passed; four configs reproducible by hash."
+    },
+    {
+      "kc": "KC-05",
+      "title": "Retrieval metric interpretation",
+      "state": "fragile",
+      "evidence": "Recall@5/10 rerun stable at 0.8333/0.8667, but probe-label quality debt remains (single-label bias)."
+    },
+    {
+      "kc": "KC-06",
+      "title": "Integrated vectorization debugging",
+      "state": "learning",
+      "evidence": "Day11 path now green with reconciled deltas, but only first full run and no unaided troubleshooting yet."
+    },
+    {
+      "kc": "KC-07",
+      "title": "Operational resilience under quotas/limits",
+      "state": "fragile",
+      "evidence": "Resolved 429 throttling, Search quota limits, key constraints, token-expiry polling; required multiple assisted interventions."
+    }
+  ],
+  "step2_checkpoint_reruns": {
+    "day5_authenticated_smoke": "pass",
+    "day10_recall_rerun": "pass",
+    "day10_recall_summary": {
+      "rows": 30,
+      "recall_at_5": 0.8333,
+      "recall_at_10": 0.8667
+    }
+  },
+  "step3_debt_closed": "Updated README smoke rerun command URL to current deployed app FQDN to remove stale command drift.",
+  "week3_preview_diagnostic": "UNASSESSED (learner unavailable); will collect on Day13 start."
+}

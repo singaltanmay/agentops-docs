@@ -2,6 +2,7 @@ import json
 import os
 import unittest
 from contextlib import ExitStack
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import httpx
@@ -15,6 +16,7 @@ from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanE
 from opentelemetry.trace import SpanKind
 
 from app.main import SYSTEM_PROMPT, Settings, create_app
+from app.rag import Answer, Chunk
 
 
 def completion() -> ChatCompletion:
@@ -92,6 +94,40 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(
             self.client.post("/complete", json={"prompt": "a" * 2000}).status_code, 200
         )
+
+    def test_rag_routes_are_explicitly_unavailable_until_configured(self):
+        self.assertEqual(self.client.post("/ask", json={"question": "What is a pod?"}).status_code, 503)
+        self.assertEqual(self.client.get("/chunks", params={"chunk_id": "c1"}).status_code, 503)
+        self.assertEqual(self.client.post("/ask", json={
+            "question": "What is a pod?", "model": "override",
+        }).status_code, 422)
+        self.create.assert_not_called()
+
+    def test_ask_preserves_contract_correlation_busy_gate_and_explicit_errors(self):
+        from unittest.mock import Mock
+
+        service = Mock()
+        service.ask.return_value = Answer(
+            answer="A pod runs containers.", answerable=True,
+            citations=[{"chunk_id": "c1", "section_path": ["Pods"]}],
+        )
+        self.application.state.rag = service
+        response = self.client.post("/ask", json={"question": " What is a pod? "})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(set(response.json()), {"answer", "citations", "answerable"})
+        self.assertEqual(len(response.headers["X-Request-ID"]), 36)
+        service.ask.assert_called_once_with("What is a pod?")
+        slot = self.application.state.completion_slot
+        slot.acquire()
+        try:
+            self.assertEqual(self.client.post("/ask", json={"question": "pod"}).status_code, 429)
+        finally:
+            slot.release()
+        service.ask.side_effect = ValueError("private malformed answer")
+        with self.assertLogs("agentops.api", level="ERROR") as logs:
+            response = self.client.post("/ask", json={"question": "pod"})
+        self.assertEqual(response.status_code, 502)
+        self.assertNotIn("private malformed answer", response.text + str(logs.output))
 
     def test_explicit_credential_and_token_provider_wiring(self):
         self.credential.assert_called_once_with(managed_identity_client_id=None, require_envvar=True)
@@ -205,6 +241,7 @@ class ApiTests(unittest.TestCase):
         factory.assert_called_once_with(
             connection_string=connection,
             credential=self.credential.return_value.__enter__.return_value,
+            tracer_provider=application.state.tracer_provider,
             disable_offline_storage=True,
         )
         spans = exporter.get_finished_spans()
@@ -223,6 +260,61 @@ class ApiTests(unittest.TestCase):
             "A pod runs containers.", SYSTEM_PROMPT, "Authorization", "Bearer",
         ]:
             self.assertNotIn(forbidden, exported)
+
+    def test_rag_stages_share_request_trace_without_exporting_private_content(self):
+        exporter = InMemorySpanExporter()
+        answer = {
+            "answer": "private-answer-marker", "answerable": True,
+            "citations": [{"chunk_id": "c1", "section_path": ["Pods"]}],
+        }
+        self.create.return_value.choices[0].message.content = json.dumps({
+            **answer, "citations": ["c1"],
+        })
+        sdk = self.sdk.return_value.__enter__.return_value
+        sdk.embeddings.create.return_value = SimpleNamespace(
+            data=[SimpleNamespace(embedding=[0.1, 0.2])],
+            usage=SimpleNamespace(prompt_tokens=5),
+        )
+        with (
+            patch.dict(os.environ, {
+                "APPLICATIONINSIGHTS_CONNECTION_STRING": "InstrumentationKey=00000000-0000-0000-0000-000000000001",
+                "AZURE_SEARCH_ENDPOINT": "https://example.search.windows.net",
+                "AZURE_SEARCH_INDEX": "index", "RAG_MODE": "hybrid", "RAG_TOP_K": "5",
+                "AZURE_OPENAI_EMBEDDING_DEPLOYMENT": "embed", "RAG_VECTOR_DIMENSIONS": "2",
+            }),
+            patch("app.main.AzureMonitorTraceExporter", return_value=exporter),
+        ):
+            application = create_app()
+            with TestClient(application) as client, patch.object(
+                application.state.rag, "search", return_value=[Chunk(
+                    chunk_id="c1", parent_doc_id="doc", title="Pods", section_path=["Pods"],
+                    source_url="https://kubernetes.io/docs/", content="private-evidence-marker",
+                )],
+            ):
+                response = client.post("/ask", json={"question": "private-question-marker"})
+                self.assertEqual(response.status_code, 200)
+                self.assertNotEqual(response.headers["X-Trace-ID"], "0" * 32)
+                self.create.return_value.choices[0].message.content = "private-malformed-marker"
+                with self.assertLogs("agentops.api", level="ERROR"):
+                    self.assertEqual(
+                        client.post("/ask", json={"question": "private-question-marker"}).status_code, 502,
+                    )
+        spans = exporter.get_finished_spans()
+        successful = next(span for span in spans if span.attributes.get("rag.answerable") is True
+                          and span.kind == SpanKind.SERVER)
+        children = [span for span in spans if span.parent and span.parent.span_id == successful.context.span_id]
+        self.assertEqual({span.name for span in children}, {
+            "rag.embed", "rag.retrieve", "rag.generate", "rag.validate",
+        })
+        self.assertTrue(all(span.context.trace_id == successful.context.trace_id for span in children))
+        serialized = str([
+            (span.attributes, span.events, span.status.description) for span in spans
+        ])
+        for forbidden in (
+            "private-answer-marker", "private-evidence-marker",
+            "private-question-marker", "private-malformed-marker",
+        ):
+            self.assertNotIn(forbidden, serialized)
 
     def test_telemetry_disabled_without_connection_and_empty_setting_is_rejected(self):
         with patch("app.main.AzureMonitorTraceExporter") as factory:

@@ -22,7 +22,152 @@ Start with the [course guide](docs/README.md), follow
 - `evals/`: evaluation datasets and runners.
 - `data/`: project data; never store credentials or private datasets here.
 
-## Azure configuration
+## Days 14–20 implementation
+
+The cited-answer product is implemented as an experimental, explicitly configured
+baseline. Do not infer completion of live lesson gates from passing mocked tests.
+The [progress tracker](docs/PROGRESS.md) records verified results and pending gates.
+
+- [`app/rag.py`](app/rag.py): query embedding, Azure AI Search retrieval, strict
+  structured generation with `gpt-4.1-mini`, an evidence-bound enum of citation IDs,
+  and complete section paths attached deterministically from the retrieved evidence.
+- [`app/main.py`](app/main.py): authenticated `POST /ask`, `GET /chunks?chunk_id=...`,
+  and `POST /feedback`; existing `/complete` and exact `/health` remain.
+- [`app/ui/`](app/ui/README.md): Next.js/TypeScript UI, MSAL/PKCE login, citation
+  expansion through the API, and explicit correctness feedback.
+- [`infra/rag-queries.kql`](infra/rag-queries.kql): stage latency, refusal rate,
+  citation counts, and correlation queries. No question/answer contents or tokens
+  are intentionally logged. Azure semantic reranking is timed inside retrieval,
+  not falsely reported as a separately measurable call.
+- [Delivery workflow](.github/workflows/delivery.yml): tests and UI build on PRs;
+  gated OIDC login, SHA-tagged ACR builds, app updates, and an authenticated
+  5-call citation/refusal smoke gate on `main`. Infrastructure stays manual.
+
+### Run the RAG API locally
+
+Use the existing virtual environment, or install the declared requirements first.
+All six retrieval settings are required together: partial configuration fails startup,
+and absent configuration leaves `/ask` and `/chunks` explicitly unavailable (503).
+`hybrid`, top-k 5 is a **provisional integration baseline**, not a measured final winner.
+
+```bash
+export AZURE_TOKEN_CREDENTIALS=AzureCliCredential
+export AZURE_OPENAI_ENDPOINT=https://aoai-agentops-dev-n6427cwl3zfzo.openai.azure.com/
+export AZURE_OPENAI_CHAT_DEPLOYMENT=gpt-4.1-mini
+export AZURE_OPENAI_EMBEDDING_DEPLOYMENT=text-embedding-3-small
+export AZURE_SEARCH_ENDPOINT=https://srch-agentops-dev-basic-n6427cwl3zfzo.search.windows.net
+export AZURE_SEARCH_INDEX=agentops-day14-small-20261217
+export RAG_MODE=hybrid RAG_TOP_K=5 RAG_VECTOR_DIMENSIONS=1536
+export FEEDBACK_JSONL_PATH=/tmp/agentops-feedback.jsonl
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+In explicit local CLI mode only, feedback can append to the configured JSONL path.
+In Azure, use `FEEDBACK_STORAGE_ENDPOINT=https://<account>.blob.core.windows.net`.
+Each feedback record becomes a separate, create-only `.jsonl` Blob in the private
+`feedback` container, avoiding concurrent append races. Questions, answers and labels
+are intentionally persisted there, not in telemetry; restrict access accordingly.
+The API identity has Blob Data Contributor only on that container, not the corpus.
+
+`/ask` returns `{answer, citations: [{chunk_id, section_path}], answerable}`.
+Supported answers require nonempty, deduplicated citations; refusals require no
+citations. The model selects citation IDs, not source metadata: the server rejects
+unknown IDs and attaches the original, complete section-path arrays. Model refusals,
+truncation, invalid schema, and invented citations are errors, never success-shaped
+substitutes. No retrieval results is a
+valid insufficient-evidence refusal. Citation resolution proves existence, not
+faithfulness or factual correctness. No cross-mode raw-score cutoff is guessed.
+
+Limits: one inference/feedback operation at a time per process, 2,000-character
+question, top-k 1–10, 24,000-character serialized chunk-context budget, 700 maximum
+answer-output tokens, 30-second upstream timeout, no automatic inference retries.
+Answer-quality scoring and the final mode/top-k decision remain separate gates.
+The dated OpenAI API is `2024-10-21` for structured-output support.
+
+### Verification
+
+```bash
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m pip check
+npm ci --prefix app/ui
+NEXT_TELEMETRY_DISABLED=1 npm run build --prefix app/ui
+az bicep build --file infra/main.bicep --stdout > /dev/null
+az bicep build --file infra/delivery-identity.bicep --stdout > /dev/null
+```
+
+For the live 15-call checkpoint, keep API caller auth enabled and use
+[`evals/smoke_rag_api.py`](evals/smoke_rag_api.py) with `--azure-cli --api-client-id
+<api-client-id> --url <https-api-origin> --report <report.json>`. Tokens stay in
+process memory, not shell arguments or output. The check requires 10 supported
+answers, schema validation and citation resolution on every result, and at least
+4/5 correct refusals. The CI subset uses `--count 5` and requires both refusals.
+These are not human correctness scores. The separate, explicit
+[`ask-smoke-v1.jsonl`](evals/ask-smoke-v1.jsonl) checks concrete, in-scope concepts
+rather than reusing ambiguous section-summary prompts from the retrieval probe.
+The CLI spaces requests 65 seconds apart at the current 10k-TPM deployment quota;
+this avoids mistaking an intentionally exceeded quota for an application regression.
+
+### Hosting and delivery setup
+
+Cloud actions require the approved subscription/resource scope and cost approval.
+`infra/main.bicep` adds opt-in `uiImageDigest`/`uiAuthClientId` and explicit
+`ragIndexName`/`ragMode`/`ragTopK` settings. UI hosting uses the existing Consumption
+environment, 0.25 vCPU/0.5 GiB, min 0/max 1 replica, and a distinct image-pull-only
+identity. API caller authentication must remain enabled for public ingress.
+Configure the SPA's exact HTTPS `/auth` redirect and delegated `access_as_user`
+permission; no client secret or wildcard redirect is needed.
+
+The [delivery identity template](infra/delivery-identity.bicep) creates an OIDC trust
+for `repo:singaltanmay/agentops-docs:environment:production`. Its ACR Tasks Contributor
+grant is registry-scoped; Container Apps Contributor grants are scoped to the two
+apps. There is no subscription-wide Contributor or role-assignment permission.
+Separately expose the API application role `SmokeTest.Run` for Applications and
+assign it to the CI service principal. Set both `API_AUTH_SMOKE_CLIENT_ID` and
+`API_AUTH_SMOKE_PRINCIPAL_ID` on the API. The JWT guard requires exact tenant,
+audience, issuer, client and principal IDs and the role; machine access is limited
+to `/ask` and `/chunks`, never `/complete` or feedback.
+
+Federation is opt-in (`enableFederation=false` by default). Configure GitHub's
+`production` environment to allow only `main` and require a reviewer **before**
+deploying the identity template with `enableFederation=true`. Leaving the trust
+disabled until that protection exists prevents an environment-only OIDC subject
+from implicitly trusting other branches. Set these **non-secret** environment variables:
+`AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`,
+`AZURE_RESOURCE_GROUP`, `AZURE_CONTAINER_REGISTRY`, `AZURE_API_APP`,
+`AZURE_UI_APP`, `AZURE_API_URL`, and `API_AUTH_CLIENT_ID`.
+OIDC does not require an Azure client secret. A merged-PR production change and
+a deliberately red smoke run are still required to prove Day 20; a workflow file
+or local lint pass alone does not.
+
+Verified public Central India rates on 2026-12-17: active Consumption CPU
+USD 0.000024/vCPU-second and memory USD 0.000003/GiB-second. A continuously active
+0.25-vCPU/0.5-GiB UI is about USD 20.09 per 31 days before shared allowances,
+excluding requests, logs, transfer, storage and tax. Scale-to-zero is not a spending
+cap. ACR task processing has a USD 0.0001/vCPU-second billable tier after applicable
+allowances. The UI shares the existing environment; no paid Dedicated/GPU profile
+is introduced. Sources: [Container Apps retail meters](https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Azure%20Container%20Apps%27%20and%20armRegionName%20eq%20%27centralindia%27),
+[ACR retail meters](https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Container%20Registry%27%20and%20armRegionName%20eq%20%27centralindia%27).
+
+### Scoped cleanup (review before running)
+
+These are cleanup instructions, not commands run automatically. Preserve the existing
+API, corpus, feedback and old indexes. Removing an identity does not necessarily
+remove its role assignments: remove the new principal's scoped assignments first.
+
+```bash
+# Remove only the new UI preview, after confirming it is no longer needed.
+az containerapp delete --resource-group rg-agentops-dev \
+  --name ca-agentops-ui-dev-n6427cwl3zfzo --yes
+# After removing their scoped RBAC and API app-role assignments:
+az identity delete --resource-group rg-agentops-dev --name id-ca-agentops-ui-dev-n6427cwl3zfzo
+az identity delete --resource-group rg-agentops-dev --name id-agentops-github-delivery
+```
+
+If rejecting the retrieval experiment, delete only Search index
+`agentops-day14-small-20261217` using the Search data-plane DELETE API after approval.
+Disable semantic ranking if unused; never switch to Standard billing implicitly.
+
+## Azure configuration (historical foundation)
 
 - Subscription: Visual Studio Enterprise Subscription; selected, enabled, and
   Azure CLI sign-in verified on 2026-11-03.
@@ -53,7 +198,7 @@ balance.
 | Key Vault `kv-n6427cwl3zfzo` | Standard only, RBAC authorization | Empty/unused: approximately INR 0; standard operations approximately INR 2.86/10,000 |
 | Log Analytics `log-agentops-dev-n6427cwl3zfzo` | PerGB2018 only, 31-day retention, 1 GB/day ingestion cap | No ingestion: approximately INR 0; approximately INR 306.64 per billable GB ingested |
 | Application Insights `appi-agentops-dev-n6427cwl3zfzo` | Workspace-based `web` component; no separate SKU | Logs billed through the linked workspace; do not count ingestion twice |
-| AI Search `srch-agentops-dev-free-n6427cwl3zfzo` | Free, one replica / one partition, semantic ranker disabled | INR 0 for the Free service; no paid tier deployed |
+| AI Search `srch-agentops-dev-basic-n6427cwl3zfzo` (active) + `srch-agentops-dev-free-n6427cwl3zfzo` (legacy) | Basic + Free, each one replica / one partition, semantic ranker disabled | Basic is billable (dominant fixed cost); Free remains non-billable while migration evidence is retained |
 | Azure OpenAI `aoai-agentops-dev-n6427cwl3zfzo` | S0; GPT-4.1 mini Global Standard and embeddings Standard, each 10k TPM | Usage-based; chat USD 0.40 input / 1.60 output per million tokens; embeddings USD 0.022/million tokens |
 | Application identity `id-agentops-dev-n6427cwl3zfzo` | User-assigned managed identity; resource-scoped data roles only | No additional managed-identity charge; downstream service calls remain billable |
 | Container registry `acrn6427cwl3zfzo` | Basic only; admin and anonymous pull disabled | INR 15.8651/day; approximately INR 491.82 for 31 days, plus builds and applicable overages |
@@ -290,7 +435,7 @@ token = json.loads(subprocess.check_output([
 ], text=True))["accessToken"]
 subprocess.run([
     sys.executable, "evals/smoke_deployed_api.py",
-    "--url", "https://ca-agentops-dev-n6427cwl3zfzo.greenstone-7b311618.centralindia.azurecontainerapps.io",
+    "--url", "https://ca-agentops-dev-n6427cwl3zfzo.kindsand-4af2cd79.centralindia.azurecontainerapps.io",
     "--bearer-stdin", "--wait-seconds", "0",
 ], input=token + "\n", text=True, env={}, check=True)
 PY
@@ -578,6 +723,11 @@ paid service; it does not migrate indexes or switch clients. Rebuild/migrate
 content, update clients, verify, then explicitly retire the old Free service.
 Incremental deployments do not delete the old service. Do not select Basic
 without a current regional price and budget review.
+
+Applied on 2026-12-11 for Day 11: `searchSku=basic` deployment
+`day11-search-basic` created active service
+`srch-agentops-dev-basic-n6427cwl3zfzo` and retained the Free service for
+rollback/comparison. Basic billing starts from this switch (prorated).
 
 Sources: [Search tiers and tier changes](https://learn.microsoft.com/en-us/azure/search/search-sku-tier),
 [Search RBAC](https://learn.microsoft.com/en-us/azure/search/search-security-enable-roles),

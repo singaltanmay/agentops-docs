@@ -23,7 +23,7 @@ resource service 'Microsoft.Search/searchServices@2025-05-01' = {
     partitionCount: 1
     disableLocalAuth: true
     publicNetworkAccess: 'enabled'
-    semanticSearch: 'disabled'
+    semanticSearch: 'free'
     encryptionWithCmk: {
       enforcement: 'Unspecified'
     }

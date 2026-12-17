@@ -1,0 +1,13 @@
+{
+  "index_name": "agentops-day13-a-large",
+  "search_endpoint": "https://srch-agentops-dev-basic-n6427cwl3zfzo.search.windows.net",
+  "embedding_deployment": "text-embedding-3-large",
+  "vector_dimensions": 3072,
+  "chunks_in": 3771,
+  "documents_uploaded": 3771,
+  "index_count": 3771,
+  "embedding_prompt_tokens": 836157,
+  "embedding_cost_estimate_usd": 0.11957,
+  "embedding_pricing_note": "Estimate uses USD 0.143 per 1M tokens for text-embedding-3-large.",
+  "duration_seconds": 6511.954
+}

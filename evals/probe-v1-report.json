@@ -1,0 +1,10 @@
+{
+  "rows": 30,
+  "category_counts": {
+    "factoid": 12,
+    "how_to": 8,
+    "config_yaml": 6,
+    "troubleshooting": 4
+  },
+  "output": "evals/probe-v1.jsonl"
+}

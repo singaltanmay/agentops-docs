@@ -17,19 +17,19 @@ One row per lesson. **Status values:** `not started` · `in progress` · `assist
 | ☑ | 5 | Walking skeleton — live completion from a container | assisted |
 | ☑ | 6 | The corpus — Kubernetes docs, pinned and counted | assisted |
 | ☑ | 7 | Week 1 gate — teardown and clean redeploy | assisted |
-| ☐ | 8 | Ingestion I — your own heading-aware parser | not started |
-| ☐ | 9 | Chunking — four configurations, one index design | not started |
-| ☐ | 10 | The probe set — 30 questions with known answers | not started |
-| ☐ | 11 | Ingestion II — integrated vectorization, head-to-head | not started |
-| ☐ | 12 | Rest / review — Week 2 mixed check so far | not started |
-| ☐ | 13 | Embeddings A/B + the chunking decision | not started |
-| ☐ | 14 | Week 2 gate — one-command reindex, reconciled | not started |
-| ☐ | 15 | Retrieval I — vector vs BM25 vs hybrid, honestly compared | not started |
-| ☐ | 16 | Retrieval II — semantic ranker + the winner ships | not started |
-| ☐ | 17 | Cited-answer API — structured outputs + refusals | not started |
-| ☐ | 18 | Minimal UI + per-stage tracing | not started |
-| ☐ | 19 | Rest / review — retrieval consolidation | not started |
-| ☐ | 20 | CI/CD — deploy on merge, from GitHub Actions | not started |
+| ☑ | 8 | Ingestion I — your own heading-aware parser | assisted |
+| ☑ | 9 | Chunking — four configurations, one index design | assisted |
+| ☑ | 10 | The probe set — 30 questions with known answers | assisted |
+| ☑ | 11 | Ingestion II — integrated vectorization, head-to-head | assisted |
+| ☑ | 12 | Rest / review — Week 2 mixed check so far | assisted |
+| ☑ | 13 | Embeddings A/B + the chunking decision | assisted |
+| ◐ | 14 | Week 2 gate — one-command reindex, reconciled | in progress |
+| ◐ | 15 | Retrieval I — vector vs BM25 vs hybrid, honestly compared | in progress |
+| ◐ | 16 | Retrieval II — semantic ranker + the winner ships | in progress |
+| ◐ | 17 | Cited-answer API — structured outputs + refusals | in progress |
+| ◐ | 18 | Minimal UI + per-stage tracing | in progress |
+| ◐ | 19 | Rest / review — retrieval consolidation | in progress |
+| ◐ | 20 | CI/CD — deploy on merge, from GitHub Actions | in progress |
 | ☐ | 21 | Week 3 gate — the product, audited | not started |
 | ☐ | 22 | Golden set I — design + first docs-derived batch | not started |
 | ☐ | 23 | Golden set II — docs batch 2 + multi-hop | not started |
@@ -198,6 +198,338 @@ One entry per status change. Format:
 - Confidence calibration: <stated % vs outcome, where notable>
 - Notes: <error class of any failure; repair-probe due date if assisted>
 ```
+
+### Month 1 / Days 14–20 — implementation and live verification in progress — 2026-12-17
+
+- Agent-written factual summary: implementation is agent-assisted. Unaided mastery
+  was not assessed. The learner approved a US$1 model-experiment envelope and
+  separately approved bounded UI hosting, identity setup, and a scoped commit/PR
+  with **no merge**. These approvals are not hard spending caps.
+- Day 14: a fresh index `agentops-day14-small-20261217` on the existing Search
+  Basic service reconciled **3,771 / 3,771 / 3,771** input/uploaded/indexed chunks.
+  Model: `text-embedding-3-small`, 1,536 dimensions, 836,157 input tokens,
+  estimated embedding cost **USD 0.018395**, wall time **6,532.663 seconds
+  (108.88 minutes)**. See [reindex report](../data/day14-reindex-report.json).
+  Existing indexes were preserved. The original **under-30-minute gate failed**
+  at the unchanged 10k-TPM deployment quota; it is not marked complete.
+- The rebuilt index reproduced probe-v1 Recall@5 **0.8333**, Recall@10 **0.8667**:
+  [summary](../evals/day14-recall-summary.json),
+  [details](../evals/day14-recall-details.jsonl). Independent live Search retrieval
+  also returned a result.
+- Day 15: the 60-question, four-mode experiment ran twice. Overall and per-category
+  hit/recall scores reproduced exactly; measured latency varied as expected.
+  Vector/hybrid/semantic each scored **0.8833** overall, BM25 **0.7000**.
+  First-run median Search-call latencies were **1,177 / 976 / 1,309 / 1,364 ms**
+  for vector/BM25/hybrid/semantic respectively. These exclude query embedding and
+  generation and are not an end-to-end production SLO. Evidence:
+  [first table](../evals/day15-retrieval-comparison.json),
+  [repeat table](../evals/day15-retrieval-repeat.json),
+  [raw first results](../evals/day15-retrieval-details.jsonl),
+  [raw repeat results](../evals/day15-retrieval-repeat-details.jsonl).
+- Day 16: semantic ranking was explicitly enabled on the **Free** plan only.
+  Semantic queries feed at least 50 vector candidates to the reranker and fail
+  rather than silently accepting a partial semantic result. Human correctness
+  scoring and the final retrieval/top-k decision are still pending. Some probe-v2
+  questions are ambiguous generic heading summaries; one contains an unexpanded
+  Hugo heading shortcode. Those limitations are retained as findings, not silently
+  rewritten after seeing results.
+- Generated **60 blinded answers** for 30 questions under hybrid and semantic
+  retrieval: 103,787 input / 10,007 output tokens, estimated **USD 0.057526**.
+  The [scorecard](../evals/day16-answer-scorecard.json) remains entirely unscored;
+  [Decision 002](decisions/002-retrieval.md) now defines correct/partial/wrong and
+  blind re-scoring. This is not human answer-quality evidence.
+- Day 17 implementation: strict `/ask` schema, bounded query embedding/context/
+  generation, citation-membership validation and canonical section-path lookup, explicit errors,
+  no-results refusal, and authenticated citation lookup. `hybrid`, top-k 5 is
+  explicitly a **provisional integration baseline**, not a measured final winner.
+- Day 18 implementation: Next.js 16.5.3 / React 19.3.1 / TypeScript UI with MSAL
+  authorization-code/PKCE login, same-origin API proxy, citation expansion and
+  durable feedback. A real local browser interaction asked, expanded and labelled
+  an answer; its feedback ID independently resolved to a JSONL record. Azure
+  services were mocked for that fixture, so this is not live answer-quality evidence.
+  Per-stage trace tests verify request/embedding/retrieval/generation/validation
+  correlation and exclude prompt, answer, credential and malformed-output contents.
+  Reranking remains inside measured Search latency; no artificial rerank span.
+- Azure preview deployment `day20-preview` succeeded. Both HTTPS apps responded;
+  UI auth configuration and exact API health passed, and unauthenticated `/ask`
+  returned **401**. UI: <https://ca-agentops-ui-dev-n6427cwl3zfzo.kindsand-4af2cd79.centralindia.azurecontainerapps.io>.
+  Min/max replicas remain **0/1**. Initial UI image build failed because CLI selected
+  the root Python Dockerfile; the corrected explicit UI Dockerfile path built
+  successfully. Existing caller authentication was preserved, not replaced with
+  the older lesson's anonymous-ingress instruction.
+- The initial live checkpoint passed six answers, then correctly rejected answer
+  seven with **502**: the model omitted a breadcrumb ancestor for a
+  PersistentVolumeClaim citation (trace `ca93457b537f65697c743423a938d5c6`).
+  A stronger copying prompt still failed. The structural fix constrains generated
+  citation IDs to the retrieved set and attaches complete source metadata on the
+  server; the same live question then passed unchanged membership checks.
+  Unknown/duplicate references and malformed outputs still fail explicitly.
+- Live telemetry reached App Insights: 16 correlated stage rows spanning
+  `rag.embed`, `rag.retrieve`, `rag.generate`, and `rag.validate`
+  ([content-free query result](../evals/day18-live-telemetry.json)).
+  Live logs also exposed an exporter using the global proxy tracer provider;
+  passing the application's actual provider explicitly fixes that configuration.
+- The deployed UI proxy rejected anonymous feedback (**401**), accepted an
+  authenticated synthetic record (**201**), and an independent Blob GET matched
+  every persisted field ([receipt](../evals/day18-live-feedback.json)).
+  This agent-written plumbing record is **not** a human correctness label.
+  Microsoft browser login and the real public ask/expand/label flow remain
+  unverified; the learner deferred that interactive check.
+- Final preview images use immutable digests: API
+  `sha256:4f8d97e2b6ef9f07c3f39791f89ff6f821043e2216f24afc86e7b1d9a395e0cc`
+  (ready revision `--0000003`), UI
+  `sha256:32cda10348d29ff2f8b68c19616ebdb013b37d42c2c9758bc00a00db6b82f955`
+  (ready revision `--0000001`). UI source attribution is visible over HTTPS.
+  Full backend verification: **93 tests passed**, `pip check` clean; UI production
+  build/type-check, main/delivery Bicep compilation and actionlint passed.
+- Day 19 technical regression: the frozen 30-question probe ran again against the
+  live index after deployment and still returned Recall@5 **0.8333** / Recall@10
+  **0.8667** ([summary](../evals/day19-recall-summary.json),
+  [details](../evals/day19-recall-details.jsonl)). All **93 tests** also passed from
+  an isolated archive of the staged source, without uncommitted corpus snapshots
+  or the separately edited teaching files. No learner assessment was performed.
+- Day 20 implementation: test/build workflow, commit-SHA image tags, separate
+  API/UI builds, app revision/readiness checks, and authenticated 5-call smoke gate.
+  Scoped delivery identity, resource-scoped grants and API application role exist.
+  GitHub OIDC federation is intentionally **disabled** until the `production`
+  environment is restricted to `main` and protected by review. GitHub CLI access
+  is not authenticated yet; no PR, merge or GitHub-driven deployment is claimed.
+  Main and delivery Bicep templates compile; official actionlint 1.7.7 passed
+  after checksum verification; Next.js production build/type-check passed.
+- Remaining live gates: 15-call cited-answer/refusal checkpoint, live authenticated
+  UI/Blob/telemetry flow and honest feedback review; human Day 16 scorecard and
+  consistency check; final measured decision/freeze; GitHub configuration, PR checks,
+  deliberate red run, and eventual separately authorized merge-based deployment.
+  No learner answers, human scores or reflection have been invented.
+
+### Month 1 / Day 8 — assisted, heading-aware parser implemented — 2026-12-10
+
+- Agent-written factual summary: Day 8 was implemented in guided mode. Unaided
+  mastery was not assessed.
+- Prerequisite recheck passed before parser work:
+  Day 7 redeploy evidence remained valid and Day 6 corpus manifest/Blob baseline
+  already reconciled.
+- Added [ingestion/parse_corpus.py](../ingestion/parse_corpus.py) with the
+  required schema fields: `id, title, section_path, source_url, version, body,
+  has_code, has_yaml`. Parsing is heading-aware, preserves fenced code blocks,
+  removes YAML front-matter from body, and emits deterministic IDs
+  `path#sNNNN`.
+- Added focused tests in [tests/test_parse_corpus.py](../tests/test_parse_corpus.py):
+  fence-safe heading splits and breadcrumb stack discipline, deterministic
+  output and schema shape, and fail-closed behavior on source/manifest drift.
+  Initial failures were fixed (Pydantic serialization path, pre-heading split
+  handling, drift error normalization). Final result: 3/3 tests passed.
+- Full corpus run output:
+  - `pages_in`: 396 (matches manifest)
+  - `documents_out`: 3,682
+  - `skipped`: 0
+  - `empty_bodies`: 19
+  - output artifacts:
+    [data/parsed.jsonl](../data/parsed.jsonl) and
+    [data/parsed-report.json](../data/parsed-report.json)
+- Independent verification passed by two methods:
+  `wc -l data/parsed.jsonl` = `3,682` and an independent raw-tree heading
+  estimator (ignoring headings inside code fences) also = `3,682`.
+- Debuggability smoke check passed (3 deterministic samples): each parsed record
+  resolved its source page and `section_path` headings from the raw Markdown
+  alone, satisfying the Day 8 traceability property.
+- Day 8 technical checkpoint is complete with assistance; project left running.
+  Chunking/index decisions are not part of this checkpoint and remain for Day 9.
+
+### Month 1 / Day 10 — assisted, probe scoring baseline complete — 2026-12-11
+
+- Agent-written factual summary: the Day 10 baseline probe evaluation was run in
+  guided mode after Day 9 indexing succeeded. Unaided mastery was not assessed.
+- Probe-set artifact remained fixed at
+  [evals/probe-v1.jsonl](../evals/probe-v1.jsonl) with 30 rows and the required
+  category mix. The scorer was extended to support
+  `acceptable_chunk_ids` while preserving `expected_chunk_id` and the existing
+  parent/section fallback behavior.
+- Added focused scorer tests in
+  [tests/test_score_recall.py](../tests/test_score_recall.py):
+  acceptable-alternative chunk hit behavior and fallback hit behavior.
+  Final result: tests passed.
+- Cross-config recall runs completed successfully and wrote:
+  [evals/recall-summary-a.json](../evals/recall-summary-a.json),
+  [evals/recall-summary-b.json](../evals/recall-summary-b.json),
+  [evals/recall-summary-c.json](../evals/recall-summary-c.json),
+  [evals/recall-summary-d.json](../evals/recall-summary-d.json), plus combined
+  table [evals/recall-summary-all.json](../evals/recall-summary-all.json).
+- Measured results (rows=30 for each):
+  - A `heading_800` (3771 chunks): Recall@5 0.8333, Recall@10 0.8667
+  - B `heading_400` (4330 chunks): Recall@5 0.8333, Recall@10 0.8667
+  - C `fixed_1000_overlap_10pct` (5746 chunks): Recall@5 0.8333, Recall@10 0.8667
+  - D `fixed_500` (9066 chunks): Recall@5 0.8333, Recall@10 0.8667
+- Miss pattern snapshot for config A details: 4 misses at top-10
+  (`probe-010`, `probe-027`, `probe-029`, `probe-030`), mostly `how_to`
+  prompts. This is diagnostic evidence, not a final retrieval verdict.
+- Day 10 checkpoint is complete with assistance. Next optimization work is
+  probe-quality hardening (multiple acceptable chunks and less heading-macro
+  dependence), then rerun comparisons.
+
+### Month 1 / Day 11 — assisted, integrated vectorization head-to-head completed — 2026-12-11
+
+- Agent-written factual summary: Day 11 was executed in guided mode. Unaided
+  mastery was not assessed.
+- Step 1 complete: Search Free→Basic upgrade deployed via IaC (`searchSku=basic`)
+  as `day11-search-basic`. New service:
+  `srch-agentops-dev-basic-n6427cwl3zfzo` (running, 1 replica, 1 partition,
+  local auth disabled). Free service remains present by design for migration safety.
+- Enabled managed identity on the Basic Search service and granted scoped roles
+  for integrated vectorization:
+  - Search MI → Storage Blob Data Reader (storage account scope)
+  - Search MI → Cognitive Services OpenAI User (OpenAI account scope)
+- Step 2 complete (20-page subset):
+  - Created subset container `corpus-day11-subset` with 20 pinned manifest pages.
+  - Built data source + skillset (SplitSkill + AzureOpenAIEmbeddingSkill) +
+    index projections + indexer on Basic Search.
+  - Subset indexer `day11-subset-indexer` succeeded with itemsFailed=0 and no
+    warnings/errors.
+- Step 3 complete (full corpus):
+  - Full corpus was re-uploaded and re-verified (396 files, 3,867,084 bytes)
+    after discovering the container had become empty during migration work.
+  - Full indexer `day11-full-indexer` succeeded with 0 failed items and no
+    warnings/errors on the main run.
+- Reconciliation evidence written to
+  [data/day11-integrated-vectorization-report.json](../data/day11-integrated-vectorization-report.json):
+  - subset: 20 source pages; integrated items_processed=201 vs parser docs=184
+    (delta +17, boundary/skill split differences)
+  - full: 396 source pages; integrated items_processed=3951 vs parser docs=3682
+    (delta +269, expected geometry differences)
+- Day 11 objective is complete with assistance: integrated-vectorization path is
+  runnable and reconciled against parser outputs with explicit deltas.
+
+### Month 1 / Day 12 — assisted, mixed review checkpoint completed — 2026-12-11
+
+- Agent-written factual summary: Day 12 review checks were executed in guided
+  mode while the learner was unavailable. Unaided mastery was not assessed.
+- Step 1 (mixed check) was recorded as an evidence-based score sheet artifact:
+  [evals/day12-mixed-check.json](../evals/day12-mixed-check.json), with KC-01
+  through KC-07 marked `learning` / `fragile` / `mastered` from observed
+  project evidence rather than self-report.
+- Step 2 (old checkpoints rerun) passed:
+  - Day 5 authenticated deployed smoke passed against current app FQDN
+    (`200/200` authenticated requests; `401/401` missing/malformed token checks).
+  - Day 10 scorer rerun passed on current winning index state
+    (`rows=30`, `Recall@5=0.8333`, `Recall@10=0.8667`) and wrote
+    [evals/recall-summary-day12-check.json](../evals/recall-summary-day12-check.json).
+- Step 3 (one debt) closed: stale smoke-rerun URL in
+  [README.md](../README.md) was updated to the current deployed app FQDN so the
+  documented rerun command matches live infrastructure.
+- Step 4 (Week 3 preview diagnostics) remains explicitly unassessed because the
+  learner was unavailable; this is captured as `UNASSESSED` in the Day 12 sheet.
+- Day 12 technical review objective is complete with assistance.
+
+### Month 1 / Day 13 — assisted, embedding A/B decision recorded — 2026-12-11
+
+- Agent-written factual summary: Day 13 was executed in guided mode. Unaided
+  mastery was not assessed.
+- Step 1 complete (winning config indexed with 3-large):
+  [data/index-config-a-large-report.json](../data/index-config-a-large-report.json)
+  confirms `heading_800` chunks indexed on Basic Search with
+  `text-embedding-3-large` at 3072 dimensions:
+  `3771 / 3771 / 3771` (chunks uploaded/index count), 836,157 embedding prompt
+  tokens, estimated embedding cost `USD 0.119570`, duration `6511.954s`.
+- Step 2 complete (engineer-style comparison): large-model recall scoring wrote
+  [evals/day13-recall-summary-large.json](../evals/day13-recall-summary-large.json)
+  and [evals/day13-recall-details-large.jsonl](../evals/day13-recall-details-large.jsonl),
+  then combined with the Day 10 small baseline into
+  [evals/day13-embedding-ab.json](../evals/day13-embedding-ab.json).
+  Results:
+  - small (`3-small`): Recall@5 `0.8333`, Recall@10 `0.8667`
+  - large (`3-large`): Recall@5 `0.8333`, Recall@10 `0.8333`
+  - delta (large-small): `0.0000` @5, `-0.0334` @10
+- Step 3 complete: published decision record
+  [docs/decisions/001-chunking-and-embeddings.md](decisions/001-chunking-and-embeddings.md)
+  selecting defaults `heading_800 + text-embedding-3-small (1536-dim)` and
+  documenting flip conditions.
+- Tooling update to support the A/B run:
+  [ingestion/index_config_a.py](../ingestion/index_config_a.py) and
+  [ingestion/score_recall.py](../ingestion/score_recall.py) now accept
+  `--vector-dimensions`; index reports also expose deployment/dimension/pricing
+  inputs for reproducible cost math.
+- Day 13 technical objective is complete with assistance. Probe-v1 freeze tag
+  remains pending until the next commit point.
+
+### Month 1 / Days 14–16 — in progress — 2026-12-11
+
+- Agent-written factual summary: the learner requested implementation of Days
+  14–16. Unaided assessment is not being run.
+- Local retrieval harness added in
+  [ingestion/compare_retrieval.py](../ingestion/compare_retrieval.py), with
+  category Recall@10, p50 query latency, target-chunk validation, and vector,
+  BM25, hybrid, and optional semantic modes. Focused offline tests are in
+  [tests/test_compare_retrieval.py](../tests/test_compare_retrieval.py).
+- Search index schema now carries a semantic configuration, and the IaC
+  semantic-ranker setting uses the Free plan rather than billable Standard.
+  The Day 16 lesson and budget reference were corrected to describe the Free
+  plan's fail-closed allowance and explicit Standard billing choice.
+- Day 15's 60-row [probe-v2.jsonl](../evals/probe-v2.jsonl) is locally built and
+  validated against all selected chunk IDs, with category counts
+  `24/16/12/8` and 15 newly issue-title-sourced phrasings. The original
+  probe-v1 artifact remains unchanged; two duplicate generic prerequisite
+  questions are clarified only in probe-v2.
+- Day 16's bounded answer generator and blind scorecard preparation are
+  implemented in
+  [ingestion/generate_answer_scorecard.py](../ingestion/generate_answer_scorecard.py).
+  It samples 30 questions proportionally across categories, runs two selected
+  retrieval modes, caps answer output at 180 tokens, records token/cost
+  estimates, and separates the hidden mode key from the scorecard. No human
+  answer scores have been invented.
+- No cloud index was deleted or created and no Search/OpenAI experiment was
+  run. The existing Search Basic service is in the active subscription; Day 14
+  requires a fresh 3,771-chunk small-model index (historical input was 836,157
+  tokens; estimated embedding cost about USD 0.02) and current 10k TPM makes
+  the lesson's 30-minute target infeasible without a quota change. Cloud
+  execution is pending specific approval.
+- Day 15's live retrieval comparison and Day 16's answer generation, human
+  scoring, and decision record remain to be completed and verified. Existing
+  dirty worktree was preserved; no commit/tag was created. Full offline test
+  suite passed (72 tests); Bicep build/lint and probe-v2 regeneration passed.
+
+### Month 1 / Day 9 — assisted, multi-config indexing pipeline completed — 2026-12-11
+
+- Agent-written factual summary: Day 9 implementation and cloud index ingestion
+  were completed in guided mode. Unaided mastery was not assessed.
+- Four chunking artifacts were generated and retained in
+  [data/chunks/](../data/chunks), with deterministic hashes recorded in
+  [data/chunk-experiment.json](../data/chunk-experiment.json):
+  `heading_800`, `heading_400`, `fixed_1000_overlap_10pct`, and `fixed_500`.
+- Implemented and stabilized Day 9 ingestion/index runner in
+  [ingestion/index_config_a.py](../ingestion/index_config_a.py):
+  adaptive upload batch downshift on transport resets, per-batch Search token
+  refresh, embedding pacing helper for TPM-aware throttling, and search-safe
+  index key handling (`doc_key` as URL-safe base64 of `chunk_id`).
+- Added focused tests in
+  [tests/test_index_config_a.py](../tests/test_index_config_a.py) for
+  upload retry/downshift behavior, token-provider invocation, safe-key behavior,
+  and pacing helper output. Final targeted suites passed.
+- Root-cause sequence observed and resolved during live runs:
+  1. Transport resets on Search upload (`connection reset by peer`) →
+     adaptive upload retries.
+  2. Search 403 on upload after redeploy →
+     restored scoped RBAC grant (`Search Index Data Contributor`) for the
+     signed-in user at Search-service scope.
+  3. Search key validation failures for path-based IDs →
+     switched to encoded `doc_key` key field while preserving original
+     `chunk_id` as searchable/filterable content field.
+- Successful Day 9 runs wrote
+  [data/index-config-a-report.json](../data/index-config-a-report.json):
+  - chunks_in/documents_uploaded/index_count: 3771 / 3771 / 3771 (reconciled)
+  - embedding_prompt_tokens: 836,157
+  - embedding_cost_estimate_usd: 0.018395 (at documented price assumption)
+  - duration_seconds: 6482.045
+- Additional config runs in reusable index `agentops-day09-eval`:
+  - B [data/index-config-b-report.json](../data/index-config-b-report.json):
+    4330 / 4330 / 4330, 836,017 tokens, USD 0.018392, 6387.397 s
+  - C [data/index-config-c-report.json](../data/index-config-c-report.json):
+    5746 / 5746 / 5746, 889,771 tokens, USD 0.019575, 6737.031 s
+  - D [data/index-config-d-report.json](../data/index-config-d-report.json):
+    9066 / 9066 / 9066, 843,102 tokens, USD 0.018548, 6154.477 s
+- Search Free quota could not hold multiple large indexes at once
+  (`Storage quota has been exceeded`). The practical Day 9 pattern was:
+  index one config → score → replace index for next config.
+- Day 9 technical checkpoint is complete with assistance.
 
 ### Month 1 / Day 7 — assisted, clean redeploy gate passed — 2026-12-10
 

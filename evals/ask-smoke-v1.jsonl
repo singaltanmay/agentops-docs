@@ -1,0 +1,10 @@
+{"id":"ask-smoke-01","question":"What is a Kubernetes Pod?"}
+{"id":"ask-smoke-02","question":"What is the difference between a liveness probe and a readiness probe?"}
+{"id":"ask-smoke-03","question":"What does a Kubernetes Service provide?"}
+{"id":"ask-smoke-04","question":"How do Deployments manage ReplicaSets?"}
+{"id":"ask-smoke-05","question":"What does the restartPolicy field control for a Pod?"}
+{"id":"ask-smoke-06","question":"How do ConfigMaps differ from Secrets?"}
+{"id":"ask-smoke-07","question":"What does a PersistentVolumeClaim request?"}
+{"id":"ask-smoke-08","question":"What does a Kubernetes namespace provide?"}
+{"id":"ask-smoke-09","question":"How can kubectl describe pod help investigate a failing Pod?"}
+{"id":"ask-smoke-10","question":"What is the role of kube-scheduler?"}

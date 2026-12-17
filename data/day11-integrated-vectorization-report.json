@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-11T14:52:01.166272+00:00",
+  "search_service": "srch-agentops-dev-basic-n6427cwl3zfzo",
+  "search_endpoint": "https://srch-agentops-dev-basic-n6427cwl3zfzo.search.windows.net",
+  "subset": {
+    "container": "corpus-day11-subset",
+    "source_pages": 20,
+    "indexer_name": "day11-subset-indexer",
+    "index_name": "day11-subset-idx",
+    "status": "success",
+    "items_processed": 201,
+    "items_failed": 0,
+    "warnings": [],
+    "errors": [],
+    "parser_documents_for_same_pages": 184,
+    "delta_vs_parser_documents": 17,
+    "start_time": "2026-12-11T13:15:11.909Z",
+    "end_time": "2026-12-11T13:20:18.489Z"
+  },
+  "full": {
+    "container": "corpus",
+    "source_pages": 396,
+    "indexer_name": "day11-full-indexer",
+    "index_name": "day11-full-idx",
+    "status": "success",
+    "items_processed": 3951,
+    "items_failed": 0,
+    "warnings": [],
+    "errors": [],
+    "parser_documents_full_corpus": 3682,
+    "delta_vs_parser_documents": 269,
+    "start_time": "2026-12-11T13:25:11Z",
+    "end_time": "2026-12-11T14:49:08.761Z"
+  }
+}

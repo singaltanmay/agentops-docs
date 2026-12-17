@@ -1,0 +1,117 @@
+{
+  "chunk_config": "heading_800",
+  "small": {
+    "rows": 30,
+    "recall_at_5": 0.8333,
+    "recall_at_10": 0.8667
+  },
+  "large": {
+    "rows": 30,
+    "recall_at_5": 0.8333,
+    "recall_at_10": 0.8333
+  },
+  "delta_large_minus_small": {
+    "recall_at_5": 0.0,
+    "recall_at_10": -0.0334
+  },
+  "by_category": {
+    "config_yaml": {
+      "rows": 6,
+      "small": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0
+      },
+      "large": {
+        "recall_at_5": 1.0,
+        "recall_at_10": 1.0
+      },
+      "delta_large_minus_small": {
+        "recall_at_5": 0.0,
+        "recall_at_10": 0.0
+      }
+    },
+    "factoid": {
+      "rows": 12,
+      "small": {
+        "recall_at_5": 0.9167,
+        "recall_at_10": 0.9167
+      },
+      "large": {
+        "recall_at_5": 0.8333,
+        "recall_at_10": 0.8333
+      },
+      "delta_large_minus_small": {
+        "recall_at_5": -0.0834,
+        "recall_at_10": -0.0834
+      }
+    },
+    "how_to": {
+      "rows": 8,
+      "small": {
+        "recall_at_5": 0.625,
+        "recall_at_10": 0.625
+      },
+      "large": {
+        "recall_at_5": 0.75,
+        "recall_at_10": 0.75
+      },
+      "delta_large_minus_small": {
+        "recall_at_5": 0.125,
+        "recall_at_10": 0.125
+      }
+    },
+    "troubleshooting": {
+      "rows": 4,
+      "small": {
+        "recall_at_5": 0.75,
+        "recall_at_10": 1.0
+      },
+      "large": {
+        "recall_at_5": 0.75,
+        "recall_at_10": 0.75
+      },
+      "delta_large_minus_small": {
+        "recall_at_5": 0.0,
+        "recall_at_10": -0.25
+      }
+    }
+  },
+  "changed_probe_outcomes": [
+    {
+      "id": "probe-004",
+      "category": "factoid",
+      "small": {
+        "hit_at_5": true,
+        "hit_at_10": true
+      },
+      "large": {
+        "hit_at_5": false,
+        "hit_at_10": false
+      }
+    },
+    {
+      "id": "probe-022",
+      "category": "troubleshooting",
+      "small": {
+        "hit_at_5": false,
+        "hit_at_10": true
+      },
+      "large": {
+        "hit_at_5": false,
+        "hit_at_10": false
+      }
+    },
+    {
+      "id": "probe-029",
+      "category": "how_to",
+      "small": {
+        "hit_at_5": false,
+        "hit_at_10": false
+      },
+      "large": {
+        "hit_at_5": true,
+        "hit_at_10": true
+      }
+    }
+  ]
+}

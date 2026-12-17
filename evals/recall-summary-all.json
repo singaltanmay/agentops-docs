@@ -1,0 +1,32 @@
+{
+  "rows": [
+    {
+      "config_id": "A",
+      "config_name": "heading_800",
+      "chunks": 3771,
+      "recall_at_5": 0.8333,
+      "recall_at_10": 0.8667
+    },
+    {
+      "config_id": "B",
+      "config_name": "heading_400",
+      "chunks": 4330,
+      "recall_at_5": 0.8333,
+      "recall_at_10": 0.8667
+    },
+    {
+      "config_id": "C",
+      "config_name": "fixed_1000_overlap_10pct",
+      "chunks": 5746,
+      "recall_at_5": 0.8333,
+      "recall_at_10": 0.8667
+    },
+    {
+      "config_id": "D",
+      "config_name": "fixed_500",
+      "chunks": 9066,
+      "recall_at_5": 0.8333,
+      "recall_at_10": 0.8667
+    }
+  ]
+}

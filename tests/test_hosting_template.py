@@ -127,6 +127,46 @@ class HostingTemplateTests(unittest.TestCase):
             "3913510d-42f4-4e42-8a64-420c390055eb", self.hosting["variables"]["telemetryRoleId"]
         )
 
+    def test_ui_hosting_is_opt_in_authenticated_and_has_only_image_pull_access(self):
+        module = next(
+            item for item in self.template["resources"]
+            if item["type"] == "Microsoft.Resources/deployments" and item["name"] == "ui"
+        )
+        self.assertIn("deployHosting", module["condition"])
+        self.assertIn("uiImageDigest", module["condition"])
+        ui = module["properties"]["template"]
+        app = next(item for item in ui["resources"] if item["type"] == "Microsoft.App/containerApps")
+        self.assertEqual(app["properties"]["template"]["scale"]["minReplicas"], 0)
+        self.assertEqual(app["properties"]["template"]["scale"]["maxReplicas"], 1)
+        self.assertFalse(app["properties"]["configuration"]["ingress"]["allowInsecure"])
+        env = app["properties"]["template"]["containers"][0]["env"]
+        self.assertEqual({item["name"] for item in env}, {
+            "API_BASE_URL", "UI_AUTH_CLIENT_ID", "API_AUTH_CLIENT_ID", "API_AUTH_TENANT_ID",
+        })
+        self.assertEqual(ui["parameters"]["uiAuthClientId"]["minLength"], 36)
+        roles = [item for item in ui["resources"] if item["type"] == "Microsoft.Authorization/roleAssignments"]
+        self.assertEqual(len(roles), 1)
+        self.assertIn("registryName", roles[0]["scope"])
+        self.assertIn("7f951dda-4ed3-4680-a7ca-43fe172d538d", ui["variables"]["pullRole"])
+
+    def test_feedback_is_private_and_writer_is_container_scoped(self):
+        module = next(
+            item for item in self.template["resources"]
+            if item["type"] == "Microsoft.Resources/deployments" and item["name"] == "storage"
+        )
+        storage = module["properties"]["template"]
+        feedback = next(
+            item for item in storage["resources"]
+            if item["type"] == "Microsoft.Storage/storageAccounts/blobServices/containers"
+            and "feedback" in item["name"]
+        )
+        self.assertEqual(feedback["properties"]["publicAccess"], "None")
+        role = next(
+            item for item in storage["resources"] if item["type"] == "Microsoft.Authorization/roleAssignments"
+        )
+        self.assertIn("feedback", role["scope"])
+        self.assertNotIn("corpus", role["scope"])
+
 
 if __name__ == "__main__":
     unittest.main()

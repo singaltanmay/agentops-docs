@@ -1,0 +1,71 @@
+{
+  "parsed_documents": 3682,
+  "configs": [
+    {
+      "config": "heading_800",
+      "chunks": 3771,
+      "mean_tokens_estimate": 213.15,
+      "median_tokens_estimate": 153,
+      "pct_with_code": 30.496,
+      "pct_mid_code_cut": 0.477,
+      "max_tokens_estimate": 3852,
+      "min_tokens_estimate": 3,
+      "token_estimator": "regex-token-count"
+    },
+    {
+      "config": "heading_400",
+      "chunks": 4330,
+      "mean_tokens_estimate": 185.63,
+      "median_tokens_estimate": 155.0,
+      "pct_with_code": 30.947,
+      "pct_mid_code_cut": 0.439,
+      "max_tokens_estimate": 3852,
+      "min_tokens_estimate": 3,
+      "token_estimator": "regex-token-count"
+    },
+    {
+      "config": "fixed_1000_overlap_10pct",
+      "chunks": 5746,
+      "mean_tokens_estimate": 148.14,
+      "median_tokens_estimate": 156.0,
+      "pct_with_code": 31.048,
+      "pct_mid_code_cut": 10.686,
+      "max_tokens_estimate": 507,
+      "min_tokens_estimate": 1,
+      "token_estimator": "regex-token-count"
+    },
+    {
+      "config": "fixed_500",
+      "chunks": 9066,
+      "mean_tokens_estimate": 89.02,
+      "median_tokens_estimate": 98.0,
+      "pct_with_code": 26.274,
+      "pct_mid_code_cut": 14.24,
+      "max_tokens_estimate": 332,
+      "min_tokens_estimate": 1,
+      "token_estimator": "regex-token-count"
+    }
+  ],
+  "artifacts": {
+    "heading_800": {
+      "path": "data/chunks/chunks-heading_800.jsonl",
+      "sha256": "89270af293d4903cb1ad21f6a9a34d178cf750280132a8256fc6e2ecabbfcb33",
+      "count": 3771
+    },
+    "heading_400": {
+      "path": "data/chunks/chunks-heading_400.jsonl",
+      "sha256": "4ac652e3d90d15d4b5abab0b6e4343c7d1171ca6aac0e8d0d85a3f0de3d9913e",
+      "count": 4330
+    },
+    "fixed_1000_overlap_10pct": {
+      "path": "data/chunks/chunks-fixed_1000_overlap_10pct.jsonl",
+      "sha256": "8ebe715b867e5705c58d35e4f50cf76f0f291300eb91627259317097e84a3c47",
+      "count": 5746
+    },
+    "fixed_500": {
+      "path": "data/chunks/chunks-fixed_500.jsonl",
+      "sha256": "1227e11039320697948a6c124cc7e7cf318de994af7781d311f1413b478fdeb2",
+      "count": 9066
+    }
+  }
+}

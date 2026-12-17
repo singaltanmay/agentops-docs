@@ -45,7 +45,7 @@ does not imply availability in a new subscription.
 | AI Search **Basic** | **$73.73/mo** per search unit — 15 GB, 15 indexes | verified live |
 | AI Search Standard S1 | $245.28/mo — **over budget alone; banned** | verified live |
 | AI Search Serverless (preview) | $0.2712/CU-hour — experiment, not foundation | verified live |
-| Semantic ranker | First 1,000 requests/mo free, then $1 per 1,000 | verified live |
+| Semantic ranker | Free plan: monthly request allowance; requests fail after the allowance unless Standard billing is explicitly enabled. Standard is pay-as-you-go. | Microsoft Learn, verified 2026-12-11 |
 | PostgreSQL B1ms | $12.41/mo compute; storage extra (≈32 GB budgeted inside the $17 line) | `index` |
 | Container Apps Consumption | $0.000024/vCPU-s, $0.000003/GiB-s, $0.40/1M requests; free grant 180k vCPU-s + 360k GiB-s + 2M requests/mo; $0 at zero replicas | `index` + page read |
 | Blob Hot LRS | ≈$0.0184/GB-mo; writes $0.065 / reads $0.005 per 10k ops | `index` |
@@ -98,6 +98,10 @@ the original monthly totals have not been recalculated for this change.
    calendar-month budget on its resource group, with actual and forecast alerts
    at 50% / 80% / 100%. The subscription credit limit is separate; keep headroom
    for existing resources and review actual costs weekly.
-6. **Semantic-ranker discipline:** log semantic vs non-semantic per query so a metered feature can't surprise you.
+6. **Semantic-ranker discipline:** use the Free plan by default, log semantic vs non-semantic requests, and do not enable Standard billing without a separate cost review. Free-plan requests fail closed after the monthly allowance instead of silently accruing Standard charges.
 7. **One region, LRS, Hot→Cool lifecycle** on Blob trace exports; 31-day log retention.
 8. **Ephemeral experiment rule (Month 5):** any GPU/ML resource gets a name, a dollar envelope, and a deletion command written down *before* it is created.
+
+Semantic-ranker billing behavior is described in Microsoft's
+[enable/disable guide](https://learn.microsoft.com/en-us/azure/search/semantic-how-to-enable-disable):
+Free is the default allowance; Standard is the explicit pay-as-you-go option.

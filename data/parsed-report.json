@@ -1,0 +1,25 @@
+{
+  "schema_fields": [
+    "id",
+    "title",
+    "section_path",
+    "source_url",
+    "version",
+    "body",
+    "has_code",
+    "has_yaml"
+  ],
+  "manifest_path": "data/corpus-manifest.json",
+  "parsed_path": "data/parsed.jsonl",
+  "version": "release-1.36",
+  "commit": "1de955ebabe7e17da1ebb4f582635491227f4157",
+  "pages_in": 396,
+  "documents_out": 3682,
+  "skipped": [],
+  "empty_bodies": 19,
+  "hand_trace_candidates": [
+    "content/en/docs/concepts/_index.md",
+    "content/en/docs/concepts/architecture/_index.md",
+    "content/en/docs/concepts/architecture/cgroups.md"
+  ]
+}

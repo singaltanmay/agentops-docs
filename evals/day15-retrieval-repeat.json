@@ -1,0 +1,94 @@
+{
+  "vector": {
+    "rows": 60,
+    "recall_at_10": 0.8833,
+    "p50_latency_ms": 1173.53,
+    "by_category": {
+      "config_yaml": {
+        "rows": 12,
+        "recall_at_10": 0.9167
+      },
+      "factoid": {
+        "rows": 24,
+        "recall_at_10": 0.9167
+      },
+      "how_to": {
+        "rows": 16,
+        "recall_at_10": 0.875
+      },
+      "troubleshooting": {
+        "rows": 8,
+        "recall_at_10": 0.75
+      }
+    }
+  },
+  "bm25": {
+    "rows": 60,
+    "recall_at_10": 0.7,
+    "p50_latency_ms": 966.57,
+    "by_category": {
+      "config_yaml": {
+        "rows": 12,
+        "recall_at_10": 0.5
+      },
+      "factoid": {
+        "rows": 24,
+        "recall_at_10": 0.7917
+      },
+      "how_to": {
+        "rows": 16,
+        "recall_at_10": 0.6875
+      },
+      "troubleshooting": {
+        "rows": 8,
+        "recall_at_10": 0.75
+      }
+    }
+  },
+  "hybrid": {
+    "rows": 60,
+    "recall_at_10": 0.8833,
+    "p50_latency_ms": 1294.15,
+    "by_category": {
+      "config_yaml": {
+        "rows": 12,
+        "recall_at_10": 0.9167
+      },
+      "factoid": {
+        "rows": 24,
+        "recall_at_10": 0.9167
+      },
+      "how_to": {
+        "rows": 16,
+        "recall_at_10": 0.875
+      },
+      "troubleshooting": {
+        "rows": 8,
+        "recall_at_10": 0.75
+      }
+    }
+  },
+  "semantic": {
+    "rows": 60,
+    "recall_at_10": 0.8833,
+    "p50_latency_ms": 1358.11,
+    "by_category": {
+      "config_yaml": {
+        "rows": 12,
+        "recall_at_10": 0.9167
+      },
+      "factoid": {
+        "rows": 24,
+        "recall_at_10": 0.9583
+      },
+      "how_to": {
+        "rows": 16,
+        "recall_at_10": 0.875
+      },
+      "troubleshooting": {
+        "rows": 8,
+        "recall_at_10": 0.625
+      }
+    }
+  }
+}

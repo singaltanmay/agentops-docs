@@ -6,7 +6,7 @@
 Add hybrid + semantic ranker as the fourth mode, complete the 4-mode comparison, and record the retrieval decision — verified by the decision record citing Recall@10 + hand-scored correctness on 30 answers.
 
 ## Why this exists
-The semantic ranker is the one component you cannot self-host or inspect — a proprietary L3 reranker over the top ~50 hybrid results (first 1,000 requests/mo free, then $1/1,000). The only honest way to adopt a black box is to measure what it buys on your questions and write down the price of the dependency.
+The semantic ranker is the one component you cannot self-host or inspect — a proprietary L2 reranker over the top hybrid results. Azure AI Search has a Free plan with a monthly request allowance; after that allowance, requests fail unless the service is explicitly switched to Standard billing. Keep Standard disabled for this experiment, count requests, and measure what the black box buys before adopting it.
 
 ## Retrieval warm-up (closed-book, 8–12 min)
 1. **Yesterday (Day 15):** state its objective and its verification in one sentence each — from memory, guide closed.

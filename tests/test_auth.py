@@ -63,6 +63,45 @@ class ApiAuthTests(unittest.TestCase):
         self.assertEqual(response.headers["www-authenticate"], "Bearer")
         self.create.assert_not_called()
 
+    def test_all_rag_data_routes_require_authentication(self):
+        requests = [
+            ("POST", "/ask", {"question": "What is a pod?"}),
+            ("GET", "/chunks?chunk_id=c1", None),
+            ("POST", "/feedback", {
+                "request_id": "00000000-0000-0000-0000-000000000001",
+                "question": "question", "answer": "answer", "chunk_ids": [],
+                "label": "wrong", "reason": "unsupported",
+            }),
+        ]
+        for method, url, payload in requests:
+            with self.subTest(url=url):
+                self.assertEqual(self.client.request(method, url, json=payload).status_code, 401)
+        self.create.assert_not_called()
+
+    def test_ci_smoke_requires_exact_identity_role_and_read_only_rag_route(self):
+        machine_client = "44444444-4444-4444-4444-444444444444"
+        machine_principal = "55555555-5555-5555-5555-555555555555"
+        claims = self.claims()
+        del claims["scp"]
+        claims.update(oid=machine_principal, azp=machine_client, roles=["SmokeTest.Run"])
+        with patch.dict(os.environ, {
+            "API_AUTH_SMOKE_CLIENT_ID": machine_client,
+            "API_AUTH_SMOKE_PRINCIPAL_ID": machine_principal,
+        }), TestClient(create_app()) as client:
+            headers = {"Authorization": f"Bearer {self.token(claims)}"}
+            self.assertEqual(client.post("/ask", json={"question": "pod"}, headers=headers).status_code, 503)
+            self.assertEqual(client.get("/chunks?chunk_id=c1", headers=headers).status_code, 503)
+            with self.assertLogs("agentops.api", level="WARNING"):
+                self.assertEqual(client.post("/complete", json={"prompt": "pod"}, headers=headers).status_code, 403)
+            for field, value in [("azp", CLIENT), ("oid", USER), ("roles", ["Other"]), ("roles", "SmokeTest.Run")]:
+                invalid = {**claims, field: value}
+                with self.subTest(field=field), self.assertLogs("agentops.api", level="WARNING"):
+                    response = client.post("/ask", json={"question": "pod"}, headers={
+                        "Authorization": f"Bearer {self.token(invalid)}",
+                    })
+                    self.assertEqual(response.status_code, 403)
+        self.create.assert_not_called()
+
     def test_valid_signed_scoped_token_uses_server_credential_not_caller_token(self):
         token = self.token()
         response = self.client.post(

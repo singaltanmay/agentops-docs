@@ -25,7 +25,7 @@ param logAnalyticsSku string = 'PerGB2018'
   'free'
   'basic'
 ])
-param searchSku string = 'free'
+param searchSku string = 'basic'
 
 param openAiLocation string = 'eastus'
 
@@ -55,6 +55,22 @@ param apiAuthClientId string = ''
 @description('Open dynamic-network ingress only after deploying and verifying the Entra JWT gate. Default false retains /32 ingress.')
 param allowDynamicClientIngress bool = false
 
+@description('Explicit retrieval configuration; leave empty until a measured decision or approved provisional deployment.')
+param ragIndexName string = ''
+@allowed(['', 'vector', 'bm25', 'hybrid', 'semantic'])
+param ragMode string = ''
+@minValue(1)
+@maxValue(10)
+param ragTopK int = 5
+
+@description('Optional CI smoke identity; both IDs and an Entra SmokeTest.Run application-role assignment are required.')
+param smokeClientId string = ''
+param smokePrincipalId string = ''
+
+@description('Opt-in UI image sha256 digest. Requires paid-hosting approval and a registered SPA redirect URI.')
+param uiImageDigest string = ''
+param uiAuthClientId string = ''
+
 var suffix = uniqueString(resourceGroup().id, environmentName)
 var tags = {
   project: 'agentops'
@@ -73,6 +89,7 @@ module storage 'modules/storage.bicep' = {
     name: 'st${suffix}'
     location: location
     sku: storageSku
+    appPrincipalId: appIdentity.properties.principalId
     tags: tags
   }
 }
@@ -144,6 +161,29 @@ module hosting 'modules/hosting.bicep' = if (deployHosting) {
     apiAuthTenantId: subscription().tenantId
     apiAuthAllowedUserId: developerPrincipalId
     allowDynamicClientIngress: allowDynamicClientIngress
+    searchEndpoint: search.outputs.endpoint
+    ragIndexName: ragIndexName
+    ragMode: ragMode
+    ragTopK: ragTopK
+    storageEndpoint: 'https://${storage.outputs.name}.blob.${environment().suffixes.storage}'
+    smokeClientId: smokeClientId
+    smokePrincipalId: smokePrincipalId
+  }
+}
+
+module ui 'modules/ui.bicep' = if (deployHosting && !empty(uiImageDigest)) {
+  name: 'ui'
+  params: {
+    appName: 'ca-agentops-ui-${environmentName}-${suffix}'
+    registryName: 'acr${suffix}'
+    environmentName: 'cae-agentops-${environmentName}-${suffix}'
+    location: location
+    tags: tags
+    imageDigest: uiImageDigest
+    apiBaseUrl: hosting!.outputs.appUrl
+    apiAuthClientId: apiAuthClientId
+    apiAuthTenantId: subscription().tenantId
+    uiAuthClientId: uiAuthClientId
   }
 }
 
@@ -167,3 +207,4 @@ output containerEnvironmentName string = deployHosting ? hosting!.outputs.enviro
 output containerAppName string = deployHosting ? hosting!.outputs.appResourceName : ''
 output containerAppUrl string = deployHosting ? hosting!.outputs.appUrl : ''
 output telemetryRoleAssignmentId string = deployHosting ? hosting!.outputs.telemetryRoleAssignmentId : ''
+output uiAppUrl string = deployHosting && !empty(uiImageDigest) ? ui!.outputs.url : ''

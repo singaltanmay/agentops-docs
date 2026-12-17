@@ -1,0 +1,261 @@
+{
+  "answer_key": {
+    "answer-001": {
+      "probe_id": "probe-053",
+      "mode": "hybrid"
+    },
+    "answer-002": {
+      "probe_id": "probe-053",
+      "mode": "semantic"
+    },
+    "answer-003": {
+      "probe_id": "probe-059",
+      "mode": "hybrid"
+    },
+    "answer-004": {
+      "probe_id": "probe-059",
+      "mode": "semantic"
+    },
+    "answer-005": {
+      "probe_id": "probe-027",
+      "mode": "hybrid"
+    },
+    "answer-006": {
+      "probe_id": "probe-027",
+      "mode": "semantic"
+    },
+    "answer-007": {
+      "probe_id": "probe-014",
+      "mode": "hybrid"
+    },
+    "answer-008": {
+      "probe_id": "probe-014",
+      "mode": "semantic"
+    },
+    "answer-009": {
+      "probe_id": "probe-048",
+      "mode": "hybrid"
+    },
+    "answer-010": {
+      "probe_id": "probe-048",
+      "mode": "semantic"
+    },
+    "answer-011": {
+      "probe_id": "probe-045",
+      "mode": "hybrid"
+    },
+    "answer-012": {
+      "probe_id": "probe-045",
+      "mode": "semantic"
+    },
+    "answer-013": {
+      "probe_id": "probe-060",
+      "mode": "hybrid"
+    },
+    "answer-014": {
+      "probe_id": "probe-060",
+      "mode": "semantic"
+    },
+    "answer-015": {
+      "probe_id": "probe-009",
+      "mode": "hybrid"
+    },
+    "answer-016": {
+      "probe_id": "probe-009",
+      "mode": "semantic"
+    },
+    "answer-017": {
+      "probe_id": "probe-015",
+      "mode": "hybrid"
+    },
+    "answer-018": {
+      "probe_id": "probe-015",
+      "mode": "semantic"
+    },
+    "answer-019": {
+      "probe_id": "probe-017",
+      "mode": "hybrid"
+    },
+    "answer-020": {
+      "probe_id": "probe-017",
+      "mode": "semantic"
+    },
+    "answer-021": {
+      "probe_id": "probe-019",
+      "mode": "hybrid"
+    },
+    "answer-022": {
+      "probe_id": "probe-019",
+      "mode": "semantic"
+    },
+    "answer-023": {
+      "probe_id": "probe-026",
+      "mode": "hybrid"
+    },
+    "answer-024": {
+      "probe_id": "probe-026",
+      "mode": "semantic"
+    },
+    "answer-025": {
+      "probe_id": "probe-031",
+      "mode": "hybrid"
+    },
+    "answer-026": {
+      "probe_id": "probe-031",
+      "mode": "semantic"
+    },
+    "answer-027": {
+      "probe_id": "probe-033",
+      "mode": "hybrid"
+    },
+    "answer-028": {
+      "probe_id": "probe-033",
+      "mode": "semantic"
+    },
+    "answer-029": {
+      "probe_id": "probe-040",
+      "mode": "hybrid"
+    },
+    "answer-030": {
+      "probe_id": "probe-040",
+      "mode": "semantic"
+    },
+    "answer-031": {
+      "probe_id": "probe-042",
+      "mode": "hybrid"
+    },
+    "answer-032": {
+      "probe_id": "probe-042",
+      "mode": "semantic"
+    },
+    "answer-033": {
+      "probe_id": "probe-030",
+      "mode": "hybrid"
+    },
+    "answer-034": {
+      "probe_id": "probe-030",
+      "mode": "semantic"
+    },
+    "answer-035": {
+      "probe_id": "probe-021",
+      "mode": "hybrid"
+    },
+    "answer-036": {
+      "probe_id": "probe-021",
+      "mode": "semantic"
+    },
+    "answer-037": {
+      "probe_id": "probe-008",
+      "mode": "hybrid"
+    },
+    "answer-038": {
+      "probe_id": "probe-008",
+      "mode": "semantic"
+    },
+    "answer-039": {
+      "probe_id": "probe-028",
+      "mode": "hybrid"
+    },
+    "answer-040": {
+      "probe_id": "probe-028",
+      "mode": "semantic"
+    },
+    "answer-041": {
+      "probe_id": "probe-049",
+      "mode": "hybrid"
+    },
+    "answer-042": {
+      "probe_id": "probe-049",
+      "mode": "semantic"
+    },
+    "answer-043": {
+      "probe_id": "probe-044",
+      "mode": "hybrid"
+    },
+    "answer-044": {
+      "probe_id": "probe-044",
+      "mode": "semantic"
+    },
+    "answer-045": {
+      "probe_id": "probe-035",
+      "mode": "hybrid"
+    },
+    "answer-046": {
+      "probe_id": "probe-035",
+      "mode": "semantic"
+    },
+    "answer-047": {
+      "probe_id": "probe-037",
+      "mode": "hybrid"
+    },
+    "answer-048": {
+      "probe_id": "probe-037",
+      "mode": "semantic"
+    },
+    "answer-049": {
+      "probe_id": "probe-052",
+      "mode": "hybrid"
+    },
+    "answer-050": {
+      "probe_id": "probe-052",
+      "mode": "semantic"
+    },
+    "answer-051": {
+      "probe_id": "probe-004",
+      "mode": "hybrid"
+    },
+    "answer-052": {
+      "probe_id": "probe-004",
+      "mode": "semantic"
+    },
+    "answer-053": {
+      "probe_id": "probe-039",
+      "mode": "hybrid"
+    },
+    "answer-054": {
+      "probe_id": "probe-039",
+      "mode": "semantic"
+    },
+    "answer-055": {
+      "probe_id": "probe-010",
+      "mode": "hybrid"
+    },
+    "answer-056": {
+      "probe_id": "probe-010",
+      "mode": "semantic"
+    },
+    "answer-057": {
+      "probe_id": "probe-003",
+      "mode": "hybrid"
+    },
+    "answer-058": {
+      "probe_id": "probe-003",
+      "mode": "semantic"
+    },
+    "answer-059": {
+      "probe_id": "probe-051",
+      "mode": "hybrid"
+    },
+    "answer-060": {
+      "probe_id": "probe-051",
+      "mode": "semantic"
+    }
+  },
+  "report": {
+    "questions": 30,
+    "answers": 60,
+    "modes": [
+      "hybrid",
+      "semantic"
+    ],
+    "top_k": 5,
+    "prompt_tokens": 103787,
+    "completion_tokens": 10007,
+    "model": "gpt-4.1-mini",
+    "estimated_chat_cost_usd": 0.057526,
+    "chat_pricing_usd_per_1m": {
+      "input": 0.4,
+      "output": 1.6
+    }
+  }
+}

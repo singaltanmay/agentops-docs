@@ -1,0 +1,183 @@
+{
+  "tables": [
+    {
+      "columns": [
+        {
+          "name": "RequestId",
+          "type": "string"
+        },
+        {
+          "name": "TraceId",
+          "type": "string"
+        },
+        {
+          "name": "Stage",
+          "type": "string"
+        },
+        {
+          "name": "DurationMs",
+          "type": "real"
+        },
+        {
+          "name": "InputTokens",
+          "type": "long"
+        },
+        {
+          "name": "OutputTokens",
+          "type": "long"
+        },
+        {
+          "name": "Answerable",
+          "type": "string"
+        }
+      ],
+      "name": "PrimaryResult",
+      "rows": [
+        [
+          "1860e7cb-528b-49ee-848b-8ffea23191ba",
+          "39ff9201c5db3026272d4d9e7382613c",
+          "rag.embed",
+          925,
+          8,
+          null,
+          "True"
+        ],
+        [
+          "1860e7cb-528b-49ee-848b-8ffea23191ba",
+          "39ff9201c5db3026272d4d9e7382613c",
+          "rag.retrieve",
+          192,
+          null,
+          null,
+          "True"
+        ],
+        [
+          "1860e7cb-528b-49ee-848b-8ffea23191ba",
+          "39ff9201c5db3026272d4d9e7382613c",
+          "rag.generate",
+          1679,
+          1280,
+          161,
+          "True"
+        ],
+        [
+          "1860e7cb-528b-49ee-848b-8ffea23191ba",
+          "39ff9201c5db3026272d4d9e7382613c",
+          "rag.validate",
+          0,
+          null,
+          null,
+          "True"
+        ],
+        [
+          "d36a4a78-0de1-4e2c-b6a5-acb23987aa3f",
+          "a4644f27ba138ff4541ee7bc223e0fb2",
+          "rag.embed",
+          1001,
+          14,
+          null,
+          "True"
+        ],
+        [
+          "d36a4a78-0de1-4e2c-b6a5-acb23987aa3f",
+          "a4644f27ba138ff4541ee7bc223e0fb2",
+          "rag.retrieve",
+          216,
+          null,
+          null,
+          "True"
+        ],
+        [
+          "d36a4a78-0de1-4e2c-b6a5-acb23987aa3f",
+          "a4644f27ba138ff4541ee7bc223e0fb2",
+          "rag.generate",
+          3841,
+          2085,
+          368,
+          "True"
+        ],
+        [
+          "d36a4a78-0de1-4e2c-b6a5-acb23987aa3f",
+          "a4644f27ba138ff4541ee7bc223e0fb2",
+          "rag.validate",
+          0,
+          null,
+          null,
+          "True"
+        ],
+        [
+          "c208b8ef-7617-46a4-97f3-b252a529c78b",
+          "543a5eb79985dfbdc4ae501dc5051ff1",
+          "rag.embed",
+          5400,
+          6,
+          null,
+          "True"
+        ],
+        [
+          "c208b8ef-7617-46a4-97f3-b252a529c78b",
+          "543a5eb79985dfbdc4ae501dc5051ff1",
+          "rag.retrieve",
+          349,
+          null,
+          null,
+          "True"
+        ],
+        [
+          "c208b8ef-7617-46a4-97f3-b252a529c78b",
+          "543a5eb79985dfbdc4ae501dc5051ff1",
+          "rag.generate",
+          1914,
+          2790,
+          133,
+          "True"
+        ],
+        [
+          "c208b8ef-7617-46a4-97f3-b252a529c78b",
+          "543a5eb79985dfbdc4ae501dc5051ff1",
+          "rag.validate",
+          0,
+          null,
+          null,
+          "True"
+        ],
+        [
+          "b29255cf-1e4b-41b6-ba57-53b80fbc8bc9",
+          "64ea74dd4a939c77cfff07e0e7c47fe0",
+          "rag.embed",
+          955,
+          7,
+          null,
+          "True"
+        ],
+        [
+          "b29255cf-1e4b-41b6-ba57-53b80fbc8bc9",
+          "64ea74dd4a939c77cfff07e0e7c47fe0",
+          "rag.retrieve",
+          229,
+          null,
+          null,
+          "True"
+        ],
+        [
+          "b29255cf-1e4b-41b6-ba57-53b80fbc8bc9",
+          "64ea74dd4a939c77cfff07e0e7c47fe0",
+          "rag.generate",
+          2336,
+          2873,
+          232,
+          "True"
+        ],
+        [
+          "b29255cf-1e4b-41b6-ba57-53b80fbc8bc9",
+          "64ea74dd4a939c77cfff07e0e7c47fe0",
+          "rag.validate",
+          0,
+          null,
+          null,
+          "True"
+        ]
+      ]
+    }
+  ]
+}

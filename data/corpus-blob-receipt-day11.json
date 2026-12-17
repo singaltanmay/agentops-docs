@@ -1,0 +1,2790 @@
+{
+  "status": "verified",
+  "started_at": "2026-12-11T13:21:19.627199+00:00",
+  "subscription": "8b2c2a42-74c5-4f5d-a76d-d8043bff2532",
+  "account": "stn6427cwl3zfzo",
+  "container": "corpus",
+  "commit": "1de955ebabe7e17da1ebb4f582635491227f4157",
+  "manifest_sha256": "517f713da6a0b33abbb3674ab8060d5e649a8dbfd66056b217b8d4a01532a54b",
+  "baseline_blob_count": 0,
+  "planned_paths": [
+    "content/en/docs/concepts/_index.md",
+    "content/en/docs/concepts/architecture/_index.md",
+    "content/en/docs/concepts/architecture/cgroups.md",
+    "content/en/docs/concepts/architecture/cloud-controller.md",
+    "content/en/docs/concepts/architecture/control-plane-node-communication.md",
+    "content/en/docs/concepts/architecture/controller.md",
+    "content/en/docs/concepts/architecture/garbage-collection.md",
+    "content/en/docs/concepts/architecture/leases.md",
+    "content/en/docs/concepts/architecture/mixed-version-proxy.md",
+    "content/en/docs/concepts/architecture/nodes.md",
+    "content/en/docs/concepts/architecture/self-healing.md",
+    "content/en/docs/concepts/cluster-administration/_index.md",
+    "content/en/docs/concepts/cluster-administration/addons.md",
+    "content/en/docs/concepts/cluster-administration/admission-webhooks-good-practices.md",
+    "content/en/docs/concepts/cluster-administration/certificates.md",
+    "content/en/docs/concepts/cluster-administration/compatibility-version.md",
+    "content/en/docs/concepts/cluster-administration/coordinated-leader-election.md",
+    "content/en/docs/concepts/cluster-administration/dra.md",
+    "content/en/docs/concepts/cluster-administration/flow-control.md",
+    "content/en/docs/concepts/cluster-administration/kube-state-metrics.md",
+    "content/en/docs/concepts/cluster-administration/logging.md",
+    "content/en/docs/concepts/cluster-administration/networking.md",
+    "content/en/docs/concepts/cluster-administration/node-autoscaling.md",
+    "content/en/docs/concepts/cluster-administration/node-shutdown.md",
+    "content/en/docs/concepts/cluster-administration/observability.md",
+    "content/en/docs/concepts/cluster-administration/proxies.md",
+    "content/en/docs/concepts/cluster-administration/swap-memory-management.md",
+    "content/en/docs/concepts/cluster-administration/system-logs.md",
+    "content/en/docs/concepts/cluster-administration/system-metrics.md",
+    "content/en/docs/concepts/cluster-administration/system-traces.md",
+    "content/en/docs/concepts/configuration/_index.md",
+    "content/en/docs/concepts/configuration/configmap.md",
+    "content/en/docs/concepts/configuration/manage-resources-containers.md",
+    "content/en/docs/concepts/configuration/organize-cluster-access-kubeconfig.md",
+    "content/en/docs/concepts/configuration/secret.md",
+    "content/en/docs/concepts/configuration/windows-resource-management.md",
+    "content/en/docs/concepts/containers/_index.md",
+    "content/en/docs/concepts/containers/container-environment.md",
+    "content/en/docs/concepts/containers/container-lifecycle-hooks.md",
+    "content/en/docs/concepts/containers/cri.md",
+    "content/en/docs/concepts/containers/images.md",
+    "content/en/docs/concepts/containers/runtime-class.md",
+    "content/en/docs/concepts/extend-kubernetes/_index.md",
+    "content/en/docs/concepts/extend-kubernetes/api-extension/_index.md",
+    "content/en/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation.md",
+    "content/en/docs/concepts/extend-kubernetes/api-extension/custom-resources.md",
+    "content/en/docs/concepts/extend-kubernetes/compute-storage-net/_index.md",
+    "content/en/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins.md",
+    "content/en/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md",
+    "content/en/docs/concepts/extend-kubernetes/operator.md",
+    "content/en/docs/concepts/overview/_index.md",
+    "content/en/docs/concepts/overview/components.md",
+    "content/en/docs/concepts/overview/kubectl.md",
+    "content/en/docs/concepts/overview/kubernetes-api.md",
+    "content/en/docs/concepts/overview/working-with-objects/_index.md",
+    "content/en/docs/concepts/overview/working-with-objects/annotations.md",
+    "content/en/docs/concepts/overview/working-with-objects/common-labels.md",
+    "content/en/docs/concepts/overview/working-with-objects/field-selectors.md",
+    "content/en/docs/concepts/overview/working-with-objects/finalizers.md",
+    "content/en/docs/concepts/overview/working-with-objects/labels.md",
+    "content/en/docs/concepts/overview/working-with-objects/names.md",
+    "content/en/docs/concepts/overview/working-with-objects/namespaces.md",
+    "content/en/docs/concepts/overview/working-with-objects/object-management.md",
+    "content/en/docs/concepts/overview/working-with-objects/owners-dependents.md",
+    "content/en/docs/concepts/overview/working-with-objects/storage-version.md",
+    "content/en/docs/concepts/policy/_index.md",
+    "content/en/docs/concepts/policy/limit-range.md",
+    "content/en/docs/concepts/policy/pid-limiting.md",
+    "content/en/docs/concepts/policy/resource-quotas.md",
+    "content/en/docs/concepts/scheduling-eviction/_index.md",
+    "content/en/docs/concepts/scheduling-eviction/api-eviction.md",
+    "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md",
+    "content/en/docs/concepts/scheduling-eviction/dynamic-resource-allocation.md",
+    "content/en/docs/concepts/scheduling-eviction/gang-scheduling.md",
+    "content/en/docs/concepts/scheduling-eviction/kube-scheduler.md",
+    "content/en/docs/concepts/scheduling-eviction/node-declared-features.md",
+    "content/en/docs/concepts/scheduling-eviction/node-pressure-eviction.md",
+    "content/en/docs/concepts/scheduling-eviction/pod-overhead.md",
+    "content/en/docs/concepts/scheduling-eviction/pod-priority-preemption.md",
+    "content/en/docs/concepts/scheduling-eviction/pod-scheduling-readiness.md",
+    "content/en/docs/concepts/scheduling-eviction/podgroup-scheduling.md",
+    "content/en/docs/concepts/scheduling-eviction/resource-bin-packing.md",
+    "content/en/docs/concepts/scheduling-eviction/scheduler-perf-tuning.md",
+    "content/en/docs/concepts/scheduling-eviction/scheduling-framework.md",
+    "content/en/docs/concepts/scheduling-eviction/taint-and-toleration.md",
+    "content/en/docs/concepts/scheduling-eviction/topology-aware-scheduling.md",
+    "content/en/docs/concepts/scheduling-eviction/topology-spread-constraints.md",
+    "content/en/docs/concepts/scheduling-eviction/workload-aware-preemption.md",
+    "content/en/docs/concepts/security/_index.md",
+    "content/en/docs/concepts/security/api-server-bypass-risks.md",
+    "content/en/docs/concepts/security/application-security-checklist.md",
+    "content/en/docs/concepts/security/cloud-native-security.md",
+    "content/en/docs/concepts/security/controlling-access.md",
+    "content/en/docs/concepts/security/hardening-guide/authentication-mechanisms.md",
+    "content/en/docs/concepts/security/hardening-guide/dynamic-resource-allocation.md",
+    "content/en/docs/concepts/security/hardening-guide/scheduler.md",
+    "content/en/docs/concepts/security/linux-kernel-security-constraints.md",
+    "content/en/docs/concepts/security/linux-security.md",
+    "content/en/docs/concepts/security/multi-tenancy.md",
+    "content/en/docs/concepts/security/pod-security-admission.md",
+    "content/en/docs/concepts/security/pod-security-policy.md",
+    "content/en/docs/concepts/security/pod-security-standards.md",
+    "content/en/docs/concepts/security/rbac-good-practices.md",
+    "content/en/docs/concepts/security/secrets-good-practices.md",
+    "content/en/docs/concepts/security/security-checklist.md",
+    "content/en/docs/concepts/security/service-accounts.md",
+    "content/en/docs/concepts/security/windows-security.md",
+    "content/en/docs/concepts/services-networking/_index.md",
+    "content/en/docs/concepts/services-networking/cluster-ip-allocation.md",
+    "content/en/docs/concepts/services-networking/dns-pod-service.md",
+    "content/en/docs/concepts/services-networking/dual-stack.md",
+    "content/en/docs/concepts/services-networking/endpoint-slices.md",
+    "content/en/docs/concepts/services-networking/gateway.md",
+    "content/en/docs/concepts/services-networking/ingress-controllers.md",
+    "content/en/docs/concepts/services-networking/ingress.md",
+    "content/en/docs/concepts/services-networking/network-policies.md",
+    "content/en/docs/concepts/services-networking/service-traffic-policy.md",
+    "content/en/docs/concepts/services-networking/service.md",
+    "content/en/docs/concepts/services-networking/topology-aware-routing.md",
+    "content/en/docs/concepts/services-networking/windows-networking.md",
+    "content/en/docs/concepts/storage/_index.md",
+    "content/en/docs/concepts/storage/dynamic-provisioning.md",
+    "content/en/docs/concepts/storage/ephemeral-storage.md",
+    "content/en/docs/concepts/storage/ephemeral-volumes.md",
+    "content/en/docs/concepts/storage/persistent-volumes.md",
+    "content/en/docs/concepts/storage/projected-volumes.md",
+    "content/en/docs/concepts/storage/storage-capacity.md",
+    "content/en/docs/concepts/storage/storage-classes.md",
+    "content/en/docs/concepts/storage/storage-limits.md",
+    "content/en/docs/concepts/storage/volume-attributes-classes.md",
+    "content/en/docs/concepts/storage/volume-health-monitoring.md",
+    "content/en/docs/concepts/storage/volume-populators-and-data-sources.md",
+    "content/en/docs/concepts/storage/volume-pvc-datasource.md",
+    "content/en/docs/concepts/storage/volume-snapshot-classes.md",
+    "content/en/docs/concepts/storage/volume-snapshots.md",
+    "content/en/docs/concepts/storage/volumes.md",
+    "content/en/docs/concepts/storage/windows-storage.md",
+    "content/en/docs/concepts/windows/_index.md",
+    "content/en/docs/concepts/windows/intro.md",
+    "content/en/docs/concepts/windows/user-guide.md",
+    "content/en/docs/concepts/workloads/_index.md",
+    "content/en/docs/concepts/workloads/autoscaling.md",
+    "content/en/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+    "content/en/docs/concepts/workloads/autoscaling/vertical-pod-autoscale.md",
+    "content/en/docs/concepts/workloads/controllers/_index.md",
+    "content/en/docs/concepts/workloads/controllers/cron-jobs.md",
+    "content/en/docs/concepts/workloads/controllers/daemonset.md",
+    "content/en/docs/concepts/workloads/controllers/deployment.md",
+    "content/en/docs/concepts/workloads/controllers/job.md",
+    "content/en/docs/concepts/workloads/controllers/replicaset.md",
+    "content/en/docs/concepts/workloads/controllers/replicationcontroller.md",
+    "content/en/docs/concepts/workloads/controllers/statefulset.md",
+    "content/en/docs/concepts/workloads/controllers/ttlafterfinished.md",
+    "content/en/docs/concepts/workloads/management.md",
+    "content/en/docs/concepts/workloads/podgroup-api/_index.md",
+    "content/en/docs/concepts/workloads/podgroup-api/lifecycle.md",
+    "content/en/docs/concepts/workloads/pods/_index.md",
+    "content/en/docs/concepts/workloads/pods/advanced-pod-config.md",
+    "content/en/docs/concepts/workloads/pods/disruptions.md",
+    "content/en/docs/concepts/workloads/pods/downward-api.md",
+    "content/en/docs/concepts/workloads/pods/ephemeral-containers.md",
+    "content/en/docs/concepts/workloads/pods/init-containers.md",
+    "content/en/docs/concepts/workloads/pods/pod-condition.md",
+    "content/en/docs/concepts/workloads/pods/pod-hostname.md",
+    "content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+    "content/en/docs/concepts/workloads/pods/pod-qos.md",
+    "content/en/docs/concepts/workloads/pods/probes.md",
+    "content/en/docs/concepts/workloads/pods/scheduling-group.md",
+    "content/en/docs/concepts/workloads/pods/sidecar-containers.md",
+    "content/en/docs/concepts/workloads/pods/static-pods.md",
+    "content/en/docs/concepts/workloads/pods/user-namespaces.md",
+    "content/en/docs/concepts/workloads/resource-managers.md",
+    "content/en/docs/concepts/workloads/workload-api/_index.md",
+    "content/en/docs/concepts/workloads/workload-api/disruption-and-priority.md",
+    "content/en/docs/concepts/workloads/workload-api/policies.md",
+    "content/en/docs/concepts/workloads/workload-api/topology-aware-scheduling.md",
+    "content/en/docs/tasks/_index.md",
+    "content/en/docs/tasks/access-application-cluster/_index.md",
+    "content/en/docs/tasks/access-application-cluster/access-cluster-services.md",
+    "content/en/docs/tasks/access-application-cluster/access-cluster.md",
+    "content/en/docs/tasks/access-application-cluster/communicate-containers-same-pod-shared-volume.md",
+    "content/en/docs/tasks/access-application-cluster/configure-access-multiple-clusters.md",
+    "content/en/docs/tasks/access-application-cluster/configure-dns-cluster.md",
+    "content/en/docs/tasks/access-application-cluster/connecting-frontend-backend.md",
+    "content/en/docs/tasks/access-application-cluster/create-external-load-balancer.md",
+    "content/en/docs/tasks/access-application-cluster/list-all-running-container-images.md",
+    "content/en/docs/tasks/access-application-cluster/port-forward-access-application-cluster.md",
+    "content/en/docs/tasks/access-application-cluster/service-access-application-cluster.md",
+    "content/en/docs/tasks/access-application-cluster/web-ui-dashboard.md",
+    "content/en/docs/tasks/administer-cluster/_index.md",
+    "content/en/docs/tasks/administer-cluster/access-cluster-api.md",
+    "content/en/docs/tasks/administer-cluster/certificates.md",
+    "content/en/docs/tasks/administer-cluster/change-default-storage-class.md",
+    "content/en/docs/tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+    "content/en/docs/tasks/administer-cluster/change-pv-reclaim-policy.md",
+    "content/en/docs/tasks/administer-cluster/cluster-upgrade.md",
+    "content/en/docs/tasks/administer-cluster/configure-feature-gates.md",
+    "content/en/docs/tasks/administer-cluster/configure-upgrade-etcd.md",
+    "content/en/docs/tasks/administer-cluster/controller-manager-leader-migration.md",
+    "content/en/docs/tasks/administer-cluster/coredns.md",
+    "content/en/docs/tasks/administer-cluster/cpu-management-policies.md",
+    "content/en/docs/tasks/administer-cluster/declare-network-policy.md",
+    "content/en/docs/tasks/administer-cluster/decrypt-data.md",
+    "content/en/docs/tasks/administer-cluster/developing-cloud-controller-manager.md",
+    "content/en/docs/tasks/administer-cluster/dns-custom-nameservers.md",
+    "content/en/docs/tasks/administer-cluster/dns-debugging-resolution.md",
+    "content/en/docs/tasks/administer-cluster/dns-horizontal-autoscaling.md",
+    "content/en/docs/tasks/administer-cluster/enable-disable-api.md",
+    "content/en/docs/tasks/administer-cluster/encrypt-data.md",
+    "content/en/docs/tasks/administer-cluster/extended-resource-node.md",
+    "content/en/docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods.md",
+    "content/en/docs/tasks/administer-cluster/hardening-dra.md",
+    "content/en/docs/tasks/administer-cluster/ip-masq-agent.md",
+    "content/en/docs/tasks/administer-cluster/kms-provider.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/_index.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/adding-windows-nodes.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/change-package-repository.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/configure-cgroup-driver.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md",
+    "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-windows-nodes.md",
+    "content/en/docs/tasks/administer-cluster/kubelet-config-file.md",
+    "content/en/docs/tasks/administer-cluster/kubelet-credential-provider.md",
+    "content/en/docs/tasks/administer-cluster/kubelet-in-userns.md",
+    "content/en/docs/tasks/administer-cluster/limit-storage-consumption.md",
+    "content/en/docs/tasks/administer-cluster/manage-resources/_index.md",
+    "content/en/docs/tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md",
+    "content/en/docs/tasks/administer-cluster/manage-resources/cpu-default-namespace.md",
+    "content/en/docs/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md",
+    "content/en/docs/tasks/administer-cluster/manage-resources/memory-default-namespace.md",
+    "content/en/docs/tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+    "content/en/docs/tasks/administer-cluster/manage-resources/quota-pod-namespace.md",
+    "content/en/docs/tasks/administer-cluster/memory-manager.md",
+    "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/_index.md",
+    "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd.md",
+    "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+    "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use.md",
+    "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+    "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors.md",
+    "content/en/docs/tasks/administer-cluster/namespaces.md",
+    "content/en/docs/tasks/administer-cluster/network-policy-provider/_index.md",
+    "content/en/docs/tasks/administer-cluster/network-policy-provider/antrea-network-policy.md",
+    "content/en/docs/tasks/administer-cluster/network-policy-provider/calico-network-policy.md",
+    "content/en/docs/tasks/administer-cluster/network-policy-provider/cilium-network-policy.md",
+    "content/en/docs/tasks/administer-cluster/network-policy-provider/kube-router-network-policy.md",
+    "content/en/docs/tasks/administer-cluster/node-overprovisioning.md",
+    "content/en/docs/tasks/administer-cluster/nodelocaldns.md",
+    "content/en/docs/tasks/administer-cluster/quota-api-object.md",
+    "content/en/docs/tasks/administer-cluster/reserve-compute-resources.md",
+    "content/en/docs/tasks/administer-cluster/running-cloud-controller.md",
+    "content/en/docs/tasks/administer-cluster/safely-drain-node.md",
+    "content/en/docs/tasks/administer-cluster/securing-a-cluster.md",
+    "content/en/docs/tasks/administer-cluster/switch-to-evented-pleg.md",
+    "content/en/docs/tasks/administer-cluster/sysctl-cluster.md",
+    "content/en/docs/tasks/administer-cluster/topology-manager.md",
+    "content/en/docs/tasks/administer-cluster/use-cascading-deletion.md",
+    "content/en/docs/tasks/administer-cluster/verify-signed-artifacts.md",
+    "content/en/docs/tasks/configmap-secret/_index.md",
+    "content/en/docs/tasks/configmap-secret/managing-secret-using-config-file.md",
+    "content/en/docs/tasks/configmap-secret/managing-secret-using-kubectl.md",
+    "content/en/docs/tasks/configmap-secret/managing-secret-using-kustomize.md",
+    "content/en/docs/tasks/configure-pod-container/_index.md",
+    "content/en/docs/tasks/configure-pod-container/assign-cpu-resource.md",
+    "content/en/docs/tasks/configure-pod-container/assign-memory-resource.md",
+    "content/en/docs/tasks/configure-pod-container/assign-pod-level-resources.md",
+    "content/en/docs/tasks/configure-pod-container/assign-pods-nodes-using-node-affinity.md",
+    "content/en/docs/tasks/configure-pod-container/assign-pods-nodes.md",
+    "content/en/docs/tasks/configure-pod-container/assign-resources/_index.md",
+    "content/en/docs/tasks/configure-pod-container/assign-resources/access-dra-device-metadata.md",
+    "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md",
+    "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md",
+    "content/en/docs/tasks/configure-pod-container/attach-handler-lifecycle-event.md",
+    "content/en/docs/tasks/configure-pod-container/configure-gmsa.md",
+    "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+    "content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+    "content/en/docs/tasks/configure-pod-container/configure-pod-initialization.md",
+    "content/en/docs/tasks/configure-pod-container/configure-projected-volume-storage.md",
+    "content/en/docs/tasks/configure-pod-container/configure-runasusername.md",
+    "content/en/docs/tasks/configure-pod-container/configure-service-account.md",
+    "content/en/docs/tasks/configure-pod-container/configure-volume-storage.md",
+    "content/en/docs/tasks/configure-pod-container/create-hostprocess-pod.md",
+    "content/en/docs/tasks/configure-pod-container/enforce-standards-admission-controller.md",
+    "content/en/docs/tasks/configure-pod-container/enforce-standards-namespace-labels.md",
+    "content/en/docs/tasks/configure-pod-container/extended-resource.md",
+    "content/en/docs/tasks/configure-pod-container/image-volumes.md",
+    "content/en/docs/tasks/configure-pod-container/migrate-from-psp.md",
+    "content/en/docs/tasks/configure-pod-container/pull-image-private-registry.md",
+    "content/en/docs/tasks/configure-pod-container/quality-service-pod.md",
+    "content/en/docs/tasks/configure-pod-container/resize-container-resources.md",
+    "content/en/docs/tasks/configure-pod-container/resize-pod-resources.md",
+    "content/en/docs/tasks/configure-pod-container/security-context.md",
+    "content/en/docs/tasks/configure-pod-container/share-process-namespace.md",
+    "content/en/docs/tasks/configure-pod-container/static-pod.md",
+    "content/en/docs/tasks/configure-pod-container/translate-compose-kubernetes.md",
+    "content/en/docs/tasks/configure-pod-container/user-namespaces.md",
+    "content/en/docs/tasks/debug/_index.md",
+    "content/en/docs/tasks/debug/debug-application/_index.md",
+    "content/en/docs/tasks/debug/debug-application/debug-init-containers.md",
+    "content/en/docs/tasks/debug/debug-application/debug-pods.md",
+    "content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+    "content/en/docs/tasks/debug/debug-application/debug-service.md",
+    "content/en/docs/tasks/debug/debug-application/debug-statefulset.md",
+    "content/en/docs/tasks/debug/debug-application/determine-reason-pod-failure.md",
+    "content/en/docs/tasks/debug/debug-application/get-shell-running-container.md",
+    "content/en/docs/tasks/debug/debug-cluster/_index.md",
+    "content/en/docs/tasks/debug/debug-cluster/audit.md",
+    "content/en/docs/tasks/debug/debug-cluster/crictl.md",
+    "content/en/docs/tasks/debug/debug-cluster/kubectl-node-debug.md",
+    "content/en/docs/tasks/debug/debug-cluster/local-debugging.md",
+    "content/en/docs/tasks/debug/debug-cluster/monitor-node-health.md",
+    "content/en/docs/tasks/debug/debug-cluster/resource-metrics-pipeline.md",
+    "content/en/docs/tasks/debug/debug-cluster/resource-usage-monitoring.md",
+    "content/en/docs/tasks/debug/debug-cluster/topology.md",
+    "content/en/docs/tasks/debug/debug-cluster/troubleshoot-kubectl.md",
+    "content/en/docs/tasks/debug/debug-cluster/windows.md",
+    "content/en/docs/tasks/debug/logging/_index.md",
+    "content/en/docs/tasks/debug/monitoring/_index.md",
+    "content/en/docs/tasks/extend-kubectl/kubectl-plugins.md",
+    "content/en/docs/tasks/extend-kubernetes/_index.md",
+    "content/en/docs/tasks/extend-kubernetes/configure-aggregation-layer.md",
+    "content/en/docs/tasks/extend-kubernetes/configure-multiple-schedulers.md",
+    "content/en/docs/tasks/extend-kubernetes/custom-resources/_index.md",
+    "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+    "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+    "content/en/docs/tasks/extend-kubernetes/http-proxy-access-api.md",
+    "content/en/docs/tasks/extend-kubernetes/setup-extension-api-server.md",
+    "content/en/docs/tasks/extend-kubernetes/setup-konnectivity.md",
+    "content/en/docs/tasks/extend-kubernetes/socks5-proxy-access-api.md",
+    "content/en/docs/tasks/inject-data-application/_index.md",
+    "content/en/docs/tasks/inject-data-application/define-command-argument-container.md",
+    "content/en/docs/tasks/inject-data-application/define-environment-variable-container.md",
+    "content/en/docs/tasks/inject-data-application/define-environment-variable-via-file.md",
+    "content/en/docs/tasks/inject-data-application/define-interdependent-environment-variables.md",
+    "content/en/docs/tasks/inject-data-application/distribute-credentials-secure.md",
+    "content/en/docs/tasks/inject-data-application/downward-api-volume-expose-pod-information.md",
+    "content/en/docs/tasks/inject-data-application/environment-variable-expose-pod-information.md",
+    "content/en/docs/tasks/job/_index.md",
+    "content/en/docs/tasks/job/automated-tasks-with-cron-jobs.md",
+    "content/en/docs/tasks/job/coarse-parallel-processing-work-queue.md",
+    "content/en/docs/tasks/job/fine-parallel-processing-work-queue.md",
+    "content/en/docs/tasks/job/indexed-parallel-processing-static.md",
+    "content/en/docs/tasks/job/job-with-pod-to-pod-communication.md",
+    "content/en/docs/tasks/job/parallel-processing-expansion.md",
+    "content/en/docs/tasks/job/pod-failure-policy.md",
+    "content/en/docs/tasks/manage-daemon/_index.md",
+    "content/en/docs/tasks/manage-daemon/create-daemon-set.md",
+    "content/en/docs/tasks/manage-daemon/pods-some-nodes.md",
+    "content/en/docs/tasks/manage-daemon/rollback-daemon-set.md",
+    "content/en/docs/tasks/manage-daemon/update-daemon-set.md",
+    "content/en/docs/tasks/manage-gpus/scheduling-gpus.md",
+    "content/en/docs/tasks/manage-hugepages/scheduling-hugepages.md",
+    "content/en/docs/tasks/manage-kubernetes-objects/_index.md",
+    "content/en/docs/tasks/manage-kubernetes-objects/declarative-config.md",
+    "content/en/docs/tasks/manage-kubernetes-objects/imperative-command.md",
+    "content/en/docs/tasks/manage-kubernetes-objects/imperative-config.md",
+    "content/en/docs/tasks/manage-kubernetes-objects/kustomization.md",
+    "content/en/docs/tasks/manage-kubernetes-objects/storage-version-migration.md",
+    "content/en/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch.md",
+    "content/en/docs/tasks/network/_index.md",
+    "content/en/docs/tasks/network/customize-hosts-file-for-pods.md",
+    "content/en/docs/tasks/network/extend-service-ip-ranges.md",
+    "content/en/docs/tasks/network/reconfigure-default-service-ip-ranges.md",
+    "content/en/docs/tasks/network/validate-dual-stack.md",
+    "content/en/docs/tasks/run-application/_index.md",
+    "content/en/docs/tasks/run-application/access-api-from-pod.md",
+    "content/en/docs/tasks/run-application/configure-pdb.md",
+    "content/en/docs/tasks/run-application/delete-stateful-set.md",
+    "content/en/docs/tasks/run-application/force-delete-stateful-set-pod.md",
+    "content/en/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough.md",
+    "content/en/docs/tasks/run-application/run-replicated-stateful-application.md",
+    "content/en/docs/tasks/run-application/run-single-instance-stateful-application.md",
+    "content/en/docs/tasks/run-application/run-stateless-application-deployment.md",
+    "content/en/docs/tasks/run-application/scale-deployment.md",
+    "content/en/docs/tasks/run-application/scale-stateful-set.md",
+    "content/en/docs/tasks/run-application/update-deployment-rolling.md",
+    "content/en/docs/tasks/tls/_index.md",
+    "content/en/docs/tasks/tls/certificate-issue-client-csr.md",
+    "content/en/docs/tasks/tls/certificate-rotation.md",
+    "content/en/docs/tasks/tls/managing-tls-in-a-cluster.md",
+    "content/en/docs/tasks/tls/manual-rotation-of-ca-certificates.md",
+    "content/en/docs/tasks/tools/_index.md",
+    "content/en/docs/tasks/tools/included/_index.md",
+    "content/en/docs/tasks/tools/included/kubectl-convert-overview.md",
+    "content/en/docs/tasks/tools/included/kubectl-whats-next.md",
+    "content/en/docs/tasks/tools/included/optional-kubectl-configs-bash-linux.md",
+    "content/en/docs/tasks/tools/included/optional-kubectl-configs-bash-mac.md",
+    "content/en/docs/tasks/tools/included/optional-kubectl-configs-fish.md",
+    "content/en/docs/tasks/tools/included/optional-kubectl-configs-pwsh.md",
+    "content/en/docs/tasks/tools/included/optional-kubectl-configs-zsh.md",
+    "content/en/docs/tasks/tools/included/verify-kubectl.md",
+    "content/en/docs/tasks/tools/install-kubectl-linux.md",
+    "content/en/docs/tasks/tools/install-kubectl-macos.md",
+    "content/en/docs/tasks/tools/install-kubectl-windows.md"
+  ],
+  "blobs": [
+    {
+      "path": "content/en/docs/concepts/_index.md",
+      "bytes": 384,
+      "sha256": "a66749dd03ad9aa4270e07f3c5e739cce901e7bc97421582773205042c23a7a4",
+      "etag": "0x8DF5789A595B0D3"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/_index.md",
+      "bytes": 10086,
+      "sha256": "0fd1fc2f5ff1e715c5ef99bfd040803f75ec17807c35c863c2b6890620cc3d10",
+      "etag": "0x8DF5789BA3D954A"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/cgroups.md",
+      "bytes": 6947,
+      "sha256": "46ca542560d9b0ec79885dbdf354bb664005de777ab6a3ee39118540f9db9cfb",
+      "etag": "0x8DF5789B95D8E61"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/cloud-controller.md",
+      "bytes": 6697,
+      "sha256": "514f38ce85a79de7fed7b1478d1ec370999a64cb708638b214419178583cf9d1",
+      "etag": "0x8DF5789BA61FB36"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/control-plane-node-communication.md",
+      "bytes": 7068,
+      "sha256": "7f648da2a79973d7fe0599048d13fabfa9d1d8754d14e3cf89ea238aab3ca9da",
+      "etag": "0x8DF5789BA15CC41"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/controller.md",
+      "bytes": 7288,
+      "sha256": "dc74e2d9f6debb9e903bed3041b132534ed757fff0fd54677f502c80a987f323",
+      "etag": "0x8DF5789B9CABFC8"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/garbage-collection.md",
+      "bytes": 10747,
+      "sha256": "7a1a91dd737fa178e270f1178339951a98783d8deaf0865a76cb11f83bce81a2",
+      "etag": "0x8DF5789B914A262"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/leases.md",
+      "bytes": 5950,
+      "sha256": "a23f1a9920505c3916071c7cbe5325f504c0381a97d527d4dec4ec962c3f2f46",
+      "etag": "0x8DF5789B9824872"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/mixed-version-proxy.md",
+      "bytes": 7111,
+      "sha256": "2f845826605d57975070ff49a29069b2e66cb4cd985d593d986af19d1b36befd",
+      "etag": "0x8DF5789B938F17E"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/nodes.md",
+      "bytes": 14884,
+      "sha256": "a30bae59d3269ce8a42a85fd89b3e57d0595656660e18eccec90b6e7873be5ac",
+      "etag": "0x8DF5789B9F1563C"
+    },
+    {
+      "path": "content/en/docs/concepts/architecture/self-healing.md",
+      "bytes": 2905,
+      "sha256": "ebbf5832b4bb55d727055f7e6da52d310f71d1a47b304b97c0ff3ac9f6662e2d",
+      "etag": "0x8DF5789B9A670A7"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/_index.md",
+      "bytes": 4532,
+      "sha256": "b76ea992ac2cf66c14b8341b0c0f707ce519a81ce88086e2544cafb5fc0b7e91",
+      "etag": "0x8DF5789A7767EBB"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/addons.md",
+      "bytes": 7607,
+      "sha256": "00ca113e3b15e6457666a4ff5ad0bb9537085ff1ee3acf294ac67117940f4cb7",
+      "etag": "0x8DF5789A82F97D3"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/admission-webhooks-good-practices.md",
+      "bytes": 30346,
+      "sha256": "e08e3a3e7dcaa7850a1bc90acac27b827b90765b598379e098aa7090670f5381",
+      "etag": "0x8DF5789A7E42E83"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/certificates.md",
+      "bytes": 203,
+      "sha256": "26b890d417b8117495dab509d93d52dcaae0f4eda726c53417fe39ecd207c2ab",
+      "etag": "0x8DF5789A6029CFA"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/compatibility-version.md",
+      "bytes": 1308,
+      "sha256": "8daed9825190932b27a7f08b83e4e5b0d81dec1a638043f2087d0cce3e4b3fa2",
+      "etag": "0x8DF5789A87883CF"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/coordinated-leader-election.md",
+      "bytes": 5182,
+      "sha256": "7fc41bfb701b9629bc65529a57d9b452b2286aae99e811da5b268fc129c96df8",
+      "etag": "0x8DF5789A89FDCBF"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/dra.md",
+      "bytes": 10543,
+      "sha256": "e7276174878ae491cbd2249bc02e77b608e4cd6ca491d271ccc57191e15d6a44",
+      "etag": "0x8DF5789A79AF4C2"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/flow-control.md",
+      "bytes": 42566,
+      "sha256": "e7577bbfd75d6cb77cc5b3877534d5ee21ab05bffc31d01b6413958448ec6e39",
+      "etag": "0x8DF5789A670B4DF"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/kube-state-metrics.md",
+      "bytes": 2543,
+      "sha256": "60dd87a9ed4c861448432a8e9c88fae4dac20af78cbb55d7ade0d3d751a61cff",
+      "etag": "0x8DF5789A6BA057F"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/logging.md",
+      "bytes": 17339,
+      "sha256": "4bdb32d8092f2dc70cd951ce64a82386f6fb4561dc9637e73a1ec8aa4afaca5b",
+      "etag": "0x8DF5789A695688A"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/networking.md",
+      "bytes": 4493,
+      "sha256": "f6085aaac22294a4409875bfd2f09f2664bad82adc91b9fffa369ae5a7d25d93",
+      "etag": "0x8DF5789A72A9825"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/node-autoscaling.md",
+      "bytes": 15376,
+      "sha256": "ddea5ba295a319bf0889c924b729f3948a6723b454dbf2d2b3ff77b7c3cd148f",
+      "etag": "0x8DF5789A5DE0017"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/node-shutdown.md",
+      "bytes": 15816,
+      "sha256": "f3a10b72e07a7ac6a175803198aa3db6621b703f0f17074cc5f8d1ec6425dc79",
+      "etag": "0x8DF5789A6E15E66"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/observability.md",
+      "bytes": 10045,
+      "sha256": "db119b398242239af59416f9f8fcbb73ebf0e11222f5ea34b2154315e954ff91",
+      "etag": "0x8DF5789A80AAD1A"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/proxies.md",
+      "bytes": 2331,
+      "sha256": "a0a589ab60dbdb6cabf5fc035dfa8259a10db12d5f5f67d9c5d22077b49af75e",
+      "etag": "0x8DF5789A62739DE"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/swap-memory-management.md",
+      "bytes": 20463,
+      "sha256": "a8547c191514f26d4ca4b8fb8b481c3c9086f14a5ff38338dceb67e984454a1e",
+      "etag": "0x8DF5789A7BFB88C"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/system-logs.md",
+      "bytes": 14833,
+      "sha256": "8636940e405f1924fae684a8affba5b368686bd2e7722d0fd11797f1520f663f",
+      "etag": "0x8DF5789A705FB44"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/system-metrics.md",
+      "bytes": 15110,
+      "sha256": "02e40ab503f8effb3ba78033cf8fa193a65dde0faa97e718b99878df13938492",
+      "etag": "0x8DF5789A74F7387"
+    },
+    {
+      "path": "content/en/docs/concepts/cluster-administration/system-traces.md",
+      "bytes": 6219,
+      "sha256": "0d1634dc8972f859f82b8dd34542913974166adde1bc9edc323049ae37ddec01",
+      "etag": "0x8DF5789A8540DCC"
+    },
+    {
+      "path": "content/en/docs/concepts/configuration/_index.md",
+      "bytes": 117,
+      "sha256": "9a579e009ee4022ae78518bd1899e00efacebcfe01e0d1473f3e2e6217871292",
+      "etag": "0x8DF5789BAD1CB7F"
+    },
+    {
+      "path": "content/en/docs/concepts/configuration/configmap.md",
+      "bytes": 12932,
+      "sha256": "2e3860f6aeb7d86e6d2dd8f32493dbc1d52ce1c54606cb08455107b297a63a2a",
+      "etag": "0x8DF5789BAAD5579"
+    },
+    {
+      "path": "content/en/docs/concepts/configuration/manage-resources-containers.md",
+      "bytes": 33492,
+      "sha256": "34371f30326f7f9f859a20d1edbcef5fc1cc007f92e38e420f0f043ef4cf2637",
+      "etag": "0x8DF5789BAF64181"
+    },
+    {
+      "path": "content/en/docs/concepts/configuration/organize-cluster-access-kubeconfig.md",
+      "bytes": 6900,
+      "sha256": "3af1a97b48276ddd35a31bbf24962c78c5ae939754fe038f5eec20abc7c8b843",
+      "etag": "0x8DF5789BA886ACC"
+    },
+    {
+      "path": "content/en/docs/concepts/configuration/secret.md",
+      "bytes": 32981,
+      "sha256": "30bb29e4040f1464a8cb299524f51e0a1ae2279a63f45b7182b1b8faf27af194",
+      "etag": "0x8DF5789BB43C5FC"
+    },
+    {
+      "path": "content/en/docs/concepts/configuration/windows-resource-management.md",
+      "bytes": 3821,
+      "sha256": "537b822a1cbfb18d31c08ba2bd5b8812463b186896ba4bd8edaff3b7ef18075e",
+      "etag": "0x8DF5789BB1F28FC"
+    },
+    {
+      "path": "content/en/docs/concepts/containers/_index.md",
+      "bytes": 2247,
+      "sha256": "f75a4bfbcea63c329925c288c1d28c864a0d537c3348cb620da749f040fe5832",
+      "etag": "0x8DF5789AE899F1F"
+    },
+    {
+      "path": "content/en/docs/concepts/containers/container-environment.md",
+      "bytes": 2215,
+      "sha256": "ac9d704dffa9d90b802c6a26d2a3f4d33dadea7f4f6a72df990e24b12557d7f4",
+      "etag": "0x8DF5789AE655002"
+    },
+    {
+      "path": "content/en/docs/concepts/containers/container-lifecycle-hooks.md",
+      "bytes": 7844,
+      "sha256": "c1c64cffc3086ce3ba19ab3178b8faaa01fcd8a09673e367db3458385b6b6e6a",
+      "etag": "0x8DF5789AE1C2BDE"
+    },
+    {
+      "path": "content/en/docs/concepts/containers/cri.md",
+      "bytes": 2957,
+      "sha256": "f974216aafbe49012ce581929a53f23a410eec508215d8798865b2f3e0cb467e",
+      "etag": "0x8DF5789ADF6F369"
+    },
+    {
+      "path": "content/en/docs/concepts/containers/images.md",
+      "bytes": 28900,
+      "sha256": "019267d271888ab7e9b505c748a5bd0b7f99029a2270fb08390f43f94d5ddf5e",
+      "etag": "0x8DF5789AE40B885"
+    },
+    {
+      "path": "content/en/docs/concepts/containers/runtime-class.md",
+      "bytes": 7278,
+      "sha256": "335872d09f4274459fcf5c5458974ea460930769215c9ab56cddd296be9191c7",
+      "etag": "0x8DF5789ADD2567E"
+    },
+    {
+      "path": "content/en/docs/concepts/extend-kubernetes/_index.md",
+      "bytes": 17981,
+      "sha256": "38fbd504e680f32bdbca39d939a5a8df8e0d5b69c7c25e22642362bb8a935a92",
+      "etag": "0x8DF5789BB683BDF"
+    },
+    {
+      "path": "content/en/docs/concepts/extend-kubernetes/api-extension/_index.md",
+      "bytes": 1111,
+      "sha256": "691fa0a25a942a4fbdad20350ec9942b2f12f2e4a6a1d9f0836157a078132cd6",
+      "etag": "0x8DF5789BC6B74B0"
+    },
+    {
+      "path": "content/en/docs/concepts/extend-kubernetes/api-extension/apiserver-aggregation.md",
+      "bytes": 2798,
+      "sha256": "e1d53d6a0ae67f6187e5a69d3662e6407c9a6d61d3e25cae52821688bac03a79",
+      "etag": "0x8DF5789BC208F24"
+    },
+    {
+      "path": "content/en/docs/concepts/extend-kubernetes/api-extension/custom-resources.md",
+      "bytes": 21759,
+      "sha256": "131b6691990fee15084d3ee86169e11831cc823a20c6b19e579b1cb770f4cc81",
+      "etag": "0x8DF5789BC452C03"
+    },
+    {
+      "path": "content/en/docs/concepts/extend-kubernetes/compute-storage-net/_index.md",
+      "bytes": 2338,
+      "sha256": "c166449201af4162c9259878dd49ba379041ef29fed1e091c4cac3fb24b1caf5",
+      "etag": "0x8DF5789BBD7A31E"
+    },
+    {
+      "path": "content/en/docs/concepts/extend-kubernetes/compute-storage-net/device-plugins.md",
+      "bytes": 24095,
+      "sha256": "779991f3816820062316803ff018f301f98053af0ccf06a82e239f6a01901226",
+      "etag": "0x8DF5789BBFC1918"
+    },
+    {
+      "path": "content/en/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins.md",
+      "bytes": 5809,
+      "sha256": "9407931437553a408648c0a55be1b567f6a58c10ceabca3a08d096300ba7ecb1",
+      "etag": "0x8DF5789BBB34863"
+    },
+    {
+      "path": "content/en/docs/concepts/extend-kubernetes/operator.md",
+      "bytes": 6709,
+      "sha256": "1ddb2aa884aa80a56ffacacaf9a4163541e18f2dc6095696d5219104c5bdce55",
+      "etag": "0x8DF5789BB8CB1E2"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/_index.md",
+      "bytes": 10503,
+      "sha256": "4caf1cd3bfe590d9eb75d513d2024081338dc48523f81f9e06e3208e749f3c8c",
+      "etag": "0x8DF5789B7364AA3"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/components.md",
+      "bytes": 3334,
+      "sha256": "18c5c61f4db074b6fc899b18047b4423e7a2404e43261868d2da6fadcf9688f0",
+      "etag": "0x8DF5789B6ED37C2"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/kubectl.md",
+      "bytes": 5462,
+      "sha256": "1d489c8032a9adec4050a3cba311188de3c8f8488460987425ced28cdc662085",
+      "etag": "0x8DF5789B711ADC4"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/kubernetes-api.md",
+      "bytes": 15435,
+      "sha256": "12051903c398c11b0e126fa41081e11aadcabf0503b0d018b6778099bbb8ce8c",
+      "etag": "0x8DF5789B75ACB0D"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/_index.md",
+      "bytes": 8495,
+      "sha256": "4a9ca9b6ebb446b11a251269e36eb858468ab8a708ce43c8f5eb4273206be0f2",
+      "etag": "0x8DF5789B8809283"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/annotations.md",
+      "bytes": 4457,
+      "sha256": "b835fbcd4881237276772d6b37f56e1d4607512a4ec15309db0cfb5fb87ce209",
+      "etag": "0x8DF5789B8135762"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/common-labels.md",
+      "bytes": 5960,
+      "sha256": "9876c9a31f185fb33b9115b84412f6e6160ac948370f92ac4275e2f556c877c3",
+      "etag": "0x8DF5789B7A5B09D"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/field-selectors.md",
+      "bytes": 6723,
+      "sha256": "a310c967821096a57e7df51437775aca97d20e056a2b3a96da2b54ffe829bfdf",
+      "etag": "0x8DF5789B7EE75C0"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/finalizers.md",
+      "bytes": 5165,
+      "sha256": "1ce812dc2b67333195fe1c337005dc191de7208bb11707638de44943a7723fc8",
+      "etag": "0x8DF5789B837A675"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/labels.md",
+      "bytes": 15513,
+      "sha256": "f1761665a0c702f80c256489e2778bfcb3055246a12c874fd86211183be838d4",
+      "etag": "0x8DF5789B7CA269C"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/names.md",
+      "bytes": 5110,
+      "sha256": "7219969224b4ba124fe5cce738c210f1942c4b65bf60b887f52601b24e0c18b0",
+      "etag": "0x8DF5789B8A5069D"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/namespaces.md",
+      "bytes": 6420,
+      "sha256": "165c4da414c735795f7c274cf2fcd7822671a480bb205cdb35008e476c621143",
+      "etag": "0x8DF5789B77F67EA"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/object-management.md",
+      "bytes": 6948,
+      "sha256": "1d3b2319ede04247b2ffaac7eb0e1a6ca9f07a0a3fa75cf74fa4d072bba72f60",
+      "etag": "0x8DF5789B8F0057D"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/owners-dependents.md",
+      "bytes": 5246,
+      "sha256": "cc473b45d4537dda3a2e5835af62c2099a4cc17010fa65c93adb284ef7395c6c",
+      "etag": "0x8DF5789B85C1C72"
+    },
+    {
+      "path": "content/en/docs/concepts/overview/working-with-objects/storage-version.md",
+      "bytes": 7446,
+      "sha256": "640abffcbdbdf85a042a2a6c75e97d4c38ff769a79625c279d7bf59a3df54747",
+      "etag": "0x8DF5789B8CBB66B"
+    },
+    {
+      "path": "content/en/docs/concepts/policy/_index.md",
+      "bytes": 3969,
+      "sha256": "0b92834d54625851fa18306a41386bcf7151874ba1cc4d307f51d2c3974a4770",
+      "etag": "0x8DF5789B6C873F2"
+    },
+    {
+      "path": "content/en/docs/concepts/policy/limit-range.md",
+      "bytes": 6910,
+      "sha256": "ee46e4ae69ab77b799f3e8e9d12c11a713529ac8172bb7710d6b6cb1e92dc717",
+      "etag": "0x8DF5789B65B3022"
+    },
+    {
+      "path": "content/en/docs/concepts/policy/pid-limiting.md",
+      "bytes": 5800,
+      "sha256": "f660568bae38d509fe03deb01e15800c3e5823daa272e9cae26e47f6cac0029d",
+      "etag": "0x8DF5789B6A424EB"
+    },
+    {
+      "path": "content/en/docs/concepts/policy/resource-quotas.md",
+      "bytes": 31077,
+      "sha256": "ff097eaebc0b5155cc48c627563f297ca624348115d0612a32942e5502203069",
+      "etag": "0x8DF5789B67FBD0A"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/_index.md",
+      "bytes": 2347,
+      "sha256": "b30c4e362b3acd73355d9a75e5c9720ee88830b0eafe655118b36424f79cc3c6",
+      "etag": "0x8DF5789BEBB8556"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/api-eviction.md",
+      "bytes": 5035,
+      "sha256": "786a7b30a738381ed607aec7b758c02948267b0b469a0f5e8c820b1c8ecee0cb",
+      "etag": "0x8DF5789BE00EE1E"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/assign-pod-node.md",
+      "bytes": 32605,
+      "sha256": "c8a9ec85ae5aa20d7f5fc28e6e91e039f6e1f3e53346d426bfd7cc41ccb9c5b2",
+      "etag": "0x8DF5789BD243CCD"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/dynamic-resource-allocation.md",
+      "bytes": 73792,
+      "sha256": "1fb9ffeb21b02771048ce9ab39fee3093964e74415291a1e35dc75bbc2d13af6",
+      "etag": "0x8DF5789BE27B3B0"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/gang-scheduling.md",
+      "bytes": 2629,
+      "sha256": "e89f00b0ba9c8bd7b0d3dab4d851da7e5c6ea481250e26e01316c2dba342f898",
+      "etag": "0x8DF5789BE95D829"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/kube-scheduler.md",
+      "bytes": 4917,
+      "sha256": "a3289ad80b90623b2aa9c37aeefb683699cca0cbe09ba694ceb47d4f13a560c3",
+      "etag": "0x8DF5789BCB49361"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/node-declared-features.md",
+      "bytes": 2760,
+      "sha256": "c6fd6c3964e5c8d0d6bcfdc658f0a3f947d84ad785c293d7652ba3bfa85b9b95",
+      "etag": "0x8DF5789BD488BDD"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/node-pressure-eviction.md",
+      "bytes": 28212,
+      "sha256": "dcfd72453bd65b5ba1ac69b2978b64ccf4181453b9778df7e58d5012e52fd5e9",
+      "etag": "0x8DF5789BDDC781D"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/pod-overhead.md",
+      "bytes": 7342,
+      "sha256": "085d768d664ccaa2cd901f625665f8f227f36834cbfdceb1d928482453993430",
+      "etag": "0x8DF5789BEE064D5"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/pod-priority-preemption.md",
+      "bytes": 17336,
+      "sha256": "74b69a09d7fe62921f77b9d709f8fdf73193dc5cd7f88ce23a900034fc1face9",
+      "etag": "0x8DF5789BE70ED7A"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/pod-scheduling-readiness.md",
+      "bytes": 5084,
+      "sha256": "6708ce688d841785ee3cff4354f52d8780eebd4b7f0b46119e5561872db4b7ed",
+      "etag": "0x8DF5789BF294756"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/podgroup-scheduling.md",
+      "bytes": 8885,
+      "sha256": "69539b3c004c5de5cd7e42f57448c64801f7f93b573860146269ac146be6e23e",
+      "etag": "0x8DF5789BE4C29BC"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/resource-bin-packing.md",
+      "bytes": 8640,
+      "sha256": "062665d02a5e81f083bd95da37984f3735582f502e37aba6a0e02168130572d9",
+      "etag": "0x8DF5789BD93653C"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/scheduler-perf-tuning.md",
+      "bytes": 8556,
+      "sha256": "fe96b281beffeb3d63ab83ce0e9e32599d0f64aaa7be57018fc4e65454554840",
+      "etag": "0x8DF5789BCD9095E"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/scheduling-framework.md",
+      "bytes": 11827,
+      "sha256": "3d8ee1e3036740bcdae162b8b7819557d7f7d3af8422f7b9453b1c151b00d81f",
+      "etag": "0x8DF5789BDB7DB47"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/taint-and-toleration.md",
+      "bytes": 18854,
+      "sha256": "ca66753e66c25635eae0f770c3c3db50be1b62b854122abb494ae5171abd7d9c",
+      "etag": "0x8DF5789BF04F831"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/topology-aware-scheduling.md",
+      "bytes": 3462,
+      "sha256": "3d1e9ce6af6290e081d82bb30370dda8e8d964e3532e41be9141ea3abb91b0e7",
+      "etag": "0x8DF5789BD6CF59E"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/topology-spread-constraints.md",
+      "bytes": 29022,
+      "sha256": "4efffa8a1aa5651cc192886fdba74b4adedbb3d45c01d67cace78f0a7afa5dad",
+      "etag": "0x8DF5789BC900334"
+    },
+    {
+      "path": "content/en/docs/concepts/scheduling-eviction/workload-aware-preemption.md",
+      "bytes": 3356,
+      "sha256": "60549a9b7d873a4575bc2fa4188cb029d262e973d4cddfd7d4ae7d3e6f04118f",
+      "etag": "0x8DF5789BCFF521F"
+    },
+    {
+      "path": "content/en/docs/concepts/security/_index.md",
+      "bytes": 6372,
+      "sha256": "3bd3bd1279808ff73c42749a9a0385cde84621a567d5a125ee4db2ca10571bac",
+      "etag": "0x8DF5789AC14B807"
+    },
+    {
+      "path": "content/en/docs/concepts/security/api-server-bypass-risks.md",
+      "bytes": 8772,
+      "sha256": "b21439ef0511f9c929ff76383c5c3531f98bedc10a234c208e94dcc6598f8ed1",
+      "etag": "0x8DF5789ABCB980F"
+    },
+    {
+      "path": "content/en/docs/concepts/security/application-security-checklist.md",
+      "bytes": 6567,
+      "sha256": "af1aaa832ff4efdf316f65879d1b34d503bfa130e641046422c9511489d7366b",
+      "etag": "0x8DF5789ABA72210"
+    },
+    {
+      "path": "content/en/docs/concepts/security/cloud-native-security.md",
+      "bytes": 11701,
+      "sha256": "7043c4bcdee32392f951603ecb779dfc5e04f5be56b3bf5d8bb8eb50853e1fff",
+      "etag": "0x8DF5789AB819BCE"
+    },
+    {
+      "path": "content/en/docs/concepts/security/controlling-access.md",
+      "bytes": 8373,
+      "sha256": "bf6f6c5c64a1e47fcbba4aebecdc7d0d361d85db7d50c68366bd4ede99f6eed2",
+      "etag": "0x8DF5789AAC8623A"
+    },
+    {
+      "path": "content/en/docs/concepts/security/hardening-guide/authentication-mechanisms.md",
+      "bytes": 9128,
+      "sha256": "faba8cc9fc8d4ec692d4cb7e1e88ed2875c1a4ad65037099762846f59920f17c",
+      "etag": "0x8DF5789AD3DA398"
+    },
+    {
+      "path": "content/en/docs/concepts/security/hardening-guide/dynamic-resource-allocation.md",
+      "bytes": 3945,
+      "sha256": "22beb75bf24e9912515986a5deddb1816b4bcb612af61633882160581f57d85d",
+      "etag": "0x8DF5789AD195477"
+    },
+    {
+      "path": "content/en/docs/concepts/security/hardening-guide/scheduler.md",
+      "bytes": 6266,
+      "sha256": "b95553a92c5a0077986ebc0df465a53aa05e081c0288dbef8e1158d3ef6aa377",
+      "etag": "0x8DF5789ACF4DE7B"
+    },
+    {
+      "path": "content/en/docs/concepts/security/linux-kernel-security-constraints.md",
+      "bytes": 14833,
+      "sha256": "0ec3d32e655e085c109d2365ec1bf7a4031a63fbf2a6231d4c64a8713af22634",
+      "etag": "0x8DF5789AB13BC87"
+    },
+    {
+      "path": "content/en/docs/concepts/security/linux-security.md",
+      "bytes": 1062,
+      "sha256": "45ca489a133c173b70411471845e8ac7061c6e03b0e57cddc537825bb1128732",
+      "etag": "0x8DF5789ACA92537"
+    },
+    {
+      "path": "content/en/docs/concepts/security/multi-tenancy.md",
+      "bytes": 29514,
+      "sha256": "4fa87adc3371db47420272e1219bd57742a9b5126c0d2b2b70b8738b3926c74d",
+      "etag": "0x8DF5789AC84D624"
+    },
+    {
+      "path": "content/en/docs/concepts/security/pod-security-admission.md",
+      "bytes": 7637,
+      "sha256": "8797794316084b9d6a26ccccf6b9a1b15e0ef9a244c04eab12379d95d2286cc4",
+      "etag": "0x8DF5789AAECFF1D"
+    },
+    {
+      "path": "content/en/docs/concepts/security/pod-security-policy.md",
+      "bytes": 1064,
+      "sha256": "dc3a62de40d3c99493f5af99867a686a8fd7f58aa2b33556c815ab6757e80a8b",
+      "etag": "0x8DF5789AB5D25D4"
+    },
+    {
+      "path": "content/en/docs/concepts/security/pod-security-standards.md",
+      "bytes": 24934,
+      "sha256": "a7e5e08c9dc83cf0b0c6cb6e2eb028fac2ea32e3347e6009e4d66f6aa3615e56",
+      "etag": "0x8DF5789AAA3EC38"
+    },
+    {
+      "path": "content/en/docs/concepts/security/rbac-good-practices.md",
+      "bytes": 12133,
+      "sha256": "9cd59720b4cea30083cbec9e07a858459984dda9f0a86f5b33f6ccc3a6fe898e",
+      "etag": "0x8DF5789ACD01AAB"
+    },
+    {
+      "path": "content/en/docs/concepts/security/secrets-good-practices.md",
+      "bytes": 5208,
+      "sha256": "06b70ffff8db80ff9f5a456dc9d2fa653549d72b9514b8503864ed7d0637d33d",
+      "etag": "0x8DF5789AB3888E8"
+    },
+    {
+      "path": "content/en/docs/concepts/security/security-checklist.md",
+      "bytes": 22986,
+      "sha256": "45b19b870fae7739107ae83966b3babee3b23db3e623abbef87660a426493a34",
+      "etag": "0x8DF5789AC3BEA1D"
+    },
+    {
+      "path": "content/en/docs/concepts/security/service-accounts.md",
+      "bytes": 18441,
+      "sha256": "662d088bb1aaa45068bd763e612202ee8244767766ac79fcbe2f4f38dcb5b59b",
+      "etag": "0x8DF5789ABF041E2"
+    },
+    {
+      "path": "content/en/docs/concepts/security/windows-security.md",
+      "bytes": 2569,
+      "sha256": "bb3b84673bfd783b55b5dac241164350f7a32dee2affe9a3a28ef3241d6f88d6",
+      "etag": "0x8DF5789AC603935"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/_index.md",
+      "bytes": 5796,
+      "sha256": "8069818203351457fdd51cfd6653cafadb191c62daf0ecbd93d228683ad0ec95",
+      "etag": "0x8DF5789AA115528"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/cluster-ip-allocation.md",
+      "bytes": 4694,
+      "sha256": "c35c197f3a367ea7d934a6801da9bcef8718449f2b6bccca4f1d99c2585aab82",
+      "etag": "0x8DF5789A9A26E3F"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/dns-pod-service.md",
+      "bytes": 15166,
+      "sha256": "29dad6c4a41b72ee310938f10902761877eebe38f5bd548172413b2a4801a568",
+      "etag": "0x8DF5789AA35A450"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/dual-stack.md",
+      "bytes": 12568,
+      "sha256": "db2069b44faf45e1fe4233b3ffaf9c6426a04990f264d4342cb36f6548d9a527",
+      "etag": "0x8DF5789A8C4928B"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/endpoint-slices.md",
+      "bytes": 9802,
+      "sha256": "3728dde021155cb37ae1da6a9a9e0c8d02bbe8568fceb24fe0b40bc6e16c9caf",
+      "etag": "0x8DF5789AA7F4F60"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/gateway.md",
+      "bytes": 12288,
+      "sha256": "7b79c969d0183ae9803da29c2bafa223a2486370a5dd39a8bfe6f526be7b1287",
+      "etag": "0x8DF5789A9ECDF25"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/ingress-controllers.md",
+      "bytes": 8603,
+      "sha256": "d3c872cbdfac71c838f95e5bc8242e978fc7236dfc0df34fd5ed011f9b29666b",
+      "etag": "0x8DF5789A90DE2DF"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/ingress.md",
+      "bytes": 29055,
+      "sha256": "b93613d1621fe883b67f79a393cf4b5f6a71f0b7f722b162388f3a21e10fa47e",
+      "etag": "0x8DF5789A8E945EE"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/network-policies.md",
+      "bytes": 23084,
+      "sha256": "c5ab165e6c6d91f6abff48b06d57a57a600d7e8c5e91c3ced2cf0cf777e409a9",
+      "etag": "0x8DF5789A9327FBA"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/service-traffic-policy.md",
+      "bytes": 2354,
+      "sha256": "35017c2a24874d47b58759ba0e68bd3871693d04fb0835c465bb251cf087b506",
+      "etag": "0x8DF5789A97DEE11"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/service.md",
+      "bytes": 45284,
+      "sha256": "124a280dfbc2dad83498c579e960e5d199ca612b727033e2a88da1103e1acb51",
+      "etag": "0x8DF5789AA5A73CA"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/topology-aware-routing.md",
+      "bytes": 8712,
+      "sha256": "b758dbbafd56482bb92eb9b391c0f0114a6e8a7eba7a52155c49c9ec37453678",
+      "etag": "0x8DF5789A9C6E43B"
+    },
+    {
+      "path": "content/en/docs/concepts/services-networking/windows-networking.md",
+      "bytes": 12876,
+      "sha256": "a672866ba3d2189cb6c31b2b44a03853e53f0ff9231f060a17f76fb8863b79ff",
+      "etag": "0x8DF5789A95963FE"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/_index.md",
+      "bytes": 132,
+      "sha256": "d5aedce3aaa43543de952527552daff2633a3ad5538ed3efab6641a8219f3f61",
+      "etag": "0x8DF5789B046D741"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/dynamic-provisioning.md",
+      "bytes": 5125,
+      "sha256": "87c555847a8ece97931f9547cd40722e77eb3629f137ad9b78f517ba470997fa",
+      "etag": "0x8DF5789AEAFC0FF"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/ephemeral-storage.md",
+      "bytes": 12793,
+      "sha256": "502614f23cf3a94566d6e7d3b4414b97e0d6f56178fc0523b27f5ac8e1854297",
+      "etag": "0x8DF5789AEF921A1"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/ephemeral-volumes.md",
+      "bytes": 11617,
+      "sha256": "402c1bcaf86930bc36aa58661b18b51c3a7f1e356019203586a1fa7254db3139",
+      "etag": "0x8DF5789B0920AA8"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/persistent-volumes.md",
+      "bytes": 51240,
+      "sha256": "b0da38869bc1cdb5ed19f6424c2ef0fedefb5e10fb3603450f56a6581db90069",
+      "etag": "0x8DF5789AFD87106"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/projected-volumes.md",
+      "bytes": 12954,
+      "sha256": "1ee140656b1253c83bc3a4dfca2bfe823e836042d7414cb57cb1f25d4b5fbb9f",
+      "etag": "0x8DF5789AF68881C"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/storage-capacity.md",
+      "bytes": 4750,
+      "sha256": "f6ce6a3839014416b72e5c5c43098357b98ae378dbd02ddaed5f09f713fe0e82",
+      "etag": "0x8DF5789AED484BA"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/storage-classes.md",
+      "bytes": 23272,
+      "sha256": "d512ca27a20e3bff92a9bd28ea3a1d552bf03f436e06c48b3ec88308e8377dc8",
+      "etag": "0x8DF5789AF8D24F0"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/storage-limits.md",
+      "bytes": 6192,
+      "sha256": "f215b3f93c8390a7289032d976a4b5b017ee3dd7316b29818d9603918940357e",
+      "etag": "0x8DF5789B06D94AA"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/volume-attributes-classes.md",
+      "bytes": 4748,
+      "sha256": "2584cd2eae602d70fa2160f1dc534366cf21c702d213d4724f71975f4757512b",
+      "etag": "0x8DF5789AF1DC966"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/volume-health-monitoring.md",
+      "bytes": 2595,
+      "sha256": "f0325f5a1af2fc6219ab6bab998ebae0ed5535d7cdbd7441daf7d04fb8ebfc5c",
+      "etag": "0x8DF5789B0DAB5D0"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/volume-populators-and-data-sources.md",
+      "bytes": 7788,
+      "sha256": "500d4bb18f4c897d00f7304f24e48156c68b998a720dcf10d694fa5d4e20028f",
+      "etag": "0x8DF5789B1016EBC"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/volume-pvc-datasource.md",
+      "bytes": 3170,
+      "sha256": "2c5192b8799fc0a6fbdb4b4044b05308af43685c06f2e5f183823216f9103d25",
+      "etag": "0x8DF5789AFB19AF5"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/volume-snapshot-classes.md",
+      "bytes": 3761,
+      "sha256": "34a4425079a3b84fb40a3804e3da307d4b057d1a04a688c60c25f479966d349c",
+      "etag": "0x8DF5789B0226145"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/volume-snapshots.md",
+      "bytes": 10820,
+      "sha256": "5b834391ef0a4b388a7b4b2ab5584eb0cd1627c78d6eaca24372cd82d65f2d4f",
+      "etag": "0x8DF5789B0B666AC"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/volumes.md",
+      "bytes": 50082,
+      "sha256": "70c1df277b30278ff49e783359d4f7d83b49ca0b2f97c40d3c3a45a0794ed47a",
+      "etag": "0x8DF5789AFFD4FA7"
+    },
+    {
+      "path": "content/en/docs/concepts/storage/windows-storage.md",
+      "bytes": 2995,
+      "sha256": "f92c6f06bae926d9d17660c6a8707149af7cfd49d1b80a53dd0c64c1ffddbdc3",
+      "etag": "0x8DF5789AF43EB28"
+    },
+    {
+      "path": "content/en/docs/concepts/windows/_index.md",
+      "bytes": 1631,
+      "sha256": "6af623421ca3ed96f4679568e2d2ad3583cc3b19fbfd57f6349309e7cc4a6854",
+      "etag": "0x8DF5789ADADB99C"
+    },
+    {
+      "path": "content/en/docs/concepts/windows/intro.md",
+      "bytes": 21842,
+      "sha256": "2bbbb8d188d969e98ec998ca6be694035c14451afc3ce26ddf02f90e6baa8b67",
+      "etag": "0x8DF5789AD64D5A0"
+    },
+    {
+      "path": "content/en/docs/concepts/windows/user-guide.md",
+      "bytes": 13126,
+      "sha256": "727ed6e99afd3f1a99aa5a00ef976fa92fca90cddb0a48437eff3ae823cdd1c9",
+      "etag": "0x8DF5789AD896A7F"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/_index.md",
+      "bytes": 6369,
+      "sha256": "72cb00d6355a83caf6dfe27f49dc4e074f7b0f1fdd79cc6f055950fd9715aad1",
+      "etag": "0x8DF5789B12673D6"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/autoscaling.md",
+      "bytes": 6610,
+      "sha256": "f90d61f0371f17c8dde5c655c5bde20cc2bb0f57e28a1c249669a28744581960",
+      "etag": "0x8DF5789B14AC2F1"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale.md",
+      "bytes": 32694,
+      "sha256": "3cba34c60ff13d8fec5683c78bde82d8a963dd6a2ae172df03411c6b2777a233",
+      "etag": "0x8DF5789B63472C4"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/autoscaling/vertical-pod-autoscale.md",
+      "bytes": 14245,
+      "sha256": "4b24404e75ee420b9cbd8cfe8b6b337d3ab4c7fb27faaf86d64093b48b60a549",
+      "etag": "0x8DF5789B60FD5F3"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/_index.md",
+      "bytes": 3505,
+      "sha256": "58b0afb101283ceb6b1c2979780d36efa06dee2df1ec140df6000731188008f8",
+      "etag": "0x8DF5789B5A0584E"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/cron-jobs.md",
+      "bytes": 14124,
+      "sha256": "bd9f8ec1b5e89a32db7f7d33d8774849fa32e816375bbb1da4a99def4604a5f0",
+      "etag": "0x8DF5789B5C737A5"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/daemonset.md",
+      "bytes": 14881,
+      "sha256": "f785013513269d60e125244193bcfb345ca244507bc4874ddafd12f62d1dae97",
+      "etag": "0x8DF5789B57BE246"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/deployment.md",
+      "bytes": 59640,
+      "sha256": "b4896e5d45a7d97b0d36ca5fe9e2cac2188ab46ce9cfbc61b4c143220e550c98",
+      "etag": "0x8DF5789B50B9D54"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/job.md",
+      "bytes": 62589,
+      "sha256": "a388680aefd82bbc18541be8f7e557495b492d106d754d1fbcb108e6d3f55447",
+      "etag": "0x8DF5789B53281A1"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/replicaset.md",
+      "bytes": 19303,
+      "sha256": "973d23febbb9c5c8dc791d9301f5c15d4a05b96a36550f5099ce443fed4602b9",
+      "etag": "0x8DF5789B4E71EC9"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/replicationcontroller.md",
+      "bytes": 18779,
+      "sha256": "d8e26014f661fecdf89a816019e1273f8ff3439bf99ba3fb305142353d573b77",
+      "etag": "0x8DF5789B556F795"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/statefulset.md",
+      "bytes": 26532,
+      "sha256": "4d078d89baf4c8e81e37a51d8f1fcc66739fe8e4732694758ad90cb7529e5707",
+      "etag": "0x8DF5789B4C29028"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/controllers/ttlafterfinished.md",
+      "bytes": 4008,
+      "sha256": "ce1f476bd9bc596535efed8e57b292ae475931baa14d2496112dee1717b19c41",
+      "etag": "0x8DF5789B5EB86C0"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/management.md",
+      "bytes": 15849,
+      "sha256": "00640b33ddd688ccd15be9287001d684e50d7b34d91316abd6afb755dcd4595b",
+      "etag": "0x8DF5789B16F5FD0"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/podgroup-api/_index.md",
+      "bytes": 6826,
+      "sha256": "ab2ff7508ba9e1d4db3725ff271f3a63dc86b1466278a0f4a9ec8078604fc00f",
+      "etag": "0x8DF5789B24FD229"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/podgroup-api/lifecycle.md",
+      "bytes": 3541,
+      "sha256": "0b3ab6300198ddc1f56ff5e4bcb319e03917c47b3d85c91892121da618f0ef23",
+      "etag": "0x8DF5789B2746F15"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/_index.md",
+      "bytes": 26068,
+      "sha256": "57025589237f3532715529a158fdb9444f93051ac944b07134100deeb65e7514",
+      "etag": "0x8DF5789B40AB63E"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/advanced-pod-config.md",
+      "bytes": 9490,
+      "sha256": "ab61c6deaaadec5e874a501c81ef805520216f84ce397c3b7c093507569367b6",
+      "etag": "0x8DF5789B4781F30"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/disruptions.md",
+      "bytes": 16701,
+      "sha256": "1e271a28d6a8adf51b19b123d7a0642646c08f0a4103e18a7869cccc888ca320",
+      "etag": "0x8DF5789B37696CF"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/downward-api.md",
+      "bytes": 5887,
+      "sha256": "4fb4227381d477a859ad0402bc7f71e16409f5ba5a2b75b53479f3f20810953b",
+      "etag": "0x8DF5789B39B33B8"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/ephemeral-containers.md",
+      "bytes": 3370,
+      "sha256": "9f9756d77fdad8ee352216d98c81b6569d2de50e12104078224e86b3c40a09b3",
+      "etag": "0x8DF5789B49E1A2C"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/init-containers.md",
+      "bytes": 15716,
+      "sha256": "770728807f4f2d66ef63a5cbd2e8f94df60dd1286136190c5317c2c00dfda417",
+      "etag": "0x8DF5789B30681BB"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/pod-condition.md",
+      "bytes": 14606,
+      "sha256": "000cd34815e6996a49c0d6c74f560ebde05821fdb34d86c3d6d223c3e30a2346",
+      "etag": "0x8DF5789B3BFD09C"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/pod-hostname.md",
+      "bytes": 5065,
+      "sha256": "681d2d0c81ccc032d1c31ed190e4cbb068ba3ac23c8f161dd420f4aed2d7cdd7",
+      "etag": "0x8DF5789B2E20BB9"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/pod-lifecycle.md",
+      "bytes": 56711,
+      "sha256": "a22f3a96a41e7613e61beb292fc28fa45b9f68e8f65e493e3e940ed1d35a8b51",
+      "etag": "0x8DF5789B2BD95AF"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/pod-qos.md",
+      "bytes": 9214,
+      "sha256": "4779ca55d8811a8a7eac0a187e2e404f023d89ca2de638462e72e3fcbee0c5ef",
+      "etag": "0x8DF5789B32B1E99"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/probes.md",
+      "bytes": 21206,
+      "sha256": "ac0f526d6708c6cd720982d2c7e02ce5a61547cddc07f964957daa946f38372f",
+      "etag": "0x8DF5789B34FBB7C"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/scheduling-group.md",
+      "bytes": 2394,
+      "sha256": "3df7a466c977305f52d146f9a3dbcd49f7c35c1080fd045842b29cc144e07818",
+      "etag": "0x8DF5789B4538248"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/sidecar-containers.md",
+      "bytes": 8986,
+      "sha256": "e0b5b81427e6ed5bb2a2261b92be80ed8881abb69f2f65b0c08d19bf4e2f70a7",
+      "etag": "0x8DF5789B42F3331"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/static-pods.md",
+      "bytes": 3443,
+      "sha256": "41326c85036f50362741467fb66234f44036deb6642b089967585d3bda375301",
+      "etag": "0x8DF5789B298DDC5"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/pods/user-namespaces.md",
+      "bytes": 14960,
+      "sha256": "8e86542bf9adb4c55b4e9bde5e9dba7f70a42b37f165a1664f191003c0fb5b06",
+      "etag": "0x8DF5789B3E46D8D"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/resource-managers.md",
+      "bytes": 27578,
+      "sha256": "d5b9960d19fef45349b051ebe24864a053386935f81d2bcd17c8798217345179",
+      "etag": "0x8DF5789B196DFBA"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/workload-api/_index.md",
+      "bytes": 4999,
+      "sha256": "99f8d36c03d865cae3690de3ce3505fa4389a7f7c2bd31a3d0e15578e5468992",
+      "etag": "0x8DF5789B22B5C29"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/workload-api/disruption-and-priority.md",
+      "bytes": 3001,
+      "sha256": "fd67271ef61b37daa5cc46781d5c4012bd4ec05befa7fa4e1837d36ffb1aefa8",
+      "etag": "0x8DF5789B1BB8B97"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/workload-api/policies.md",
+      "bytes": 2897,
+      "sha256": "935b5a7bcb659d4c20fb8278d9a389a3ad3b0572663b4f001b25c68080300a02",
+      "etag": "0x8DF5789B20477E0"
+    },
+    {
+      "path": "content/en/docs/concepts/workloads/workload-api/topology-aware-scheduling.md",
+      "bytes": 4285,
+      "sha256": "f0b83f8ae86f73c6771b1eccaf072850fbafe58bc19d512921fc14ddae96df38",
+      "etag": "0x8DF5789B1E001EC"
+    },
+    {
+      "path": "content/en/docs/tasks/_index.md",
+      "bytes": 406,
+      "sha256": "1cc06ea63be94d9bedde4ac5377bb31ea7ca0395e60727a7e0d999e980bcfabd",
+      "etag": "0x8DF5789C03DB948"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/_index.md",
+      "bytes": 196,
+      "sha256": "1b3b1cbfd7446bace315524a88d8c4179586f2bf782344376e8216275689635a",
+      "etag": "0x8DF5789CE902626"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/access-cluster-services.md",
+      "bytes": 6991,
+      "sha256": "75c67e3db4e58907a29e4b3ed908ec5a4194e9def273f149345cf474fe7b971a",
+      "etag": "0x8DF5789CD625594"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/access-cluster.md",
+      "bytes": 9278,
+      "sha256": "c0f9bf95e3f56b1a3636edaceb672668e1c9a392d365464d3929a27ad09c060a",
+      "etag": "0x8DF5789CEDC3C70"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/communicate-containers-same-pod-shared-volume.md",
+      "bytes": 4440,
+      "sha256": "cf8386e45b2974a206b9336d936bfd6f6b20e8cb9e38ac40ab95474e16395984",
+      "etag": "0x8DF5789CD87672F"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/configure-access-multiple-clusters.md",
+      "bytes": 12417,
+      "sha256": "fefbb1cf660e8129dd8103f99e833b187f78ee105c541ecd6bae8d2d563b2b88",
+      "etag": "0x8DF5789CDAE724B"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/configure-dns-cluster.md",
+      "bytes": 479,
+      "sha256": "a0a02a794a596003eed0d29f64bec074e489792a14aba5a7c04052ce71cc1cab",
+      "etag": "0x8DF5789CEB5404C"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/connecting-frontend-backend.md",
+      "bytes": 7656,
+      "sha256": "f54568b0d75d20420a122a4835ced5c87b0300aaecddb42c02466a68e2a865c0",
+      "etag": "0x8DF5789CE6AEDBD"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/create-external-load-balancer.md",
+      "bytes": 7385,
+      "sha256": "5852b6ea386970540971ed1a2a0223ee1382be31728346a26e6dc1e7fcbb1512",
+      "etag": "0x8DF5789CE45B53C"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/list-all-running-container-images.md",
+      "bytes": 3135,
+      "sha256": "cd7e580cfd30c02a971ba12daab2db9de49bfc6a04a555a9477d4f80d9655f75",
+      "etag": "0x8DF5789CF014E0A"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/port-forward-access-application-cluster.md",
+      "bytes": 5837,
+      "sha256": "33e9df9fb28e1e5462bda9dd43ddc6a218dd6abaee2da2fafde8a304f7ab72cd",
+      "etag": "0x8DF5789CDD3AAC3"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/service-access-application-cluster.md",
+      "bytes": 4858,
+      "sha256": "9c8de41335f99bbc612898d64c9a1410b7802f3731be8e89c5673143a88b6ffe",
+      "etag": "0x8DF5789CDF8D60B"
+    },
+    {
+      "path": "content/en/docs/tasks/access-application-cluster/web-ui-dashboard.md",
+      "bytes": 12782,
+      "sha256": "28e69f782aa3024e956ff643bbcd552724f19a9ad58feaf472dfcf151c85a477",
+      "etag": "0x8DF5789CE1E3569"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/_index.md",
+      "bytes": 111,
+      "sha256": "4ef58035c58f8560abc96d607da4756a92e45d860a3a7b2d73ed3e71f3cf0fff",
+      "etag": "0x8DF5789D5EDA2B7"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/access-cluster-api.md",
+      "bytes": 13524,
+      "sha256": "63304988b699a5091327882cdc8b7a6fb17ce18c56fd8c2951ba3e1c5c4b96c4",
+      "etag": "0x8DF5789D7AE9AD6"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/certificates.md",
+      "bytes": 8817,
+      "sha256": "d9913a521c9303eb55a50b5b94ef76efacdfcecaae1b3762e66abbc9d07988ca",
+      "etag": "0x8DF5789D2666DD4"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/change-default-storage-class.md",
+      "bytes": 3506,
+      "sha256": "5e1e892d061c0d76e737731245b57f6756f863127f0ebc0c6786f646186d24d4",
+      "etag": "0x8DF5789D39516E3"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/change-pv-access-mode-readwriteoncepod.md",
+      "bytes": 6367,
+      "sha256": "a2789fbf7dd78e31f3ea46bf31298b87c87a508177bc1601a90fb406674f61da",
+      "etag": "0x8DF5789D2FF2613"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/change-pv-reclaim-policy.md",
+      "bytes": 4173,
+      "sha256": "5ec97190a2199d113605e73b9b5dd646998835bd1ee242a90f227ad716b9a215",
+      "etag": "0x8DF5789D65D2535"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/cluster-upgrade.md",
+      "bytes": 4643,
+      "sha256": "a28767d6e96565e8a7b43cce7bbda46249cd09f7537001200387095bce97fc6b",
+      "etag": "0x8DF5789D49BCED3"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/configure-feature-gates.md",
+      "bytes": 7938,
+      "sha256": "d3b09acb561911e456b298b732782ac7a851d9274ff29d026b53cdaa36a8241c",
+      "etag": "0x8DF5789D5311DB1"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/configure-upgrade-etcd.md",
+      "bytes": 19964,
+      "sha256": "2dfb67431aa6ab5a30b71310238495a3e425176905a047c0f38bc4230e246f38",
+      "etag": "0x8DF5789D2B2E277"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/controller-manager-leader-migration.md",
+      "bytes": 11725,
+      "sha256": "d299a5454876d1fe6314aebd38e79acdea90367fe07dc01d4304b5e37190d338",
+      "etag": "0x8DF5789D63813AF"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/coredns.md",
+      "bytes": 2983,
+      "sha256": "467bcd9026c6724d98bb623b1a30a77366a3f97b58c75fa8901a3afc5452d53b",
+      "etag": "0x8DF5789D28B7F5F"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/cpu-management-policies.md",
+      "bytes": 9280,
+      "sha256": "9f323115bfde02dd8892499766b3e8a2b77547d09dbecefb5bbfd3dbc4e38e76",
+      "etag": "0x8DF5789D476BD46"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/declare-network-policy.md",
+      "bytes": 4267,
+      "sha256": "b290e09d2400643f7d461bfdda58f5b839d5f603038f4e3ab9de0db7a0e9e441",
+      "etag": "0x8DF5789D6F37780"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/decrypt-data.md",
+      "bytes": 6305,
+      "sha256": "d7aa3b60bbf05e09f34a74cd9402bfd0c25391ff48e0cbcffddefbcbe1bdcda0",
+      "etag": "0x8DF5789D3245E8C"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/developing-cloud-controller-manager.md",
+      "bytes": 2295,
+      "sha256": "56c3b91c7951b0f75174a5320eb1afeec7bec090d7c910cd6cd7ccfbc1571a48",
+      "etag": "0x8DF5789D6CE65EC"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/dns-custom-nameservers.md",
+      "bytes": 7584,
+      "sha256": "a06806d17f235c81e6e0d2dc5a32e5bc3310f6a2cea151fa4adab26c6be1613b",
+      "etag": "0x8DF5789D18330D3"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/dns-debugging-resolution.md",
+      "bytes": 10556,
+      "sha256": "088a5ab317769cdbf75b158c84b8caac97ea90ac8715caf6229f63bd0b36cc58",
+      "etag": "0x8DF5789D57D8832"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/dns-horizontal-autoscaling.md",
+      "bytes": 7083,
+      "sha256": "a91f520896d54c9ac0120419a518b53f60dac1e684c00d36cc5ddd48a9ccb437",
+      "etag": "0x8DF5789D4C1074B"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/enable-disable-api.md",
+      "bytes": 1080,
+      "sha256": "131c078b4cf220639d77f593eb64da88fd90c1e78904724b76fc1d5024872c11",
+      "etag": "0x8DF5789D349E4C3"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/encrypt-data.md",
+      "bytes": 30336,
+      "sha256": "aa9b1441b32a270db67ab41969c34fbf345f4c6ef898e7bb104afa9cea66fbbc",
+      "etag": "0x8DF5789D1F4F1BB"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/extended-resource-node.md",
+      "bytes": 5739,
+      "sha256": "2197c6cd887e1d95fea85f7508ca18a935b53f507d7b05343b458bd6fd1f2e2e",
+      "etag": "0x8DF5789D73E3635"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/guaranteed-scheduling-critical-addon-pods.md",
+      "bytes": 1316,
+      "sha256": "eb31205fc46206af2a229b494a91a98c5d684f5f4e5eb0cd5d657077fa4796c7",
+      "etag": "0x8DF5789D3DF60E3"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/hardening-dra.md",
+      "bytes": 3433,
+      "sha256": "c0f06638c80a87ee9d2f91c68a1fffd16d4cdb3c41d886a8ac1f67ac922a08ed",
+      "etag": "0x8DF5789D21A7804"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/ip-masq-agent.md",
+      "bytes": 8008,
+      "sha256": "63aa8114a30274184dd40c361cc27b1f1e0cebface2950841d02870d860f61ff",
+      "etag": "0x8DF5789D6A95459"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kms-provider.md",
+      "bytes": 20662,
+      "sha256": "8d07f79ce665ccbf2c3261a27b9776884988f1540ba76e6ad57769a81ea600c9",
+      "etag": "0x8DF5789D3BA4F5F"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/_index.md",
+      "bytes": 291,
+      "sha256": "0ad9061a9073a2066569636ee5b5cd626baac4a5a8d753c37e865d4d7325a8ed",
+      "etag": "0x8DF5789D8DE18AB"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/adding-linux-nodes.md",
+      "bytes": 4033,
+      "sha256": "716ccf1deb5a126186ac656098c92109f7eab713efd31ac8ebf8b0c24f7c3043",
+      "etag": "0x8DF5789D890293E"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/adding-windows-nodes.md",
+      "bytes": 5751,
+      "sha256": "cf88d286edfad4cb88916d379740990411f445a948ec5831fd39708df5f7865c",
+      "etag": "0x8DF5789D8B9071C"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/change-package-repository.md",
+      "bytes": 7284,
+      "sha256": "b619c10f7da4effd43cfb85de6e1e358695e907a944f8e20f65006eef38800cb",
+      "etag": "0x8DF5789D7F93294"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/configure-cgroup-driver.md",
+      "bytes": 5006,
+      "sha256": "11fc871be09635996fe523f1d6f8d93be9ca108df15cd2179b273bdacd73614d",
+      "etag": "0x8DF5789D869E0A2"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-certs.md",
+      "bytes": 31387,
+      "sha256": "a0a5a501f78d8349a2bd07ed86107c69c0767eac45d07b9e13dee5c621e6101e",
+      "etag": "0x8DF5789D84397D9"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure.md",
+      "bytes": 10376,
+      "sha256": "0121ee17444b0a8fd4b2139adcc5f974892c4181cc1732a6f81d765f0200c257",
+      "etag": "0x8DF5789D7D3FA38"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/kubeadm-upgrade.md",
+      "bytes": 16171,
+      "sha256": "3530451ef69e75414add150826fd2e98f927b16a037617c4e4a13e932a612ffe",
+      "etag": "0x8DF5789D9050500"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-linux-nodes.md",
+      "bytes": 3827,
+      "sha256": "09cb065beeeba133edbb9e699357044d8ddb94f6c1dc0cd40b91ca010404a57a",
+      "etag": "0x8DF5789D92A3D6F"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubeadm/upgrading-windows-nodes.md",
+      "bytes": 2736,
+      "sha256": "6fd97762557ee6fa9e34377cbec25c56aea925b5d636e2fbe5be8e1fe034e842",
+      "etag": "0x8DF5789D81E6B09"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubelet-config-file.md",
+      "bytes": 11404,
+      "sha256": "bac15063bf39c4eabe145af52f156fd4b78a615cee6af6132fa0f3c673885c38",
+      "etag": "0x8DF5789D50BD11B"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubelet-credential-provider.md",
+      "bytes": 15835,
+      "sha256": "012b1b19a8caac41d683a11715c2b74e8eebe521b979d25926ad38a2964319c3",
+      "etag": "0x8DF5789D5C7FE9D"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/kubelet-in-userns.md",
+      "bytes": 11713,
+      "sha256": "650b500da22d0caf52655a18b527f4f49abd0598543b0e425bafd339f1a787e4",
+      "etag": "0x8DF5789D1CF9B4D"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/limit-storage-consumption.md",
+      "bytes": 2777,
+      "sha256": "58141601719f6b0670e16daf14e467ee28977220e6fbc091251e10cfcefddd6b",
+      "etag": "0x8DF5789D612DB37"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/manage-resources/_index.md",
+      "bytes": 64,
+      "sha256": "9997fd15bdbd9382295c6b02de2265d2b2acbe679d542a2b38acbb91944e2ee8",
+      "etag": "0x8DF5789DBA7754D"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/manage-resources/cpu-constraint-namespace.md",
+      "bytes": 9992,
+      "sha256": "9dec20d2d45703eadd32c871b95cb02a69f025716e76d42877c45b49b92a3012",
+      "etag": "0x8DF5789DB823CDF"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/manage-resources/cpu-default-namespace.md",
+      "bytes": 7029,
+      "sha256": "fb2e1bee209cc7d545cbdcb1e8f8fc28c2607bd6155034194a1938f85a20caa9",
+      "etag": "0x8DF5789DB12B30D"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/manage-resources/memory-constraint-namespace.md",
+      "bytes": 9745,
+      "sha256": "86fc6b8d7b530dc62d13e3cc51027bb962ed409bf05ad3bbf579235c56caf266",
+      "etag": "0x8DF5789DBD0055E"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/manage-resources/memory-default-namespace.md",
+      "bytes": 7746,
+      "sha256": "79fe083108936b057785957ab66b6873ad21dd88004ccb8892fa343c07490209",
+      "etag": "0x8DF5789DB5CDD88"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/manage-resources/quota-memory-cpu-namespace.md",
+      "bytes": 6415,
+      "sha256": "48e7ecfb31d127e1b588fc4cbf114b989814bcbb7114e2e988cb027001a0586f",
+      "etag": "0x8DF5789DAED7A99"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/manage-resources/quota-pod-namespace.md",
+      "bytes": 4171,
+      "sha256": "3e0ac6d08ef61c34d799d4a9e2161aae604072837d9a0fd37fa94c0d8390b1a6",
+      "etag": "0x8DF5789DB37C4AA"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/memory-manager.md",
+      "bytes": 13416,
+      "sha256": "38b7fed77bec76f872db96953739724ba5395552c715c4806bbd1fe274ce14d5",
+      "etag": "0x8DF5789D4E6B46F"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/_index.md",
+      "bytes": 2361,
+      "sha256": "ae7b79cbe041a297e2e93544b8e57b398ab2fd012755f8d21e802929e4c0aeff",
+      "etag": "0x8DF5789DA0B8AFA"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/change-runtime-containerd.md",
+      "bytes": 5106,
+      "sha256": "f7f2a2d3381c7329ed8a4aa82e79621c85642a6ee58cfeb0f3ec18f593d4dada",
+      "etag": "0x8DF5789D99C2E2B"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/check-if-dockershim-removal-affects-you.md",
+      "bytes": 7054,
+      "sha256": "f14e535bb66f6f759b82df4ef08da76143a12f3950b322149c804d7540f1b7e0",
+      "etag": "0x8DF5789D9C17138"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/find-out-runtime-you-use.md",
+      "bytes": 4017,
+      "sha256": "4fb9c5b269e90ecd89f9e10c01f9806163b73b99bc34d4556d87a2e0d503ab42",
+      "etag": "0x8DF5789D9E6795E"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/migrating-telemetry-and-security-agents.md",
+      "bytes": 7790,
+      "sha256": "208ae728b361f0790a5698dda93ec1a753870ca7d75309309f4cbde7a8a265e0",
+      "etag": "0x8DF5789D9748772"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/migrating-from-dockershim/troubleshooting-cni-plugin-related-errors.md",
+      "bytes": 5534,
+      "sha256": "9909389feb31868763e6eee042a0965c0f43c7ecba90ad25045d4487725280cb",
+      "etag": "0x8DF5789D94F75FC"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/namespaces.md",
+      "bytes": 11688,
+      "sha256": "073cf22a6a046078ef3dc7a02bf7d2ffee633315f40266d894e05098b3065b7f",
+      "etag": "0x8DF5789D1A8425B"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/network-policy-provider/_index.md",
+      "bytes": 60,
+      "sha256": "e4c7156a8bcc89e1a45f6bee2e23514dceae6ad13c8e5af6fc9ddc4c8c504d18",
+      "etag": "0x8DF5789DAA26E1C"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/network-policy-provider/antrea-network-policy.md",
+      "bytes": 820,
+      "sha256": "76b92b0d32e904711022c8823c9ca4cdd3b7bdc0b4f62260601480d942309292",
+      "etag": "0x8DF5789DA7D54D9"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/network-policy-provider/calico-network-policy.md",
+      "bytes": 1541,
+      "sha256": "0a6d7e6cf7437188ddd54aa8d0bc1720d3968c222a9a99021e6c73355ed13548",
+      "etag": "0x8DF5789DAC8690D"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/network-policy-provider/cilium-network-policy.md",
+      "bytes": 3481,
+      "sha256": "ffa351bf47338f6dc7c6109fd82b6989ffe4fab1ccbb93498da1602c2c855fda",
+      "etag": "0x8DF5789DA326F37"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/network-policy-provider/kube-router-network-policy.md",
+      "bytes": 1132,
+      "sha256": "c3403079ce6f867daa6a35cdfde1278121e5aaee74a6fa33d82d8e0c91174762",
+      "etag": "0x8DF5789DA5780C6"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/node-overprovisioning.md",
+      "bytes": 5588,
+      "sha256": "7518609bae6460008d5ed83d559ffd203a24aaa32b405a43d66089be596755d6",
+      "etag": "0x8DF5789D4515DED"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/nodelocaldns.md",
+      "bytes": 8441,
+      "sha256": "ad4e9132a1a139cf7fd279c74fba6feda7c27a43c28921e5872ee40c5d5ad6ac",
+      "etag": "0x8DF5789D5A299C7"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/quota-api-object.md",
+      "bytes": 5061,
+      "sha256": "c65bf913ecfc0c821f267f030eed7dbad7c178ea5d43fef80a3ad7f7faa69e9d",
+      "etag": "0x8DF5789D23FB06C"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/reserve-compute-resources.md",
+      "bytes": 12198,
+      "sha256": "13a98e226aec6a3daf0252a26bc54e44624daa3ed3dbb5e80d7649bc90fb18e1",
+      "etag": "0x8DF5789D55828D3"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/running-cloud-controller.md",
+      "bytes": 6803,
+      "sha256": "2088c5565bb9ae5f77239a11541857f96ca314be20f97a0c0bcb55725f261aae",
+      "etag": "0x8DF5789D684573D"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/safely-drain-node.md",
+      "bytes": 5925,
+      "sha256": "1f53a4ee6c6180d3764a82d52d1861531d664e2774118b813787419287f97c69",
+      "etag": "0x8DF5789D718D6DB"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/securing-a-cluster.md",
+      "bytes": 15899,
+      "sha256": "a58a5250117b916616bc7372f57c3d58725ff969b70fa5658204dd01eeb5ab88",
+      "etag": "0x8DF5789D36EFEEA"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/switch-to-evented-pleg.md",
+      "bytes": 4323,
+      "sha256": "0888a935d0c96d0fd0260312ccc8c8edd84e9c9ffe2083379ff02ab9ef9cf4a0",
+      "etag": "0x8DF5789D76436E2"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/sysctl-cluster.md",
+      "bytes": 7135,
+      "sha256": "643711d28163566446d021d3221261de6b4076e4eb836d6ee2c579258a61a76a",
+      "etag": "0x8DF5789D2D7F403"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/topology-manager.md",
+      "bytes": 18016,
+      "sha256": "0f16e24ba777f3f3c582df58d9e8673b00f2b6bb1353e811866f0637fee3907e",
+      "etag": "0x8DF5789D404C03D"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/use-cascading-deletion.md",
+      "bytes": 6146,
+      "sha256": "207e85f78c54c12e260338563340aa20d15a2f1dbecbd6325ddcb686c86b0952",
+      "etag": "0x8DF5789D42C1935"
+    },
+    {
+      "path": "content/en/docs/tasks/administer-cluster/verify-signed-artifacts.md",
+      "bytes": 5012,
+      "sha256": "8d9b3074dd7ceae6245e177acaba235d1be972a5a8d029a29e6866baf1ff2642",
+      "etag": "0x8DF5789D789625A"
+    },
+    {
+      "path": "content/en/docs/tasks/configmap-secret/_index.md",
+      "bytes": 110,
+      "sha256": "d7ea47e477e976c68e7cd1ec64a66a94c215dea06eb08886376a9a5ea696d360",
+      "etag": "0x8DF5789CD3D29BB"
+    },
+    {
+      "path": "content/en/docs/tasks/configmap-secret/managing-secret-using-config-file.md",
+      "bytes": 6621,
+      "sha256": "bb70cc915ea1a2294ee223d4fce26ae9a5841166bc0eefd75f9bd385509d3894",
+      "etag": "0x8DF5789CCCB8F06"
+    },
+    {
+      "path": "content/en/docs/tasks/configmap-secret/managing-secret-using-kubectl.md",
+      "bytes": 5386,
+      "sha256": "8d86348bd4fb8a0404533ee3eacdc4f45f45a0664d5feb0c200119b62f056043",
+      "etag": "0x8DF5789CD17F998"
+    },
+    {
+      "path": "content/en/docs/tasks/configmap-secret/managing-secret-using-kustomize.md",
+      "bytes": 4096,
+      "sha256": "8b23f6db0118c7baf4bc5f71408cfcab4030ff9b565a30e0af74116c8f0e35a2",
+      "etag": "0x8DF5789CCF0C77E"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/_index.md",
+      "bytes": 132,
+      "sha256": "9598a6b53376b4b4b37804c45ed45223d63e23ec6be05195f2376e7e778fee2d",
+      "etag": "0x8DF5789C548EA7C"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/assign-cpu-resource.md",
+      "bytes": 9745,
+      "sha256": "c0483eb0d4c85d0f60365a332a0b2aa39fbb94ca7d034253f781a0184c4d86c2",
+      "etag": "0x8DF5789C382F848"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/assign-memory-resource.md",
+      "bytes": 11850,
+      "sha256": "0d8b53e0a6268bd6305f19b1ec57e061a58480ee3eed8fac02f0635077f3b726",
+      "etag": "0x8DF5789C3117C30"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/assign-pod-level-resources.md",
+      "bytes": 10347,
+      "sha256": "a194d3fbf0b7580de9881047cb10bea670ed38ba292a41fcb4c14d5b658070bd",
+      "etag": "0x8DF5789C605C0E7"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/assign-pods-nodes-using-node-affinity.md",
+      "bytes": 3519,
+      "sha256": "34802f776b05b9123f6569937945f2eec41ddeedad1897100c2d488be9718b0d",
+      "etag": "0x8DF5789C5B8BAC3"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/assign-pods-nodes.md",
+      "bytes": 2958,
+      "sha256": "62f6dfe64d447c4e6e57018fb78a0142d2ea89a12ba6c50f7b361075e39d7c1d",
+      "etag": "0x8DF5789C336DB8E"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/assign-resources/_index.md",
+      "bytes": 142,
+      "sha256": "d28ae286701a07bf0c46c1ddb9fd527d4e3f48a9898421539cd26c5e368bc0aa",
+      "etag": "0x8DF5789C70CC81A"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/assign-resources/access-dra-device-metadata.md",
+      "bytes": 6385,
+      "sha256": "e4e18770f31257efec288c3086425377ff3762e27f5762aa421df70277d0944e",
+      "etag": "0x8DF5789C6C22F80"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/assign-resources/allocate-devices-dra.md",
+      "bytes": 7214,
+      "sha256": "775b7f1595054d0a91eec5af2bf17ccd2c3fd41074bf7a08da15d5048f885792",
+      "etag": "0x8DF5789C6E7B5C8"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/assign-resources/set-up-dra-cluster.md",
+      "bytes": 6628,
+      "sha256": "bf862b8eab7b23967ea5ddbcf785cdec09eb3abd029022aa606a6dddb07bed57",
+      "etag": "0x8DF5789C731D9A6"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/attach-handler-lifecycle-event.md",
+      "bytes": 3279,
+      "sha256": "37c34df5637664b44137f413b2da6f6371bb2894a4b54389ac2bcea28753d147",
+      "etag": "0x8DF5789C4D76CAE"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-gmsa.md",
+      "bytes": 13687,
+      "sha256": "f1b65095530229f57bbcb99839b3a7992daf91d69359e9f3d3093e0d23cd7ca7",
+      "etag": "0x8DF5789C4FCF2F6"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes.md",
+      "bytes": 12848,
+      "sha256": "158e1b10e7dbd1eb1d7db987d6843583ef3181a6a67e82682e3edd3bdef56038",
+      "etag": "0x8DF5789C3A865C6"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-pod-configmap.md",
+      "bytes": 28884,
+      "sha256": "7d9679531fda13c00956f049d70c1c90efc474cd76415147a3e2103b0d0e76f5",
+      "etag": "0x8DF5789C43FDCBF"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-pod-initialization.md",
+      "bytes": 2569,
+      "sha256": "d1f5657d72285411d8bec1c0502695d7007c774799b308163bb3df8802bd9280",
+      "etag": "0x8DF5789C4656379"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-projected-volume-storage.md",
+      "bytes": 2501,
+      "sha256": "e044f30cdcc285229a2799c7ea3a5037559bd8ea47bbcd8c55d095969a465969",
+      "etag": "0x8DF5789C29D50B0"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-runasusername.md",
+      "bytes": 5297,
+      "sha256": "52984862a222b8d9a6a6db93d8eb9e13df97855f8f7851c11bbc34125bb12557",
+      "etag": "0x8DF5789C2C2D6EB"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-service-account.md",
+      "bytes": 20609,
+      "sha256": "bed151229b4f94e8d393e95528a391284dc5d172c0f65e41d1338243f3b1e2f5",
+      "etag": "0x8DF5789C4B23433"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/configure-volume-storage.md",
+      "bytes": 3965,
+      "sha256": "dba83c6819be85333eba543296683de35f51d75e436fee0ffccd4a0544ed4e61",
+      "etag": "0x8DF5789C62B1308"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/create-hostprocess-pod.md",
+      "bytes": 12705,
+      "sha256": "a90f6085f2b9d8de3b55c59909dce4a939abf62aac4851e1c78220c1c566afaa",
+      "etag": "0x8DF5789C2EBCF12"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/enforce-standards-admission-controller.md",
+      "bytes": 2469,
+      "sha256": "b4c7794b4b0ecd34b5f69b36b4a473347e05bb2bc977f7e9730f48b352283cfa",
+      "etag": "0x8DF5789C6503EBD"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/enforce-standards-namespace-labels.md",
+      "bytes": 3665,
+      "sha256": "c56331f1115e86ff6ab59f7c2774fbf9c3e42189bb6aa7e2b8f86f5d07ed4c13",
+      "etag": "0x8DF5789C35C140F"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/extended-resource.md",
+      "bytes": 3294,
+      "sha256": "5597704fc4596bb5182d44451cd5cc7660e0bccfd9cf3978748357f62f9514f0",
+      "etag": "0x8DF5789C48A8D80"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/image-volumes.md",
+      "bytes": 2192,
+      "sha256": "a97f140c5516f8e295f5687cd48354c754868a8707b4699409b4ce418d8ccb91",
+      "etag": "0x8DF5789C5E0617E"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/migrate-from-psp.md",
+      "bytes": 18833,
+      "sha256": "d06685dd957ec5bf4df5a7432e0f23f773c666259c32f8b604c6612e144b9691",
+      "etag": "0x8DF5789C56E22F1"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/pull-image-private-registry.md",
+      "bytes": 9022,
+      "sha256": "e033c88e79c4d815fbb82f40c8d7492e5db1ffdbbb794cdf83b4cb6b7543b242",
+      "etag": "0x8DF5789C41A7D68"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/quality-service-pod.md",
+      "bytes": 8143,
+      "sha256": "11dcc93bffe2f83be37c4e38e6f495887c97d30fccb7da1b5757281e854d4183",
+      "etag": "0x8DF5789C3CD774F"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/resize-container-resources.md",
+      "bytes": 14376,
+      "sha256": "7e5e536d71c1e125e8dc240a0657c46ce78bbf5920462d196bafdf80de4fc9ba",
+      "etag": "0x8DF5789C24EF7EF"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/resize-pod-resources.md",
+      "bytes": 8779,
+      "sha256": "30187bb645c0a74b2bb3d43be1ef7d42fa19406a2673bae9170459b7fb8a135e",
+      "etag": "0x8DF5789C677BE94"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/security-context.md",
+      "bytes": 32602,
+      "sha256": "f362463fd9cc32e39599456b8f32a9699d641967defcaeb0e3fdb77915474d4a",
+      "etag": "0x8DF5789C69D1DF4"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/share-process-namespace.md",
+      "bytes": 3625,
+      "sha256": "9e0d3609cc75a414a1d9f7d78b8e85607a7e81a40f329c094f7172f41393cef7",
+      "etag": "0x8DF5789C276C58B"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/static-pod.md",
+      "bytes": 9523,
+      "sha256": "be0eaac8967eec09107b4c36c787dee76b4a69a583ce08898a723aa1a13025be",
+      "etag": "0x8DF5789C3F2AFBE"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/translate-compose-kubernetes.md",
+      "bytes": 16403,
+      "sha256": "ff331b5313c7376dd5f3d80a33af53ccf3d6d5e489aa273f05b4ca8719bee728",
+      "etag": "0x8DF5789C593824D"
+    },
+    {
+      "path": "content/en/docs/tasks/configure-pod-container/user-namespaces.md",
+      "bytes": 3447,
+      "sha256": "2c7a6b8c3a880daec6429aca96eea49092c6a99655f0eb0d6f4c8e597399dd6d",
+      "etag": "0x8DF5789C52224EC"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/_index.md",
+      "bytes": 6943,
+      "sha256": "78b89cadc16aff3303b37d236cf38272c02f8bace42603937398c275b0abfd9b",
+      "etag": "0x8DF5789C77C23B4"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-application/_index.md",
+      "bytes": 409,
+      "sha256": "3117b127ab7e5bd7b3c95c0dc2747d536ccea4211048fbe406778c07a8e0a7ff",
+      "etag": "0x8DF5789CA473E2C"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-application/debug-init-containers.md",
+      "bytes": 3376,
+      "sha256": "9ba39ad75be1775d25a5f9432cbb93702cb19fb63636ecaa9ed3253240a53249",
+      "etag": "0x8DF5789CA2205AB"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-application/debug-pods.md",
+      "bytes": 8225,
+      "sha256": "fa0695bdcee4608cf1ebd4d7a3891e353e7764e566eb40ef738c5b98f5bc3645",
+      "etag": "0x8DF5789C98D1D25"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-application/debug-running-pod.md",
+      "bytes": 28330,
+      "sha256": "ec96ce1a6c370020a9162cae98aba5b1a04113365815613ecdb1f658cfa2e08f",
+      "etag": "0x8DF5789C9D7672E"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-application/debug-service.md",
+      "bytes": 23343,
+      "sha256": "76915e474e88fbedecbfe205fb45a85867ea4612453358eda73a330ec991262d",
+      "etag": "0x8DF5789C9FCC688"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-application/debug-statefulset.md",
+      "bytes": 1233,
+      "sha256": "58b7fd144331cdbcc9a939f62076a94a554385eca92c7fde3287e56c693c89d3",
+      "etag": "0x8DF5789C9B22EB3"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-application/determine-reason-pod-failure.md",
+      "bytes": 4998,
+      "sha256": "b43a3dad47d2428042e5a5d2b32c586fa1b0504cdcdfd9513874b8bfce35f57d",
+      "etag": "0x8DF5789CA918826"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-application/get-shell-running-container.md",
+      "bytes": 3210,
+      "sha256": "1e9b6480bb5a79b38833add65628727c45a1a40b561ab277ec7a5c6ec31ddab1",
+      "etag": "0x8DF5789CA6C4FAF"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/_index.md",
+      "bytes": 13588,
+      "sha256": "ebf219562d6b8375f375809300447220b4c027bc404914cd14f2dfd77f9cb4e0",
+      "etag": "0x8DF5789C91AD46C"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/audit.md",
+      "bytes": 12710,
+      "sha256": "8886dbd0e43eb408967de225f511a0291321fc342b615fde45edff76daa0f3e6",
+      "etag": "0x8DF5789C85F9F26"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/crictl.md",
+      "bytes": 7936,
+      "sha256": "4adf161b2b98693283ff85a666f08ce86c91b6a7f570f4b2e74ed18142e10890",
+      "etag": "0x8DF5789C9400CD9"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/kubectl-node-debug.md",
+      "bytes": 3908,
+      "sha256": "04774e4f08b1c1009a77b65053de400dcd213ef6e9bea3f3b5a93a0e71af38ff",
+      "etag": "0x8DF5789C8D03C91"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/local-debugging.md",
+      "bytes": 3750,
+      "sha256": "c19d8845e64c402b968925c7ad06f2ae6a72ae89e6c973c1f157420c9774b5bf",
+      "etag": "0x8DF5789C8AA41AC"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/monitor-node-health.md",
+      "bytes": 7548,
+      "sha256": "9678cc29151f9a085a2c1855496211ec79184e3b8e077c9f93d0195ba9aa3871",
+      "etag": "0x8DF5789C812E6D3"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/resource-metrics-pipeline.md",
+      "bytes": 9975,
+      "sha256": "8e8ac335293b664cc54475344e444e42e3fe548054658ea7979fa90732e7ef65",
+      "etag": "0x8DF5789C9680BA5"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/resource-usage-monitoring.md",
+      "bytes": 5412,
+      "sha256": "50f4ee11a26bf8c00a0018d6b4eb7e5c63c55318ddf92256ed416dcc70b8161f",
+      "etag": "0x8DF5789C7EDD541"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/topology.md",
+      "bytes": 6721,
+      "sha256": "6d83cb5e4733e2b982cf70b2a84fe9de04f1703c24ec6afe0da204eb1275c835",
+      "etag": "0x8DF5789C8F5750F"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/troubleshoot-kubectl.md",
+      "bytes": 6076,
+      "sha256": "643437a9234c139c9ddeed5dec2af4d822c7510bb3b7ef346d27be0aa142b421",
+      "etag": "0x8DF5789C884EF79"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/debug-cluster/windows.md",
+      "bytes": 7719,
+      "sha256": "42ccc936eb14fc9260a0945a819464f7da14309d787e01c3b32cb84613efb4c4",
+      "etag": "0x8DF5789C83A66B1"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/logging/_index.md",
+      "bytes": 536,
+      "sha256": "1b194d61ff0a186f88be1fcd2b5d22708249177614770afdd0d8e7bbea98e218",
+      "etag": "0x8DF5789C7A37CA2"
+    },
+    {
+      "path": "content/en/docs/tasks/debug/monitoring/_index.md",
+      "bytes": 464,
+      "sha256": "a3298e98ec5a15f06e0f08ebbeba704ad15dd91721509505cba0e8381f5a7cbd",
+      "etag": "0x8DF5789C7C89CC9"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubectl/kubectl-plugins.md",
+      "bytes": 14205,
+      "sha256": "738b8559dca28bb46dcefeed17fcb9b28ec901e9ea306714a140de7dd8a62838",
+      "etag": "0x8DF5789C757121E"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/_index.md",
+      "bytes": 158,
+      "sha256": "1a811089fb1f5fda4d359edc183ff2a994987e7ca7ef8d0f152251c93b4d3870",
+      "etag": "0x8DF5789DCD817BE"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/configure-aggregation-layer.md",
+      "bytes": 17048,
+      "sha256": "4276610420f31984fdddac2c21ac090978a1c013b161d66543c7b7fd4c54b721",
+      "etag": "0x8DF5789DC66E970"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/configure-multiple-schedulers.md",
+      "bytes": 8740,
+      "sha256": "a3380bf3f9198e606fe4b6b1a1e5945379bd18f719479d9c671c458b43a5c25e",
+      "etag": "0x8DF5789DC411573"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/custom-resources/_index.md",
+      "bytes": 50,
+      "sha256": "7c308d594c56842d0138c77cbbba3ca9ce285569ee9ba07e7570d13debb659de",
+      "etag": "0x8DF5789DD243FB4"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definition-versioning.md",
+      "bytes": 41828,
+      "sha256": "8ea231bfd3956ba0fdbef34b8e9c3adf9e908313687ffc1459bf1304da7e0b6a",
+      "etag": "0x8DF5789DD497824"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions.md",
+      "bytes": 72694,
+      "sha256": "c822ca6aebeb4c1a3a1f3bbadd78a54310290ab4a71c97a4618fd5d382cf6825",
+      "etag": "0x8DF5789DCFD5B76"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/http-proxy-access-api.md",
+      "bytes": 2017,
+      "sha256": "198407f51c8357833e30124837000f4710ec50188232b25cf3988d4141522471",
+      "etag": "0x8DF5789DC8DA6CF"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/setup-extension-api-server.md",
+      "bytes": 4433,
+      "sha256": "fe73d2843860dce89b0bbcb4d22ee3e80c56f166b5b104f0b6b462e078eda43f",
+      "etag": "0x8DF5789DC1BEC8D"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/setup-konnectivity.md",
+      "bytes": 3996,
+      "sha256": "593471bb64dede0603dcb52241ce10cf548f1f52b2a5167fa2ccc19412133cb6",
+      "etag": "0x8DF5789DBF6E9A5"
+    },
+    {
+      "path": "content/en/docs/tasks/extend-kubernetes/socks5-proxy-access-api.md",
+      "bytes": 6118,
+      "sha256": "f7b537c89e0c354bdf992d71599bc719f950ad3035e15f6a5a27c92f043dbac2",
+      "etag": "0x8DF5789DCB2DF4C"
+    },
+    {
+      "path": "content/en/docs/tasks/inject-data-application/_index.md",
+      "bytes": 146,
+      "sha256": "137ec43adb07753d13dcabc19da97b2c82bffeeb36860a9c24f0774f55cea0ea",
+      "etag": "0x8DF5789CFBD52A8"
+    },
+    {
+      "path": "content/en/docs/tasks/inject-data-application/define-command-argument-container.md",
+      "bytes": 3367,
+      "sha256": "f731b4526ec5284a0afa94f93b4f77b4977510cc3784209a8190e9d8d879624d",
+      "etag": "0x8DF5789D02EF5AA"
+    },
+    {
+      "path": "content/en/docs/tasks/inject-data-application/define-environment-variable-container.md",
+      "bytes": 4507,
+      "sha256": "5fe30c5e7d5d24db4a783e92e5b7acfafd91c638ffc46501b16d8b26003c209a",
+      "etag": "0x8DF5789CF981A2F"
+    },
+    {
+      "path": "content/en/docs/tasks/inject-data-application/define-environment-variable-via-file.md",
+      "bytes": 4639,
+      "sha256": "d9ea9e69efe15cc334e3d4e7a091e25ba0abdf1faf66f60a763a65abb696b828",
+      "etag": "0x8DF5789D009E413"
+    },
+    {
+      "path": "content/en/docs/tasks/inject-data-application/define-interdependent-environment-variables.md",
+      "bytes": 2921,
+      "sha256": "b0ac1cdcc09a284d5bc305f2e34e2373e695ecea7caf58a82bdba9d17e5f28f6",
+      "etag": "0x8DF5789CF72BAE8"
+    },
+    {
+      "path": "content/en/docs/tasks/inject-data-application/distribute-credentials-secure.md",
+      "bytes": 12868,
+      "sha256": "1b3df89759a8ad7b8f930f2cf8c9cf180a4fc9e8568d229844c9eea47c6fc96c",
+      "etag": "0x8DF5789CF268679"
+    },
+    {
+      "path": "content/en/docs/tasks/inject-data-application/downward-api-volume-expose-pod-information.md",
+      "bytes": 6928,
+      "sha256": "0dc3067bf6caf5e2dd7705ab1014b8e3a4bd6447b8551d159cf816317f80ffe0",
+      "etag": "0x8DF5789CFE26442"
+    },
+    {
+      "path": "content/en/docs/tasks/inject-data-application/environment-variable-expose-pod-information.md",
+      "bytes": 5586,
+      "sha256": "304f2c51db872d7ee43dc65bd493e2d0103cd0b19c2744c7a2a0383b86d92182",
+      "etag": "0x8DF5789CF4C0CB6"
+    },
+    {
+      "path": "content/en/docs/tasks/job/_index.md",
+      "bytes": 87,
+      "sha256": "142ed4e021c64d4a319b8039a506f9005877317d3252f3152bdf24e2ea31a577",
+      "etag": "0x8DF5789D0EB613C"
+    },
+    {
+      "path": "content/en/docs/tasks/job/automated-tasks-with-cron-jobs.md",
+      "bytes": 3027,
+      "sha256": "2c5591423e6c00ce8fd120677437d90b240884706b442c319d079df88182721f",
+      "etag": "0x8DF5789D0C64FB1"
+    },
+    {
+      "path": "content/en/docs/tasks/job/coarse-parallel-processing-work-queue.md",
+      "bytes": 12029,
+      "sha256": "8ed50476150d4d61e0afa88c4abd9fa315f064d7df3eb00ca739e5288c45d75f",
+      "etag": "0x8DF5789D1389901"
+    },
+    {
+      "path": "content/en/docs/tasks/job/fine-parallel-processing-work-queue.md",
+      "bytes": 8576,
+      "sha256": "cf6570d4821c80af8223e6c814d81bcca128557f3763bf7e9638a6aa513622c1",
+      "etag": "0x8DF5789D15DF85A"
+    },
+    {
+      "path": "content/en/docs/tasks/job/indexed-parallel-processing-static.md",
+      "bytes": 7136,
+      "sha256": "848368ee8d21739b40a7668e573cbb611829f398ad37701316cad9e15247dc19",
+      "etag": "0x8DF5789D0545EF1"
+    },
+    {
+      "path": "content/en/docs/tasks/job/job-with-pod-to-pod-communication.md",
+      "bytes": 4763,
+      "sha256": "7afba81cf3fef2433245370735f40106080754de3d9f8f4be836d0fd8c90f106",
+      "etag": "0x8DF5789D0799762"
+    },
+    {
+      "path": "content/en/docs/tasks/job/parallel-processing-expansion.md",
+      "bytes": 9526,
+      "sha256": "86a92968c694975079047f3e9380568e1dff4b819c223c890487a66cdb3ca46d",
+      "etag": "0x8DF5789D11139BC"
+    },
+    {
+      "path": "content/en/docs/tasks/job/pod-failure-policy.md",
+      "bytes": 11173,
+      "sha256": "af4d9b00398e34f06d089da2a5e696dd068b6c639023f0d658f27f8f2a0738dc",
+      "etag": "0x8DF5789D0A0F063"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-daemon/_index.md",
+      "bytes": 150,
+      "sha256": "d4b675ee544a1f169c665e3eec76271242fba40a573bbc1cf99d637d223d6039",
+      "etag": "0x8DF5789E07E3100"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-daemon/create-daemon-set.md",
+      "bytes": 2602,
+      "sha256": "cdf0614036e0db9a7ed32fa2046433c8df6bc511333bf8952af3325a43af96d8",
+      "etag": "0x8DF5789E058AABD"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-daemon/pods-some-nodes.md",
+      "bytes": 2141,
+      "sha256": "cde51455968be3f0e6bfb2f342dfec1e3a7e9e5f3cd1e8a3fa8389541f11d7a8",
+      "etag": "0x8DF5789E00E476D"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-daemon/rollback-daemon-set.md",
+      "bytes": 4016,
+      "sha256": "acf79459a1f5998a55b108199cf55904c52018a87144de39316c05937f08bf64",
+      "etag": "0x8DF5789E0A5B0D7"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-daemon/update-daemon-set.md",
+      "bytes": 6174,
+      "sha256": "1fb651642523b9242be2a8669ff8178885918609e88f9edcdf7abab05a707ed6",
+      "etag": "0x8DF5789E0337242"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-gpus/scheduling-gpus.md",
+      "bytes": 5114,
+      "sha256": "7fb76398ba775278c5a42adc6566d3649ceec6565445163f5cc2498a84d1b92f",
+      "etag": "0x8DF5789DF2DFF88"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-hugepages/scheduling-hugepages.md",
+      "bytes": 4083,
+      "sha256": "bcc49955fa23eba61eaa6d17b2798135f54e7ce9a3078bf16ed9a5f702aa66c9",
+      "etag": "0x8DF5789CCA65696"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-kubernetes-objects/_index.md",
+      "bytes": 144,
+      "sha256": "fad63d7a65a0ce4f1971222583fbfbbf79d49f4ddc2b074be4ce93781800d731",
+      "etag": "0x8DF5789C200BAB4"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-kubernetes-objects/declarative-config.md",
+      "bytes": 38527,
+      "sha256": "560ecbd3d80a2d11f8d290bb6b18a1f5c2c1a2ceebc39a6c0c8284ff2686341e",
+      "etag": "0x8DF5789C18F5AFF"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-kubernetes-objects/imperative-command.md",
+      "bytes": 6679,
+      "sha256": "06b8238d457813463030abbca28b385b73c9be84a8b48a73ec8c08ae7d53ae49",
+      "etag": "0x8DF5789C1DB440B"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-kubernetes-objects/imperative-config.md",
+      "bytes": 5301,
+      "sha256": "947b8459e2f3b87196fcead3f6022145b4e5062e53be5b00612fb5d67234c284",
+      "etag": "0x8DF5789C1206CDA"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-kubernetes-objects/kustomization.md",
+      "bytes": 24482,
+      "sha256": "28b043ac41dfbc1918d73ef55da5024bd602124bc2eb627ab158f438fc4f6280",
+      "etag": "0x8DF5789C226B5B2"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-kubernetes-objects/storage-version-migration.md",
+      "bytes": 11503,
+      "sha256": "2ec80e7483129915777b9be3ef8266a350fd48202ca81e0d1e23ee72123cde26",
+      "etag": "0x8DF5789C14720CB"
+    },
+    {
+      "path": "content/en/docs/tasks/manage-kubernetes-objects/update-api-object-kubectl-patch.md",
+      "bytes": 16017,
+      "sha256": "f7cbba7fe74d9d6ad0d1fd60aaa62d0c8010f94afc567140fb5cdfecbe32c283",
+      "etag": "0x8DF5789C1B5CA92"
+    },
+    {
+      "path": "content/en/docs/tasks/network/_index.md",
+      "bytes": 106,
+      "sha256": "1ece675851c32b35f5f0745006492a939b563c4b11d28c01aab653c6a44b2a13",
+      "etag": "0x8DF5789DF9EEDE9"
+    },
+    {
+      "path": "content/en/docs/tasks/network/customize-hosts-file-for-pods.md",
+      "bytes": 3661,
+      "sha256": "b88c1f2db84f1c14b0d230a99f6a7d681713603ceaf6cfcdc685f1dbfe1f7b5d",
+      "etag": "0x8DF5789DF52F80A"
+    },
+    {
+      "path": "content/en/docs/tasks/network/extend-service-ip-ranges.md",
+      "bytes": 9074,
+      "sha256": "603983b4d9aa4bd2f85bb2b85e88b3f05611ae9d9cbf33781757a02788a9da04",
+      "etag": "0x8DF5789DFC3D887"
+    },
+    {
+      "path": "content/en/docs/tasks/network/reconfigure-default-service-ip-ranges.md",
+      "bytes": 6210,
+      "sha256": "e432797d29ee050f62ebf7365751465822328883ec0bdb9b6c87cec9abaf055f",
+      "etag": "0x8DF5789DFE8EA19"
+    },
+    {
+      "path": "content/en/docs/tasks/network/validate-dual-stack.md",
+      "bytes": 7854,
+      "sha256": "9a0171f14e8f65327925f9332e3f1cd11d5879f8d17f15fdcb89c3d8adb79c32",
+      "etag": "0x8DF5789DF79DC49"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/_index.md",
+      "bytes": 116,
+      "sha256": "d755bf9bfa56709307298c70268d2f5e65aa41d4e27273b04f5a711aa19d74f9",
+      "etag": "0x8DF5789DEBE2F3E"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/access-api-from-pod.md",
+      "bytes": 4592,
+      "sha256": "e8761ba329c8383beed7711ea8b53aa348378a2ed7b105a9c26250bed10daf0f",
+      "etag": "0x8DF5789DE738EEA"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/configure-pdb.md",
+      "bytes": 13521,
+      "sha256": "145c16f63cb9a9b925e2ee077c31915d48f1906026d6193d5aaa906f7b95b7f8",
+      "etag": "0x8DF5789DDB9FE57"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/delete-stateful-set.md",
+      "bytes": 3068,
+      "sha256": "bedc1a48c7e9604495afd4c5b744924ff93dc85e3536fea6260d50a9632cf277",
+      "etag": "0x8DF5789DD6E62CD"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/force-delete-stateful-set-pod.md",
+      "bytes": 5144,
+      "sha256": "694dddb1affd73f84b639b91115eb368a9cd677ddb06c937f8a04214752ef59f",
+      "etag": "0x8DF5789DDDF0FD8"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough.md",
+      "bytes": 19430,
+      "sha256": "909833d9c50297e8e733c8438c59e0869df1161f084aa702f375592b27d9bd7d",
+      "etag": "0x8DF5789DEE340E0"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/run-replicated-stateful-application.md",
+      "bytes": 19150,
+      "sha256": "86b75361521632a7696ee181770d8ff8a7cc9442c79e674406d46a798097539d",
+      "etag": "0x8DF5789DE991DB5"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/run-single-instance-stateful-application.md",
+      "bytes": 6842,
+      "sha256": "321153fa1be6370a1080d5d5182f2700fe8e3914963252660fe1029afbf7d047",
+      "etag": "0x8DF5789DF08A035"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/run-stateless-application-deployment.md",
+      "bytes": 4894,
+      "sha256": "acff7e08d666bc0f1bcb6585536ddeb99f8e2e6f304ec7e11f16cf2085704502",
+      "etag": "0x8DF5789DD93C235"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/scale-deployment.md",
+      "bytes": 6424,
+      "sha256": "105a890582b705dc708f166ff74b3574116112f754d4f331a8cbb8056f622326",
+      "etag": "0x8DF5789DE04484D"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/scale-stateful-set.md",
+      "bytes": 3192,
+      "sha256": "dd963d0fff2381e38e988317cff430ec441effbd710924011eda4d00b10354de",
+      "etag": "0x8DF5789DE2980C4"
+    },
+    {
+      "path": "content/en/docs/tasks/run-application/update-deployment-rolling.md",
+      "bytes": 8630,
+      "sha256": "4daa04153f44116329c176235e82078db7283c12de4916f2c44893a72d786fee",
+      "etag": "0x8DF5789DE4E9254"
+    },
+    {
+      "path": "content/en/docs/tasks/tls/_index.md",
+      "bytes": 139,
+      "sha256": "737f24327b5c42cb536da7260750ad3fe05e8b9b728b11ab55dde3528f501cd8",
+      "etag": "0x8DF5789C0D49DD9"
+    },
+    {
+      "path": "content/en/docs/tasks/tls/certificate-issue-client-csr.md",
+      "bytes": 7452,
+      "sha256": "5695cb5f0ef0f0251f71293a0a00319c5a0d370049e14b68ac7efa47a99049e1",
+      "etag": "0x8DF5789C0AF3E7E"
+    },
+    {
+      "path": "content/en/docs/tasks/tls/certificate-rotation.md",
+      "bytes": 3086,
+      "sha256": "ae46e6b2cd16b62f10130165e0de332633cfd29dd33b794bf6c152d691f2d63e",
+      "etag": "0x8DF5789C0FA2415"
+    },
+    {
+      "path": "content/en/docs/tasks/tls/managing-tls-in-a-cluster.md",
+      "bytes": 12781,
+      "sha256": "aa7d75c0e5bad84e08055d397d648b6519f844f9defd4c61ea507c3d0a0cc93e",
+      "etag": "0x8DF5789C08A2CF2"
+    },
+    {
+      "path": "content/en/docs/tasks/tls/manual-rotation-of-ca-certificates.md",
+      "bytes": 8562,
+      "sha256": "0ad9598f96537c331d8fda719f740dd5450eba53ea7ba03c1fe558aa491c6d4e",
+      "etag": "0x8DF5789C0638D5D"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/_index.md",
+      "bytes": 3034,
+      "sha256": "5e589c84cae78ef4338826d8b7aeef5168ac062093c1b4f32547ca9df0dd28f2",
+      "etag": "0x8DF5789CADDC025"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/included/_index.md",
+      "bytes": 205,
+      "sha256": "ef5255ffcbceaa34ac4c8d2934979fafefbba927af39f051e789c2570a44d47a",
+      "etag": "0x8DF5789CC5A2902"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/included/kubectl-convert-overview.md",
+      "bytes": 628,
+      "sha256": "05b884cf8c360e66174f178b01ebc25c39f785d7731489297f378247f5f3266f",
+      "etag": "0x8DF5789CBBFF602"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/included/kubectl-whats-next.md",
+      "bytes": 782,
+      "sha256": "118c2126544bc04d09aac303bcb644eb82a3d410c8ff28d1deedd0a3864733ff",
+      "etag": "0x8DF5789CC35176C"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/included/optional-kubectl-configs-bash-linux.md",
+      "bytes": 2524,
+      "sha256": "5d44c7ecfcaff4f2cb541be693f0ee6756f60e3591b4c23216fac3f715f8f379",
+      "etag": "0x8DF5789CB99F149"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/included/optional-kubectl-configs-bash-mac.md",
+      "bytes": 3590,
+      "sha256": "401a76bdb7aef22dc2a3c871a924b67299c21ea8381bfddf58a50d5a55490716",
+      "etag": "0x8DF5789CB74DFBC"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/included/optional-kubectl-configs-fish.md",
+      "bytes": 675,
+      "sha256": "2dd65f8cbf96b4c2c6f0e45e932d5e10d7b266fc495b1abf94a97a163bff169e",
+      "etag": "0x8DF5789CB4FA747"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/included/optional-kubectl-configs-pwsh.md",
+      "bytes": 874,
+      "sha256": "b972796ac70a0094c59e5a199c97fde1b7f5e54bcaefe2df74801e87c1ca6dab",
+      "etag": "0x8DF5789CC1005D5"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/included/optional-kubectl-configs-zsh.md",
+      "bytes": 814,
+      "sha256": "12adfd8a47948022b85e9b6aa9d7fee9550fc6fa7d04a120acd63ab6820e9041",
+      "etag": "0x8DF5789CC811E1A"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/included/verify-kubectl.md",
+      "bytes": 2135,
+      "sha256": "e6a8109b392925eb2051c653f84349bab84ab33db65754dfc628da6926ddc17a",
+      "etag": "0x8DF5789CBEACD62"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/install-kubectl-linux.md",
+      "bytes": 12997,
+      "sha256": "380854465b3672a5af770f35e2d214426ae98febbae9840736b1521465fe0564",
+      "etag": "0x8DF5789CAB8935D"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/install-kubectl-macos.md",
+      "bytes": 8475,
+      "sha256": "5e20bf6ef9960a205db0f64376bd2f0be396477da44b27b6d1ec61a9e5b366fe",
+      "etag": "0x8DF5789CB0315DE"
+    },
+    {
+      "path": "content/en/docs/tasks/tools/install-kubectl-windows.md",
+      "bytes": 6477,
+      "sha256": "2cce7418a6fc6aed9affb421f9b3e722a9a73facea42b7f90892ebf9495a9a76",
+      "etag": "0x8DF5789CB284E54"
+    }
+  ],
+  "verified_at": "2026-12-11T13:24:44.567046+00:00",
+  "wall_seconds": 208.968,
+  "file_count": 396,
+  "bytes": 3867084
+}
